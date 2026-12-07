@@ -23,6 +23,7 @@ import { usersColumns } from "./users-columns";
 import { UsersTable } from "./users-table";
 
 export function Users({ users }: { users: UserRow[] }) {
+  const [view, setView] = React.useState<"list" | "grid">("list");
   const [rowSelection, setRowSelection] = React.useState({});
   const [sorting, setSorting] = React.useState<SortingState>([{ id: "joinedDate", desc: true }]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
@@ -180,8 +181,8 @@ export function Users({ users }: { users: UserRow[] }) {
         <div className="flex items-center justify-between gap-3 px-4">
           <div className="text-muted-foreground text-sm tabular-nums">{selectedCount} selected</div>
 
-          <Tabs defaultValue="list">
-            <TabsList>
+          <Tabs value={view} onValueChange={(value) => setView(value === "grid" ? "grid" : "list")}>
+            <TabsList aria-label="User display options">
               <TabsTrigger value="list" aria-label="List view">
                 <Rows3 />
               </TabsTrigger>
@@ -192,7 +193,7 @@ export function Users({ users }: { users: UserRow[] }) {
           </Tabs>
         </div>
 
-        <UsersTable table={table} />
+        <UsersTable table={table} view={view} />
       </CardContent>
     </Card>
   );

@@ -3,6 +3,7 @@ import type { MouseEvent } from "react";
 
 import type { ReactTable } from "@tanstack/react-table";
 
+import { Card } from "@/components/ui/card";
 import {
   Pagination,
   PaginationContent,
@@ -34,7 +35,7 @@ function getPageNumbers(currentPage: number, pageCount: number) {
   return [currentPage - 1, currentPage, currentPage + 1];
 }
 
-export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, UserRow> }) {
+export function UsersTable({ table, view }: { table: ReactTable<DataTableFeatures, UserRow>; view: "list" | "grid" }) {
   const pageCount = Math.max(table.getPageCount(), 1);
   const currentPage = Math.min(table.state.pagination.pageIndex + 1, pageCount);
   const pageNumbers = getPageNumbers(currentPage, pageCount);
@@ -42,45 +43,93 @@ export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, Use
 
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <div>
-        <Table className="**:data-[slot='table-cell']:px-4 **:data-[slot='table-head']:px-4">
-          <TableHeader className="[&_tr]:border-t">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="py-4 font-normal">
-                    {header.isPlaceholder ? null : <table.FlexRender header={header} />}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
+      {view === "grid" ? (
+        <div className="grid gap-3 px-4 sm:grid-cols-2 xl:grid-cols-3">
+          {table.getRowModel().rows.length ? (
+            table.getRowModel().rows.map((row) => {
+              const renderCell = (columnId: string) => {
+                const cell = row.getAllCells().find((candidate) => candidate.column.id === columnId);
+                return cell ? <table.FlexRender cell={cell} /> : null;
+              };
 
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  className="border-border/60 hover:bg-white/2.5"
-                  data-state={table.state.rowSelection[row.id] && "selected"}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="px-3 py-4 align-middle">
-                      <table.FlexRender cell={cell} />
-                    </TableCell>
+              return (
+                <Card key={row.id} size="sm" className="gap-3 p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex min-w-0 items-start gap-3">
+                      {renderCell("select")}
+                      {renderCell("name")}
+                    </div>
+                    {renderCell("actions")}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 border-t pt-3">
+                    <div>
+                      <div className="text-muted-foreground mb-1 text-xs">Role / team</div>
+                      {renderCell("role")}
+                    </div>
+                    <div>
+                      <div className="text-muted-foreground mb-1 text-xs">Status</div>
+                      {renderCell("status")}
+                    </div>
+                    <div className="col-span-2 flex items-center justify-between gap-3">
+                      <div className="text-muted-foreground text-xs">Workspace</div>
+                      {renderCell("workspace")}
+                    </div>
+                    <div className="col-span-2 flex items-center justify-between gap-3">
+                      <div className="text-muted-foreground text-xs">Joined</div>
+                      {renderCell("joinedDate")}
+                    </div>
+                  </div>
+                </Card>
+              );
+            })
+          ) : (
+            <div className="text-muted-foreground border-border col-span-full rounded-lg border px-4 py-10 text-center text-sm">
+              No results.
+            </div>
+          )}
+        </div>
+      ) : (
+        <div>
+          <Table className="**:data-[slot='table-cell']:px-4 **:data-[slot='table-head']:px-4">
+            <TableHeader className="[&_tr]:border-t">
+              {table.getHeaderGroups().map((headerGroup) => (
+                <TableRow key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <TableHead key={header.id} className="py-4 font-normal">
+                      {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                    </TableHead>
                   ))}
                 </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                  No results.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+              ))}
+            </TableHeader>
+
+            <TableBody>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableRow
+                    key={row.id}
+                    className="border-border/60 hover:bg-white/2.5"
+                    data-state={table.state.rowSelection[row.id] && "selected"}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className="px-3 py-4 align-middle">
+                        <table.FlexRender cell={cell} />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
+                    No results.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      )}
 
       <Separator />
 
