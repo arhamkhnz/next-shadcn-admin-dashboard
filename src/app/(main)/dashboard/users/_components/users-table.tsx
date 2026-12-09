@@ -1,9 +1,10 @@
 "use client";
 import type { MouseEvent } from "react";
 
-import type { ReactTable } from "@tanstack/react-table";
+import { type ReactTable, Subscribe } from "@tanstack/react-table";
 
-import { Card } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Pagination,
   PaginationContent,
@@ -44,51 +45,77 @@ export function UsersTable({ table, view }: { table: ReactTable<DataTableFeature
   return (
     <div className="flex flex-1 flex-col gap-4">
       {view === "grid" ? (
-        <div className="grid gap-3 px-4 sm:grid-cols-2 xl:grid-cols-3">
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => {
-              const renderCell = (columnId: string) => {
-                const cell = row.getAllCells().find((candidate) => candidate.column.id === columnId);
-                return cell ? <table.FlexRender cell={cell} /> : null;
-              };
+        <>
+          <div className="flex items-center gap-2 px-4">
+            <Subscribe
+              source={table.atoms.rowSelection}
+              selector={() =>
+                table.getIsAllPageRowsSelected() ||
+                (table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected() && "indeterminate")
+              }
+            >
+              {(checked) => (
+                <Checkbox
+                  aria-label="Select all users on this page"
+                  checked={checked}
+                  disabled={!table.getRowModel().rows.length}
+                  onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+                />
+              )}
+            </Subscribe>
+            <span className="text-muted-foreground text-sm">Select all users on this page</span>
+          </div>
+          <div className="grid gap-4 px-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => {
+                const renderCell = (columnId: string) => {
+                  const cell = row.getAllCells().find((candidate) => candidate.column.id === columnId);
+                  return cell ? <table.FlexRender cell={cell} /> : null;
+                };
 
-              return (
-                <Card key={row.id} size="sm" className="gap-3 p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-start gap-3">
-                      {renderCell("select")}
-                      {renderCell("name")}
-                    </div>
-                    {renderCell("actions")}
-                  </div>
+                return (
+                  <Card
+                    key={row.id}
+                    size="sm"
+                    className="min-w-0 gap-0 p-0 transition-shadow hover:shadow-sm data-[state=selected]:ring-primary/50"
+                    data-state={table.state.rowSelection[row.id] ? "selected" : undefined}
+                  >
+                    <CardHeader className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4">
+                      <div className="flex min-w-0 items-center gap-3">
+                        {renderCell("select")}
+                        {renderCell("name")}
+                      </div>
+                      {renderCell("actions")}
+                    </CardHeader>
 
-                  <div className="grid grid-cols-2 gap-3 border-t pt-3">
-                    <div>
-                      <div className="text-muted-foreground mb-1 text-xs">Role / team</div>
-                      {renderCell("role")}
-                    </div>
-                    <div>
-                      <div className="text-muted-foreground mb-1 text-xs">Status</div>
-                      {renderCell("status")}
-                    </div>
-                    <div className="col-span-2 flex items-center justify-between gap-3">
-                      <div className="text-muted-foreground text-xs">Workspace</div>
-                      {renderCell("workspace")}
-                    </div>
-                    <div className="col-span-2 flex items-center justify-between gap-3">
-                      <div className="text-muted-foreground text-xs">Joined</div>
-                      {renderCell("joinedDate")}
-                    </div>
-                  </div>
-                </Card>
-              );
-            })
-          ) : (
-            <div className="text-muted-foreground border-border col-span-full rounded-lg border px-4 py-10 text-center text-sm">
-              No results.
-            </div>
-          )}
-        </div>
+                    <CardContent className="grid grid-cols-2 gap-x-4 gap-y-4 border-t px-4 py-4">
+                      <div>
+                        <div className="text-muted-foreground mb-1 text-xs">Role / team</div>
+                        {renderCell("role")}
+                      </div>
+                      <div>
+                        <div className="text-muted-foreground mb-1 text-xs">Status</div>
+                        {renderCell("status")}
+                      </div>
+                      <div>
+                        <div className="text-muted-foreground mb-1 text-xs">Workspace</div>
+                        {renderCell("workspace")}
+                      </div>
+                      <div>
+                        <div className="text-muted-foreground mb-1 text-xs">Joined</div>
+                        {renderCell("joinedDate")}
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })
+            ) : (
+              <div className="text-muted-foreground border-border col-span-full rounded-lg border px-4 py-10 text-center text-sm">
+                No results.
+              </div>
+            )}
+          </div>
+        </>
       ) : (
         <div>
           <Table className="**:data-[slot='table-cell']:px-4 **:data-[slot='table-head']:px-4">
