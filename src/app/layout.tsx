@@ -45,6 +45,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       suppressHydrationWarning
     >
       <head>
+        {/* Kobbe tracker */}
+        <script src="https://app.kobbe.io/tracker.js" data-token="967b2b66.0cQxFz4LywCUBPMq12rKvKbdUkkFqxzp" defer />
         {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-JSJE619NQN" />
         <script
