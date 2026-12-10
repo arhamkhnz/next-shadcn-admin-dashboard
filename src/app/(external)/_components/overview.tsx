@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { APP_CONFIG } from "@/config/app-config";
 
+import { KobbeLiveVisitors } from "./kobbe-live-visitors";
+
 const includedScreens = [
   { name: "Analytics", href: "/dashboard/analytics" },
   { name: "CRM", href: "/dashboard/crm" },
@@ -69,7 +71,7 @@ export function Overview() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-6 sm:gap-10">
+        <div className="grid grid-cols-2 grid-rows-[auto_1fr] gap-6 sm:gap-10">
           <div className="flex flex-col gap-4">
             <h3 className="text-muted-foreground text-xs font-medium">Featured screens</h3>
             <ul className="flex flex-col gap-1 text-sm">
@@ -104,6 +106,9 @@ export function Overview() {
               ))}
             </ul>
           </div>
+          <aside aria-label="Project sponsor" className="col-span-2 self-end">
+            <KobbeLiveVisitors />
+          </aside>
         </div>
       </div>
     </section>

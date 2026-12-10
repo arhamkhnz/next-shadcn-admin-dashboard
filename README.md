@@ -8,6 +8,8 @@ Most admin templates I found, free or paid, felt cluttered, outdated, or too rig
 
 > **View demo:** [studio admin](https://studio-admin.arhamkhnz.com)
 
+[![Analytics powered by Kobbe](https://img.shields.io/badge/Analytics-powered%20by%20Kobbe-00c950?style=flat)](https://kobbe.io)
+
 > [!NOTE]
 > Looking for the Base UI version? Check out [next-shadcn-admin-dashboard-baseui](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui).
 >
