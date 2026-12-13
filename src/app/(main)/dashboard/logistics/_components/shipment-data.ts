@@ -17,13 +17,7 @@ import {
 } from "lucide-react";
 
 export type ShipmentStatus =
-  | "Scheduled"
-  | "In Transit"
-  | "Out for Delivery"
-  | "Delivered"
-  | "Delayed"
-  | "On Hold"
-  | "Customs Hold";
+  "Scheduled" | "In Transit" | "Out for Delivery" | "Delivered" | "Delayed" | "On Hold" | "Customs Hold";
 
 export type TransportMode = "land" | "air" | "sea";
 export type RouteType = "road" | "flight" | "ship";

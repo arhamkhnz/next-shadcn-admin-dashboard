@@ -6,15 +6,7 @@ export type Column = {
 };
 
 export type TaskTeam =
-  | "Backend"
-  | "Data"
-  | "Design"
-  | "Docs"
-  | "Finance Ops"
-  | "Platform"
-  | "Product"
-  | "QA"
-  | "Security";
+  "Backend" | "Data" | "Design" | "Docs" | "Finance Ops" | "Platform" | "Product" | "QA" | "Security";
 
 export type TaskPriority = "High" | "Medium" | "Low";
 
