@@ -18,7 +18,7 @@
     "*.{js,ts,jsx,tsx}": ["biome check --write --no-errors-on-unmatched"]
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@dnd-kit/abstract": "^0.5.4",
     "@dnd-kit/helpers": "^0.5.4",
     "@dnd-kit/react": "^0.5.4",
@@ -37,7 +37,7 @@
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "next-themes": "^0.4.6",
-    "radix-ui": "^1.9.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
     "react-dom": "^19.3.1",
