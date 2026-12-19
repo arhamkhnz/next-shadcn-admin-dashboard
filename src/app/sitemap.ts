@@ -17,6 +17,7 @@ const PUBLIC_ROUTES = [
   "/dashboard/file-manager",
   "/dashboard/patient-monitoring",
   "/dashboard/crypto",
+  "/dashboard/pos",
   "/dashboard/hr",
   "/dashboard/calendar",
   "/dashboard/kanban",
