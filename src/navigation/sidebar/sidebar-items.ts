@@ -157,10 +157,9 @@ export const sidebarItems: NavGroup[] = [
       {
         id: "pos",
         title: "POS",
-        url: "/dashboard/coming-soon",
+        url: "/dashboard/pos",
         icon: ScanBarcode,
-        badge: "soon",
-        disabled: true,
+        badge: "new",
       },
       {
         id: "hr",
