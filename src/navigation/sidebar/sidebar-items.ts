@@ -145,7 +145,6 @@ export const sidebarItems: NavGroup[] = [
         title: "Crypto",
         url: "/dashboard/crypto",
         icon: Bitcoin,
-        badge: "new",
       },
       {
         id: "healthcare",
@@ -168,7 +167,6 @@ export const sidebarItems: NavGroup[] = [
         title: "HR",
         url: "/dashboard/hr",
         icon: ContactRound,
-        badge: "new",
       },
       {
         id: "restaurant",
@@ -197,7 +195,6 @@ export const sidebarItems: NavGroup[] = [
         title: "Products",
         url: "/dashboard/products",
         icon: Package,
-        badge: "new",
       },
       {
         id: "email",
@@ -222,7 +219,6 @@ export const sidebarItems: NavGroup[] = [
         title: "Kanban",
         url: "/dashboard/kanban",
         icon: Kanban,
-        badge: "updated",
       },
       {
         id: "tasks",
