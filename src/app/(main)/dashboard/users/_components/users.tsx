@@ -1,4 +1,5 @@
 "use client";
+
 import * as React from "react";
 
 import {
@@ -14,15 +15,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dataTableFeatures } from "@/lib/data-table-features";
 
 import { filters, type UserRow } from "./data";
+import { SelectAll } from "./select-all";
 import { usersColumns } from "./users-columns";
+import { UsersGrid } from "./users-grid";
+import { UsersPagination } from "./users-pagination";
 import { UsersTable } from "./users-table";
 
 export function Users({ users }: { users: UserRow[] }) {
+  const [view, setView] = React.useState<"list" | "grid">("list");
   const [rowSelection, setRowSelection] = React.useState({});
   const [sorting, setSorting] = React.useState<SortingState>([{ id: "joinedDate", desc: true }]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
@@ -32,7 +38,7 @@ export function Users({ users }: { users: UserRow[] }) {
   });
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
-    pageSize: 10,
+    pageSize: 20,
   });
 
   const table = useTable({
@@ -178,21 +184,46 @@ export function Users({ users }: { users: UserRow[] }) {
         </div>
 
         <div className="flex items-center justify-between gap-3 px-4">
-          <div className="text-muted-foreground text-sm tabular-nums">{selectedCount} selected</div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            {view === "grid" && (
+              <Label className="text-muted-foreground hover:text-foreground border-r pr-3 font-normal transition-colors">
+                <SelectAll table={table} />
+                <span>
+                  Select all<span className="hidden sm:inline"> users on this page</span>
+                </span>
+              </Label>
+            )}
+            <span
+              role="status"
+              className="text-muted-foreground data-active:text-foreground text-sm tabular-nums transition-colors"
+              data-active={selectedCount > 0 ? "" : undefined}
+            >
+              {selectedCount} selected
+            </span>
+          </div>
 
-          <Tabs defaultValue="list">
-            <TabsList>
-              <TabsTrigger value="list" aria-label="List view">
-                <Rows3 />
-              </TabsTrigger>
-              <TabsTrigger value="grid" aria-label="Grid view">
-                <Grid />
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            size="sm"
+            spacing={0}
+            value={view}
+            onValueChange={(value) => {
+              if (value === "list" || value === "grid") setView(value);
+            }}
+            aria-label="User display options"
+          >
+            <ToggleGroupItem value="list" aria-label="List view">
+              <Rows3 />
+            </ToggleGroupItem>
+            <ToggleGroupItem value="grid" aria-label="Grid view">
+              <Grid />
+            </ToggleGroupItem>
+          </ToggleGroup>
         </div>
 
-        <UsersTable table={table} />
+        {view === "grid" ? <UsersGrid table={table} /> : <UsersTable table={table} />}
+        <UsersPagination table={table} />
       </CardContent>
     </Card>
   );
