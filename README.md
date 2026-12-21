@@ -27,7 +27,7 @@ Most admin templates I found, free or paid, felt cluttered, outdated, or too rig
 - Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
 - Flexible layouts (collapsible sidebar, variable content widths)  
 - Authentication flows and screens  
-- 14 prebuilt dashboards plus 4 legacy variants
+- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
 - Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
 
 > [!NOTE]
