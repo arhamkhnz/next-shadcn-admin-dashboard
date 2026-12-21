@@ -42,7 +42,7 @@ export function UsersPagination({ table }: { table: ReactTable<DataTableFeatures
       <div className="flex items-center justify-between px-4">
         <div className="text-muted-foreground flex items-center gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <Label htmlFor="users-rows-per-page" className="font-normal leading-5">
+            <Label htmlFor="users-rows-per-page" className="leading-5 font-normal">
               Rows per page
             </Label>
             <Select value={rowsPerPage} onValueChange={(value) => table.setPageSize(Number(value))}>
