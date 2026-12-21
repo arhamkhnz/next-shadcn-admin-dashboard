@@ -41,7 +41,7 @@ export function Overview() {
           <div className="flex flex-col gap-4">
             <p className="text-muted-foreground text-xs font-medium">About</p>
             <h2 className="text-xl leading-7 tracking-tight text-pretty" id="overview-title">
-              An open source shadcn/ui admin dashboard with 25+ screens, ready to make your own.
+              An open source shadcn/ui admin dashboard with 28+ screens, ready to make your own.
             </h2>
           </div>
 

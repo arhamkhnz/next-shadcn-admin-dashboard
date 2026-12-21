@@ -27,7 +27,7 @@ Most admin templates I found, free or paid, felt cluttered, outdated, or too rig
 - Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
 - Flexible layouts (collapsible sidebar, variable content widths)  
 - Authentication flows and screens  
-- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
+- 14 prebuilt dashboards plus 4 legacy variants
 - Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
 
 > [!NOTE]
@@ -72,6 +72,7 @@ Most admin templates I found, free or paid, felt cluttered, outdated, or too rig
 - File Manager  
 - Patient Monitoring  
 - Crypto Dashboard  
+- POS Dashboard
 - HR Dashboard  
 - Products Page  
 - Chat Page  
@@ -88,7 +89,6 @@ Most admin templates I found, free or paid, felt cluttered, outdated, or too rig
 
 ### Planned
 - Healthcare Dashboard
-- POS Dashboard
 - Restaurant Dashboard
 - Hotel Dashboard
 
