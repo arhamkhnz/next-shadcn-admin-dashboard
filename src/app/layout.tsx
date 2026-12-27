@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import type { Metadata } from "next";
 
+import { screenCount } from "@/app/(external)/_components/screens/screen-groups";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
@@ -17,11 +18,14 @@ export const metadata: Metadata = {
   applicationName: APP_CONFIG.name,
   authors: [{ name: "Arham Khan", url: "https://github.com/arhamkhnz" }],
   title: APP_CONFIG.meta.title,
-  description: APP_CONFIG.meta.description,
+  description: APP_CONFIG.meta.description(screenCount),
+  robots: { "max-image-preview": "large" },
   openGraph: {
     type: "website",
     siteName: APP_CONFIG.name,
     locale: "en_US",
+    // Next.js resolves "./" against the current page path.
+    url: "./",
   },
   twitter: {
     card: "summary_large_image",

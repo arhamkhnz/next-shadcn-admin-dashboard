@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 
 import { Separator } from "@/components/ui/separator";
 import { APP_CONFIG } from "@/config/app-config";
@@ -11,23 +11,23 @@ import { LandingHeader } from "./_components/header/landing-header";
 import { HeroSection } from "./_components/hero/hero-section";
 import { LandingFooter } from "./_components/landing-footer";
 import { DashboardPreview } from "./_components/preview/dashboard-preview";
+import { screenCount } from "./_components/screens/screen-groups";
 import { ScreenLauncher } from "./_components/screens/screen-launcher";
 import { SponsorSection } from "./_components/sponsor-section";
 import { TechStack } from "./_components/tech-stack";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    siteName: APP_CONFIG.name,
-    locale: "en_US",
-    url: "/",
-    title: APP_CONFIG.meta.title,
-    description: APP_CONFIG.meta.description,
-  },
-};
+export async function generateMetadata(_: PageProps<"/">, parent: ResolvingMetadata): Promise<Metadata> {
+  const { twitter } = await parent;
+
+  return {
+    alternates: { canonical: "/" },
+    twitter: {
+      ...twitter,
+      title: "Studio Admin — Open-Source shadcn/ui Dashboard",
+      description: `${screenCount} ready-to-use screens for Next.js and TanStack Start. Start with one or use them all.`,
+    },
+  };
+}
 
 export default function LandingPage() {
   const homepageUrl = new URL("/", APP_CONFIG.url).href;
@@ -38,7 +38,7 @@ export default function LandingPage() {
         "@type": "WebSite",
         "@id": `${homepageUrl}#website`,
         name: APP_CONFIG.name,
-        description: APP_CONFIG.meta.description,
+        description: APP_CONFIG.meta.description(screenCount),
         url: homepageUrl,
         inLanguage: "en",
       },
@@ -46,7 +46,9 @@ export default function LandingPage() {
         "@type": "SoftwareSourceCode",
         "@id": `${homepageUrl}#source-code`,
         name: APP_CONFIG.name,
-        description: APP_CONFIG.meta.description,
+        description:
+          "Studio Admin is an open-source admin dashboard template built with Next.js, shadcn/ui, Radix UI, " +
+          "TypeScript, and Tailwind CSS.",
         url: homepageUrl,
         codeRepository: APP_CONFIG.repository,
         license: `${APP_CONFIG.repository}/blob/main/LICENSE`,

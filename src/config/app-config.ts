@@ -9,8 +9,9 @@ export const APP_CONFIG = {
   version: packageJson.version,
   copyright: `© ${currentYear}, Studio Admin.`,
   meta: {
-    title: "Studio Admin: Open Source shadcn/ui Admin Dashboard",
-    description:
-      "Free, MIT-licensed shadcn/ui admin dashboard with 28+ screens and editions for Radix UI, Base UI, React Aria, and TanStack Start.",
+    title: "Free shadcn/ui Admin Dashboard Template | Studio Admin",
+    description: (screenCount: number) =>
+      `A free, open-source admin dashboard with ${screenCount} ready-to-use screens for Next.js and TanStack Start. ` +
+      "Choose from four editions and make it yours.",
   },
 };

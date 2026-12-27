@@ -3,6 +3,7 @@ import { MessageCircleQuestionMark } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { APP_CONFIG } from "@/config/app-config";
 
+import { screenCount } from "./screens/screen-groups";
 import { SectionHeading, SectionIcon } from "./section-heading";
 
 const { repository } = APP_CONFIG;
@@ -24,8 +25,8 @@ const questions = [
     id: "editions",
     question: "Which edition should I choose?",
     answer:
-      "All four editions include the same screens. " +
-      "Choose the one that best fits your team’s tech stack and project requirements.",
+      `All four editions include the same ${screenCount} screens. ` +
+      "For Next.js, choose Radix UI, Base UI, or React Aria. The TanStack Start edition uses Base UI.",
   },
   {
     id: "saas",
