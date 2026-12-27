@@ -19,8 +19,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { SectionHeading, SectionIcon } from "../section-heading";
-import { editions } from "./edition-options";
-import { TechnologyIcon } from "./technology-icon";
+import { editions, TechnologyIcon } from "./edition-options";
 
 const tileClassName = `grid size-10 place-items-center rounded-[24%] p-1.5 shadow-sm inset-ring-1 inset-ring-foreground/10
   motion-safe:transition-transform motion-safe:duration-200 sm:size-12 sm:p-2`;

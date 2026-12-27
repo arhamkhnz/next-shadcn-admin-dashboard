@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { PanelLeft, Search, Settings } from "lucide-react";
 import { siGithub } from "simple-icons";
 
@@ -10,7 +11,7 @@ export function PreviewHeader() {
   return (
     <div className="flex h-12 items-center justify-between border-b pr-6 pl-5">
       <div aria-hidden className="flex items-center gap-4 text-sm select-none">
-        <span className={buttonVariants({ variant: "ghost", size: "icon-sm" })}>
+        <span className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "rounded-lg")}>
           <PanelLeft />
         </span>
         <span className="bg-border h-4 w-px" />

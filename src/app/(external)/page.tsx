@@ -7,11 +7,11 @@ import { ContactSection } from "./_components/contact-section";
 import { CustomizationSection } from "./_components/customization/customization-section";
 import { EditionPicker } from "./_components/editions/edition-picker";
 import { FAQ } from "./_components/faq";
-import { LandingFooter } from "./_components/footer/landing-footer";
 import { LandingHeader } from "./_components/header/landing-header";
 import { HeroSection } from "./_components/hero/hero-section";
+import { LandingFooter } from "./_components/landing-footer";
 import { DashboardPreview } from "./_components/preview/dashboard-preview";
-import { ScreenGallery } from "./_components/screens/screen-gallery";
+import { ScreenLauncher } from "./_components/screens/screen-launcher";
 import { SponsorSection } from "./_components/sponsor-section";
 import { TechStack } from "./_components/tech-stack";
 
@@ -80,7 +80,13 @@ export default function LandingPage() {
           <DashboardPreview />
           <TechStack />
           <Separator />
-          <ScreenGallery />
+          <section
+            id="screens"
+            aria-labelledby="screens-title"
+            className="flex flex-col gap-10 py-16 sm:gap-14 sm:py-20 lg:gap-20 lg:py-24"
+          >
+            <ScreenLauncher />
+          </section>
           <Separator />
           <CustomizationSection />
           <Separator />

@@ -37,7 +37,10 @@ export function PreviewSidebar() {
             <PlusCircle className="size-4" />
             Quick Create
           </span>
-          <span title="Inbox" className={buttonVariants({ variant: "outline", size: "icon-lg" })}>
+          <span
+            title="Inbox"
+            className={cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "border-transparent")}
+          >
             <Mail />
           </span>
         </div>

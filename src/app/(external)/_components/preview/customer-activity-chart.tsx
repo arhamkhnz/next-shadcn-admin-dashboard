@@ -1,8 +1,10 @@
 import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 
+import { CardContent } from "@/components/ui/card";
+
 import { chartConfig, chartValues } from "./customer-activity-data";
-import { previewActionClassName, previewCardClassName } from "./preview-styles";
+import { PreviewAction, PreviewCard } from "./preview-card";
 
 const legend = ["activeAccounts", "newCustomers", "returningUsers"] as const;
 const last = chartValues.length - 1;
@@ -64,22 +66,18 @@ function ChartFilter({ label, className }: { label: string; className: string })
 
 export function CustomerActivityChart() {
   return (
-    <div className={previewCardClassName}>
-      <div className="flex items-start justify-between gap-1">
-        <div className="flex flex-col gap-1">
-          <p className="font-heading text-base leading-none font-medium">Customer Activity</p>
-          <p className="text-muted-foreground">Customer activity for the last 3 months</p>
-        </div>
-        <div className="flex items-center gap-2">
+    <PreviewCard
+      title="Customer Activity"
+      description="Customer activity for the last 3 months"
+      actions={
+        <>
           <ChartFilter label="3 months" className="w-28" />
           <ChartFilter label="All segments" className="w-32" />
-          <button type="button" tabIndex={-1} aria-disabled="true" className={previewActionClassName}>
-            View report
-          </button>
-        </div>
-      </div>
-
-      <div className="flex h-72 flex-col text-xs">
+          <PreviewAction>View report</PreviewAction>
+        </>
+      }
+    >
+      <CardContent className="flex h-72 flex-col text-xs">
         <div className="mb-8 flex justify-end gap-4">
           {legend.map((key) => (
             <span key={key} className="flex items-center gap-1.5">
@@ -121,7 +119,7 @@ export function CustomerActivityChart() {
             </span>
           ))}
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </PreviewCard>
   );
 }

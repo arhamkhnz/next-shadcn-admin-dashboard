@@ -7,8 +7,7 @@ import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
-import { editions, type Technology } from "../editions/edition-options";
-import { TechnologyIcon } from "../editions/technology-icon";
+import { editions, type Technology, TechnologyIcon } from "../editions/edition-options";
 import styles from "./hero-heading.module.css";
 
 const frameworks = [...new Set(editions.map((edition) => edition.framework))];

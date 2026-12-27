@@ -7,7 +7,6 @@ import { getInitials } from "@/lib/utils";
 
 import { SectionHeading } from "./section-heading";
 
-const contactCopy = "text-muted-foreground leading-relaxed text-balance sm:text-lg";
 const contactLink =
   "text-foreground decoration-border hover:decoration-foreground font-medium whitespace-nowrap underline underline-offset-4";
 
@@ -26,7 +25,7 @@ export function ContactSection() {
           </Avatar>{" "}
           talk
         </SectionHeading>
-        <p className={contactCopy}>
+        <p className="text-muted-foreground leading-relaxed text-balance sm:text-lg">
           Want to work together?{" "}
           <a href="mailto:md.arhamkhan09@gmail.com" className={contactLink}>
             Email me
@@ -44,7 +43,7 @@ export function ContactSection() {
           .
         </p>
       </div>
-      <p className={contactCopy}>
+      <p className="text-muted-foreground leading-relaxed text-balance sm:text-lg">
         <span className="block sm:inline">Have a screen or feature in mind?</span>{" "}
         <a href={`${APP_CONFIG.repository}/issues/new`} target="_blank" rel="noreferrer" className={contactLink}>
           Open a GitHub issue
