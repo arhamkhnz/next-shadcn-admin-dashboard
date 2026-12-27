@@ -89,9 +89,9 @@ export function ScreenLauncher() {
   return (
     <>
       <h2
-        id="screens-title"
+        id="screens"
         aria-label={`Explore ${screenCount} screens`}
-        className="flex items-center justify-center gap-2 text-[clamp(1.5rem,7.6vw,2.75rem)] leading-none font-semibold tracking-tighter whitespace-nowrap sm:gap-3"
+        className="flex scroll-mt-12 items-center justify-center gap-2 text-[clamp(1.25rem,7.6vw,2.75rem)] leading-none font-semibold tracking-tighter whitespace-nowrap sm:gap-3"
       >
         Explore{" "}
         <Button

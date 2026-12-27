@@ -8,7 +8,7 @@ import { PreviewSidebar } from "./preview-sidebar";
 export function DashboardPreview() {
   return (
     <section
-      id="dashboard-preview"
+      id="preview"
       aria-label="Default dashboard preview"
       data-landing-dashboard-preview
       className="bg-background ring-foreground/4 no-scrollbar relative isolate scroll-mt-10 overflow-x-auto rounded-lg border shadow-[0_4px_10px_-5px_--alpha(var(--color-black)/14%),0_24px_48px_-20px_--alpha(var(--color-black)/15%)] ring-[clamp(4px,0.7vw,8px)]"

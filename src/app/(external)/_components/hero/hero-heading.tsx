@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type DOMAttributes, useEffect, useRef, useState } from "react";
 
 import { cn } from "cn";
 
@@ -50,10 +50,25 @@ export function HeroHeading() {
   const heading = useRef<HTMLHeadingElement>(null);
   const [index, setIndex] = useState(0);
   const [canRotate, setCanRotate] = useState(false);
-  const [repositoryOpen, setRepositoryOpen] = useState(false);
+  const [interaction, setInteraction] = useState<"pointer" | "keyboard" | null>(null);
   const { framework, library, repository } = editions[index];
   const label = `${framework.name} with ${library.name}`;
   const alternateIndex = editions.findIndex((edition) => edition.framework !== framework);
+
+  const endPress = () => {
+    if (interaction === "pointer") setInteraction(null);
+  };
+  const rotationEvents: DOMAttributes<HTMLElement> = {
+    onPointerDown: () => setInteraction("pointer"),
+    onPointerUp: endPress,
+    onPointerCancel: endPress,
+    onPointerLeave: endPress,
+    onFocus: (event) => {
+      if (event.currentTarget.matches(":focus-visible")) setInteraction("keyboard");
+    },
+    onKeyDown: () => setInteraction("keyboard"),
+    onBlur: () => setInteraction((current) => (current === "keyboard" ? null : current)),
+  };
 
   useEffect(() => {
     const element = heading.current;
@@ -82,14 +97,14 @@ export function HeroHeading() {
   }, []);
 
   useEffect(() => {
-    if (!canRotate || repositoryOpen) return;
+    if (!canRotate || interaction) return;
 
     // Step back so the first automatic change shows TanStack alongside Base UI.
     const timer = window.setTimeout(() => {
       setIndex((index + editions.length - 1) % editions.length);
     }, rotationDelay);
     return () => window.clearTimeout(timer);
-  }, [canRotate, index, repositoryOpen]);
+  }, [canRotate, index, interaction]);
 
   return (
     <h1
@@ -100,9 +115,10 @@ export function HeroHeading() {
     >
       <span className="flex items-center justify-center gap-[0.2em] whitespace-nowrap">
         An admin{" "}
-        <Tooltip onOpenChange={setRepositoryOpen}>
+        <Tooltip>
           <TooltipTrigger asChild>
             <a
+              {...rotationEvents}
               href={repository}
               target="_blank"
               rel="noreferrer"
@@ -125,6 +141,7 @@ export function HeroHeading() {
         dashboard
       </span>{" "}
       <Button
+        {...rotationEvents}
         type="button"
         variant="ghost"
         className={stackClassName}
@@ -140,6 +157,7 @@ export function HeroHeading() {
         </span>
       </Button>{" "}
       <Button
+        {...rotationEvents}
         type="button"
         variant="ghost"
         className={stackClassName}

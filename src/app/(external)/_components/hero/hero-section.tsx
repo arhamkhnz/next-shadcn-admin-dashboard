@@ -31,7 +31,7 @@ export function HeroSection() {
           </Link>
         </Button>
         <Button asChild size="lg" variant="secondary" className={actionClassName}>
-          <a href="#variants">
+          <a href="#editions">
             Choose your edition
             <ArrowDown aria-hidden data-icon="inline-end" strokeWidth={2.5} />
           </a>

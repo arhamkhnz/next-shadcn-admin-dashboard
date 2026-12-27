@@ -26,9 +26,10 @@ const tileClassName = `grid size-10 place-items-center rounded-[24%] p-1.5 shado
 
 export function EditionPicker() {
   return (
-    <section aria-labelledby="variants" className="flex flex-col gap-9 py-16 sm:gap-12 sm:py-20 lg:py-24">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <SectionHeading id="variants" compact>
+    <section aria-labelledby="editions" className="flex flex-col gap-9 py-16 sm:gap-12 sm:py-20 lg:py-24">
+      {/* Keep existing links to #variants working. */}
+      <div id="variants" className="flex scroll-mt-12 flex-col items-center gap-4 text-center">
+        <SectionHeading id="editions" compact>
           Choose your{" "}
           <SectionIcon>
             <ComponentIcon className="fill-current" strokeWidth={1.25} />
@@ -101,7 +102,7 @@ export function EditionPicker() {
               className="col-start-1 row-start-2 flex min-w-0 flex-col gap-6 data-[state=inactive]:invisible sm:gap-8"
             >
               <CodeBlock className="border-border grow rounded-xl">
-                <CodeBlockHeader className="bg-muted/50 border-b px-4 pb-3">
+                <CodeBlockHeader className="bg-muted/50 flex-wrap border-b px-4 pb-3">
                   <CodeBlockTitle className="flex items-center *:[svg]:me-2">
                     <Terminal aria-hidden className="size-4" />
                     Run locally

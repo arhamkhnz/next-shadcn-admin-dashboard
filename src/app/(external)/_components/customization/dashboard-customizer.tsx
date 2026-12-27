@@ -79,7 +79,7 @@ export function DashboardCustomizer() {
         label="Theme"
         value={preset}
         onChange={(value) => setPreset(parsePreference("theme_preset", value))}
-        artwork={<ThemeSwatches preset={preset} />}
+        artwork={<ThemeSwatches preset={preset} mode={pageMode} />}
       >
         {presets}
       </PreferenceSelect>

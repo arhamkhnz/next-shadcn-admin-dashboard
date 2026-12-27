@@ -12,9 +12,9 @@ import { DashboardCustomizer } from "./dashboard-customizer";
 
 export function CustomizationSection() {
   return (
-    <section aria-labelledby="customization-title" className="flex flex-col gap-9 py-16 sm:gap-12 sm:py-20 lg:py-24">
+    <section aria-labelledby="customize" className="flex flex-col gap-9 py-16 sm:gap-12 sm:py-20 lg:py-24">
       <div className="flex flex-col items-center gap-4 text-center">
-        <SectionHeading id="customization-title">
+        <SectionHeading id="customize">
           Make it{" "}
           <SectionIcon>
             <Settings />

@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import { type FontKey, fontRegistry } from "@/lib/fonts/registry";
 import type { SidebarVariant } from "@/lib/preferences/layout";
-import { THEME_PRESET_OPTIONS, type ThemePreset } from "@/lib/preferences/theme";
+import { type ResolvedThemeMode, THEME_PRESET_OPTIONS, type ThemePreset } from "@/lib/preferences/theme";
 
 function PreferenceArtwork(props: ComponentProps<"use">) {
   return (
@@ -12,13 +12,13 @@ function PreferenceArtwork(props: ComponentProps<"use">) {
   );
 }
 
-export function ThemeSwatches({ preset }: { preset: ThemePreset }) {
+export function ThemeSwatches({ preset, mode }: { preset: ThemePreset; mode: ResolvedThemeMode }) {
   const active = THEME_PRESET_OPTIONS.findIndex(({ value }) => value === preset);
   // Swatch zero is the selected color under the ring on the right.
   const colors = Object.fromEntries(
     THEME_PRESET_OPTIONS.map((_, offset) => [
       `--swatch-${offset}`,
-      THEME_PRESET_OPTIONS.at(active - offset)?.primary.light,
+      THEME_PRESET_OPTIONS.at(active - offset)?.primary[mode],
     ]),
   );
 

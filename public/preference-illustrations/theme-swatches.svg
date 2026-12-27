@@ -46,6 +46,6 @@
         <use href="#right" x="106.5" />
       </g>
     </g>
-    <circle cx="149.25" cy="129" r="7.5" fill="none" stroke="white" stroke-width="2.5" />
+    <circle cx="149.25" cy="129" r="7.5" fill="none" stroke="var(--background, white)" stroke-width="2.5" />
   </g>
 </svg>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Menu } from "lucide-react";
 
@@ -18,10 +18,23 @@ type MobileNavigationProps = {
 };
 
 export function MobileNavigation({ items }: MobileNavigationProps) {
+  const [open, setOpen] = useState(false);
   const followingAnchor = useRef<boolean>(false);
 
+  useEffect(() => {
+    if (!open) return;
+
+    // The portaled menu stays mounted when the trigger is hidden at md.
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [open]);
+
   return (
-    <DropdownMenu modal={false}>
+    <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <Button size="icon-lg" variant="outline" aria-label="Navigation" className="md:hidden">
           <Menu />
@@ -29,7 +42,7 @@ export function MobileNavigation({ items }: MobileNavigationProps) {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="w-48"
+        className="w-48 md:hidden"
         data-landing-overlay
         onCloseAutoFocus={(event) => {
           // Restoring focus to the trigger after a hash change scrolls the page back to the header.

@@ -13,8 +13,8 @@ import { StickyHeader } from "./sticky-header";
 
 const navigation = [
   { href: "#screens", label: "Screens" },
-  { href: "#customization-title", label: "Customize" },
-  { href: "#variants", label: "Editions" },
+  { href: "#customize", label: "Customize" },
+  { href: "#editions", label: "Editions" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -27,7 +27,7 @@ export function LandingHeader() {
           href="#top"
         >
           <AppLogo className="size-5 sm:size-6" />
-          Studio Admin
+          <span className="max-[20rem]:sr-only">Studio Admin</span>
         </a>
         <NavigationMenu
           aria-label="Main"

@@ -24,14 +24,13 @@ export function PreviewHeader() {
         </span>
       </div>
       <div className="flex items-center gap-2">
-        <a
-          href="#customization-title"
-          aria-label="Explore dashboard preferences"
-          className={buttonVariants({ size: "icon" })}
-        >
-          <Settings aria-hidden />
-        </a>
-        <ThemeSwitcher />
+        {/* Leave room for separate tap targets at the preview's minimum scale of 42%. */}
+        <div className="flex gap-2 *:relative *:after:absolute *:after:-inset-1 max-lg:gap-7 max-lg:pr-2 max-lg:*:after:-inset-x-3.5 max-lg:*:after:-top-2 max-lg:*:after:h-15">
+          <a href="#customize" aria-label="Explore dashboard preferences" className={buttonVariants({ size: "icon" })}>
+            <Settings aria-hidden />
+          </a>
+          <ThemeSwitcher />
+        </div>
         <button
           type="button"
           tabIndex={-1}

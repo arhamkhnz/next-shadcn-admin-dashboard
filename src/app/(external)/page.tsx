@@ -81,8 +81,7 @@ export default function LandingPage() {
           <TechStack />
           <Separator />
           <section
-            id="screens"
-            aria-labelledby="screens-title"
+            aria-labelledby="screens"
             className="flex flex-col gap-10 py-16 sm:gap-14 sm:py-20 lg:gap-20 lg:py-24"
           >
             <ScreenLauncher />

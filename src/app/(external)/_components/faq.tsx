@@ -40,7 +40,7 @@ const questions = [
     answer: (
       <>
         No. The demo uses sample data. To run it locally, you’ll need Node.js and npm.{" "}
-        <a href="#variants">See the setup steps for your edition</a>.
+        <a href="#editions">See the setup steps for your edition</a>.
       </>
     ),
   },
