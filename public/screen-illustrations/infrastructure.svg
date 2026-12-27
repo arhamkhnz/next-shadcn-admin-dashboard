@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Infrastructure</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-emerald-400: oklch(76.5% 0.177 163.223);
+      --card: oklch(1 0 0);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <rect x="8" y="17" width="48" height="14" rx="5" fill="var(--foreground)" />
+  <rect x="8" y="34" width="48" height="14" rx="5" fill="var(--foreground)" />
+  <circle cx="47" cy="24" r="3" fill="var(--color-emerald-400)" />
+  <circle cx="47" cy="41" r="3" fill="var(--color-emerald-400)" />
+  <path d="M15 24h13m-13 17h13" opacity=".78" stroke-width="2.8" stroke-linecap="round" stroke="var(--card)" />
+</svg>

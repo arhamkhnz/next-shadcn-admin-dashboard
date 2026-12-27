@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>E-commerce</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-blue-500: oklch(62.3% 0.214 259.815);
+      --card: oklch(1 0 0);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+      --color-blue-300: oklch(80.9% 0.105 251.813);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="graph" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-500)" stop-opacity=".45" />
+      <stop offset="1" stop-color="var(--color-blue-300)" stop-opacity=".06" />
+    </linearGradient>
+  </defs>
+  <rect x="10" y="11" width="21" height="4" rx="2" fill="var(--foreground)" />
+  <rect x="10" y="18" width="31" height="3" rx="1.5" fill="var(--foreground)" fill-opacity="0.1" />
+  <path fill="url(#graph)" d="M0 47L12 34 22 41 36 28 44 32 64 13V64H0Z" />
+  <path
+    stroke-width="4"
+    fill="none"
+    stroke-linejoin="round"
+    d="M-1 48L12 34 22 41 36 28 44 32 66 11"
+    stroke="var(--color-blue-500)"
+  />
+  <circle cx="45" cy="45" r="12.8" fill="var(--card)" stroke="var(--foreground)" stroke-opacity="0.1" />
+  <path
+    d="M41 49l8-8m-8 0h8v8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2.8"
+    fill="none"
+    stroke="var(--color-blue-600)"
+  />
+</svg>

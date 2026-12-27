@@ -1,17 +1,19 @@
-import Link from "next/link";
-
 import type { Metadata } from "next";
 
-import { AppLogo } from "@/components/app-logo";
 import { Separator } from "@/components/ui/separator";
 import { APP_CONFIG } from "@/config/app-config";
 
-import { Footer } from "./_components/footer";
-import { Intro } from "./_components/intro";
-import { LandingThemeSwitcher } from "./_components/landing-theme-switcher";
-import { Overview } from "./_components/overview";
-import { Showcase } from "./_components/showcase";
-import styles from "./landing.module.css";
+import { ContactSection } from "./_components/contact-section";
+import { CustomizationSection } from "./_components/customization/customization-section";
+import { EditionPicker } from "./_components/editions/edition-picker";
+import { FAQ } from "./_components/faq";
+import { LandingFooter } from "./_components/footer/landing-footer";
+import { LandingHeader } from "./_components/header/landing-header";
+import { HeroSection } from "./_components/hero/hero-section";
+import { DashboardPreview } from "./_components/preview/dashboard-preview";
+import { ScreenGallery } from "./_components/screens/screen-gallery";
+import { SponsorSection } from "./_components/sponsor-section";
+import { TechStack } from "./_components/tech-stack";
 
 export const metadata: Metadata = {
   title: APP_CONFIG.meta.title,
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default function LandingPage() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -61,9 +63,8 @@ export default function Home() {
     ],
   };
 
-  // Keeps landing-page colors independent from saved dashboard theme presets.
   return (
-    <main className={`${styles.landing} bg-background text-foreground min-h-screen`} data-landing-page>
+    <div id="top" className="bg-background text-foreground min-h-screen" data-landing-page>
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD uses app configuration with HTML-sensitive characters escaped.
@@ -71,26 +72,28 @@ export default function Home() {
           __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:gap-8 sm:p-6 md:p-8">
-        <header className="flex items-start justify-between gap-4 sm:items-center sm:gap-6">
-          <Link
-            className="inline-flex items-center gap-2 text-base font-medium tracking-tight"
-            href="/"
-            aria-label="Studio Admin home"
-            prefetch={false}
-          >
-            <AppLogo className="size-4 shrink-0" />
-            <span>Studio Admin</span>
-          </Link>
-          <LandingThemeSwitcher />
-        </header>
-        <Intro />
-        <Showcase />
+      <LandingHeader />
+      <div className="mx-auto max-w-[clamp(70rem,75vw,81rem)] px-4 sm:px-5">
+        <main className="grid grid-cols-12 *:col-span-full">
+          <HeroSection />
+          <DashboardPreview />
+          <TechStack />
+          <Separator />
+          <ScreenGallery />
+          <Separator />
+          <CustomizationSection />
+          <Separator />
+          <EditionPicker />
+          <Separator />
+          <FAQ />
+          <Separator />
+          <ContactSection />
+          <Separator />
+          <SponsorSection />
+        </main>
         <Separator />
-        <Overview />
-        <Separator />
-        <Footer />
+        <LandingFooter />
       </div>
-    </main>
+    </div>
   );
 }

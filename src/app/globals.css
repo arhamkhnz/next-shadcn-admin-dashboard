@@ -52,8 +52,9 @@
   --font-sans: var(--font-sans);
 }
 
-/* Default theme styles (used when no data-theme-preset is set or when 'default' is selected).
-These serve as the fallback; there is no separate default.css file. */
+/* Use the default palette on the landing page and its portaled controls, regardless of the dashboard preset. */
+[data-landing-page],
+[data-landing-overlay],
 :root {
   --radius: 0.625rem;
   --card: oklch(1 0 0);
@@ -93,6 +94,8 @@ These serve as the fallback; there is no separate default.css file. */
   --foreground: oklch(0.145 0 0);
 }
 
+.dark [data-landing-page],
+.dark [data-landing-overlay],
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -243,7 +246,12 @@ html {
 }
 
 html:has([data-landing-page]) {
+  @apply scroll-pt-17;
   view-transition-name: none;
+
+  &[data-scroll-behavior="smooth"] {
+    @apply motion-safe:scroll-smooth;
+  }
 }
 
 [data-landing-dashboard-preview] {

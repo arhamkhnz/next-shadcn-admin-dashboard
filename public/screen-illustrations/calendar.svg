@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Calendar</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-red-400: oklch(70.4% 0.191 22.216);
+      --color-rose-500: oklch(64.5% 0.246 16.439);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="var(--color-red-400)" />
+      <stop offset="1" stop-color="var(--color-rose-500)" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#red)" d="M0 0H64V19H0Z" />
+  <path d="M15 7v4M32 7v4M49 7v4" stroke-width="4" stroke-linecap="round" stroke="white" />
+  <path
+    d="M12 33C12 23 28 24 28 33 28 40 13 44 12 51H28"
+    fill="none"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke="var(--foreground)"
+  />
+  <g fill="none" stroke-width="5" stroke="var(--foreground)">
+    <ellipse cx="43.5" cy="32.5" rx="6.6" ry="5.9" />
+    <ellipse cx="43.5" cy="45" rx="7.5" ry="6.5" />
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Branded signup</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --card: oklch(1 0 0);
+      --color-green-300: oklch(87.1% 0.15 154.449);
+      --color-emerald-600: oklch(59.6% 0.145 163.225);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="var(--color-green-300)" />
+      <stop offset="1" stop-color="var(--color-emerald-600)" />
+    </linearGradient>
+  </defs>
+  <path d="M20 41a11 11 0 1 1 22 0v2H20Z" fill="var(--foreground)" />
+  <circle cx="31" cy="21" r="8" fill="var(--foreground)" />
+  <path d="M17 51H44" stroke-width="4" stroke-linecap="round" stroke="var(--foreground)" stroke-opacity="0.2" />
+  <circle cx="46" cy="39" r="11.5" fill="url(#green)" stroke-width="2" stroke="var(--card)" />
+  <path d="M41 39h10m-5-5v10" stroke-width="3" stroke-linecap="round" stroke="white" />
+</svg>

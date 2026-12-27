@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Logistics</title>
+  <style>
+    :root {
+      --color-blue-500: oklch(62.3% 0.214 259.815);
+      --land: oklch(96.7% 0.067 122.328);
+      --water: oklch(90.1% 0.058 230.902);
+      --road: white;
+      --color-red-400: oklch(70.4% 0.191 22.216);
+      --color-rose-500: oklch(64.5% 0.246 16.439);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --land: oklch(26.2% 0.051 172.552);
+        --water: oklch(44.3% 0.11 240.79);
+        --road: oklch(43.2% 0.095 166.913);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="var(--color-red-400)" />
+      <stop offset="1" stop-color="var(--color-rose-500)" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="var(--land)" />
+  <path d="M43 64Q42 39 66 36L68 68Z" fill="var(--water)" />
+  <path
+    d="M-1 14L66 40M11 -1L25 66M36 1L4 66M65 4L-1 49M51 0L30 64"
+    fill="none"
+    stroke-width="4.5"
+    stroke="var(--road)"
+  />
+  <path
+    d="M10 46L23 37L31 41L42 23"
+    fill="none"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke="var(--color-blue-500)"
+  />
+  <circle cx="11" cy="46" r="5" stroke-width="2.5" fill="var(--color-blue-500)" stroke="white" />
+  <path d="M42 36S30 26 30 19a12 12 0 1 1 24 0q0 7-12 17" fill="url(#red)" />
+  <circle cx="42" cy="19" r="4.6" fill="white" />
+</svg>

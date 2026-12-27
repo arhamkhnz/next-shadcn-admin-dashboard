@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>HR</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-purple-400: oklch(71.4% 0.203 305.504);
+      --color-violet-600: oklch(54.1% 0.281 293.009);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="purple" x2="0" y2="1">
+      <stop stop-color="var(--color-purple-400)" />
+      <stop offset="1" stop-color="var(--color-violet-600)" />
+    </linearGradient>
+  </defs>
+  <rect x="7" y="15" width="50" height="38" rx="7" fill="url(#purple)" />
+  <path d="M28 4h8v14a4 4 0 0 1-8 0Z" fill="var(--foreground)" />
+  <circle cx="22" cy="31" r="5.3" fill="white" />
+  <path d="M13 44a9 7 0 0 1 18 0Z" fill="white" />
+  <path d="M36 30h13m-13 7h9" fill="none" stroke-width="3.4" stroke-linecap="round" stroke="white" />
+</svg>

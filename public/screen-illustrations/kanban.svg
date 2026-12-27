@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Kanban board</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-blue-400: oklch(70.7% 0.165 254.624);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+      --color-amber-300: oklch(87.9% 0.169 91.605);
+      --color-orange-500: oklch(70.5% 0.213 47.604);
+      --color-purple-400: oklch(71.4% 0.203 305.504);
+      --color-violet-600: oklch(54.1% 0.281 293.009);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="azure" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-400)" />
+      <stop offset="1" stop-color="var(--color-blue-600)" />
+    </linearGradient>
+    <linearGradient id="peach" x2="0" y2="1">
+      <stop stop-color="var(--color-amber-300)" />
+      <stop offset="1" stop-color="var(--color-orange-500)" />
+    </linearGradient>
+    <linearGradient id="purple" x2="0" y2="1">
+      <stop stop-color="var(--color-purple-400)" />
+      <stop offset="1" stop-color="var(--color-violet-600)" />
+    </linearGradient>
+  </defs>
+  <g fill="var(--foreground)" fill-opacity="0.1">
+    <rect x="8" y="10" width="13" height="5" rx="2.5" />
+    <rect x="25" y="10" width="13" height="5" rx="2.5" />
+    <rect x="42" y="10" width="13" height="5" rx="2.5" />
+  </g>
+  <rect x="8" y="19" width="13" height="22" rx="4" fill="url(#purple)" />
+  <rect x="8" y="44" width="13" height="10" rx="3" fill="var(--foreground)" fill-opacity="0.2" />
+  <rect x="25" y="19" width="13" height="13" rx="4" fill="url(#peach)" />
+  <rect x="25" y="35" width="13" height="12" rx="3.5" fill="var(--foreground)" fill-opacity="0.2" />
+  <rect x="42" y="19" width="13" height="32" rx="4" fill="url(#azure)" />
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Tasks</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-green-300: oklch(87.1% 0.15 154.449);
+      --color-emerald-600: oklch(59.6% 0.145 163.225);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="var(--color-green-300)" />
+      <stop offset="1" stop-color="var(--color-emerald-600)" />
+    </linearGradient>
+  </defs>
+  <circle cx="16" cy="16" r="7" fill="url(#green)" />
+  <circle cx="16" cy="32" r="7" fill="url(#green)" />
+  <circle cx="16" cy="48" r="5.8" fill="none" stroke-width="2.5" stroke="var(--foreground)" stroke-opacity="0.2" />
+  <path
+    d="M13 16l2 2 4.5-4.5M13 32l2 2 4.5-4.5"
+    stroke-width="2.3"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    fill="none"
+    stroke="white"
+  />
+  <path d="M30 16H53M30 32H46" stroke-linecap="round" stroke-width="4.5" stroke="var(--foreground)" stroke-opacity="0.2" />
+  <path d="M30 48H51" stroke-linecap="round" stroke-width="4.5" stroke="var(--foreground)" />
+</svg>

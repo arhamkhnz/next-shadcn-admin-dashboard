@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Business overview</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-blue-400: oklch(70.7% 0.165 254.624);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+      --color-amber-300: oklch(87.9% 0.169 91.605);
+      --color-orange-500: oklch(70.5% 0.213 47.604);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="azure" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-400)" />
+      <stop offset="1" stop-color="var(--color-blue-600)" />
+    </linearGradient>
+    <linearGradient id="peach" x2="0" y2="1">
+      <stop stop-color="var(--color-amber-300)" />
+      <stop offset="1" stop-color="var(--color-orange-500)" />
+    </linearGradient>
+  </defs>
+  <rect x="9" y="10" width="46" height="5" rx="2.5" fill="var(--foreground)" fill-opacity="0.1" />
+  <rect x="9" y="10" width="18" height="5" rx="2.5" fill="var(--foreground)" />
+  <rect x="9" y="19" width="20" height="34" rx="5" fill="url(#azure)" />
+  <rect x="33" y="19" width="22" height="13" rx="4.5" fill="url(#peach)" />
+  <rect x="33" y="36" width="22" height="17" rx="5" fill="var(--foreground)" fill-opacity="0.2" />
+  <path d="M15 26h8m-8 5h4" opacity=".82" stroke-width="2.5" stroke-linecap="round" stroke="white" />
+</svg>

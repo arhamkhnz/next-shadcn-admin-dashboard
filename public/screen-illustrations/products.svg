@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Products</title>
+  <style>
+    :root {
+      --color-blue-500: oklch(62.3% 0.214 259.815);
+      --foreground: oklch(0.145 0 0);
+      --color-blue-400: oklch(70.7% 0.165 254.624);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="azure" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-400)" />
+      <stop offset="1" stop-color="var(--color-blue-600)" />
+    </linearGradient>
+  </defs>
+  <rect x="7" y="8" width="50" height="35" rx="7" fill="var(--color-blue-500)" fill-opacity="0.1" />
+  <g transform="rotate(-9 32 26)">
+    <path d="M12 30 25 26 32 17Q35 14 37 19L41 24 50 21 52 33H12Z" fill="url(#azure)" />
+    <path d="M13 32H52L50 36H13Q9 36 12 32" fill="var(--foreground)" />
+    <path
+      d="m30 21 4 2m-7 1 4 2m-7 1 4 2"
+      fill="none"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      stroke="white"
+    />
+  </g>
+  <rect x="10" y="48" width="22" height="5" rx="2.5" fill="var(--foreground)" />
+  <rect x="39" y="47" width="16" height="7" rx="3.5" fill="var(--color-blue-500)" />
+</svg>

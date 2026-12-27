@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Invoice</title>
+  <style>
+    :root {
+      --color-amber-100: oklch(96.2% 0.059 95.617);
+      --color-amber-400: oklch(82.8% 0.189 84.429);
+      --color-amber-800: oklch(47.3% 0.137 46.201);
+      --color-amber-500: oklch(76.9% 0.188 70.08);
+      --card: oklch(1 0 0);
+      --color-green-300: oklch(87.1% 0.15 154.449);
+      --color-emerald-600: oklch(59.6% 0.145 163.225);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="var(--color-green-300)" />
+      <stop offset="1" stop-color="var(--color-emerald-600)" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M13 9H51V56L46 52 41 56 36 52 31 56 26 52 21 56 17 52 13 55Z"
+    stroke-width="1.1"
+    fill="var(--color-amber-100)" stroke="var(--color-amber-400)"
+  />
+  <path
+    d="M20 18h13M20 27h16m6 0h2M20 33h11m11 0h2"
+    fill="none"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke="var(--color-amber-800)"
+  />
+  <path d="M18 39H46" stroke-width="1.5" stroke-dasharray="3 2" stroke="var(--color-amber-500)" />
+  <circle cx="47" cy="45" r="11.5" fill="url(#green)" stroke-width="2" stroke="var(--card)" />
+  <path
+    d="M42 45l3.5 3.5 6-7"
+    fill="none"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke="white"
+  />
+</svg>

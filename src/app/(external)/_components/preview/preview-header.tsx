@@ -1,0 +1,49 @@
+import { PanelLeft, Search, Settings } from "lucide-react";
+import { siGithub } from "simple-icons";
+
+import { ThemeSwitcher } from "@/app/(main)/dashboard/_components/header/theme-switcher";
+import { buttonVariants } from "@/components/ui/button";
+
+import { PreviewAvatar } from "./preview-avatar";
+
+export function PreviewHeader() {
+  return (
+    <div className="flex h-12 items-center justify-between border-b px-6">
+      <div aria-hidden className="text-muted-foreground flex items-center gap-2 text-sm select-none">
+        <span className="text-foreground hover:bg-muted -ml-1 grid size-7 place-items-center rounded-md">
+          <PanelLeft className="size-4" />
+        </span>
+        <span className="bg-border mx-2 h-4 w-px" />
+        <span className="flex items-center gap-1.5">
+          <Search className="size-4" />
+          Search
+          <kbd className="bg-muted inline-flex h-5 items-center gap-1 rounded border px-1.5 text-[10px] font-medium">
+            <span className="text-xs">⌘</span>J
+          </kbd>
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <a
+          href="#customization-title"
+          aria-label="Explore dashboard preferences"
+          className={buttonVariants({ size: "icon" })}
+        >
+          <Settings aria-hidden />
+        </a>
+        <ThemeSwitcher />
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-disabled="true"
+          aria-label="GitHub preview"
+          className={buttonVariants({ size: "icon", className: "cursor-pointer" })}
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-current">
+            <path d={siGithub.path} />
+          </svg>
+        </button>
+        <PreviewAvatar />
+      </div>
+    </div>
+  );
+}

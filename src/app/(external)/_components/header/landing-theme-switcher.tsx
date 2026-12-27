@@ -31,8 +31,8 @@ export function LandingThemeSwitcher() {
 
   return (
     <Button
-      size="icon"
-      variant="ghost"
+      size="icon-lg"
+      variant="outline"
       onClick={cycleTheme}
       aria-label={`Current theme: ${themeMode}. Click to cycle themes`}
     >

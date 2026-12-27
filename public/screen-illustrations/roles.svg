@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Roles &amp; permissions</title>
+  <style>
+    :root {
+      --color-purple-400: oklch(71.4% 0.203 305.504);
+      --color-violet-600: oklch(54.1% 0.281 293.009);
+    }
+  </style>
+  <defs>
+    <linearGradient id="purple" x2="0" y2="1">
+      <stop stop-color="var(--color-purple-400)" />
+      <stop offset="1" stop-color="var(--color-violet-600)" />
+    </linearGradient>
+  </defs>
+  <path d="M32 7 53 15V30Q53 47 32 57 11 47 11 30V15Z" fill="url(#purple)" />
+  <circle cx="32" cy="27" r="7" fill="white" />
+  <path d="M30 30h4l2 11h-8Z" fill="white" />
+</svg>

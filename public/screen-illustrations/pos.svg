@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Point of sale</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-rose-500: oklch(64.5% 0.246 16.439);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <g fill="none" stroke-width="3.8" stroke-linecap="round" stroke="var(--foreground)">
+    <path d="M10 22V15Q10 11 14 11H20M44 11H50Q54 11 54 15V22M10 42V49Q10 53 14 53H20M44 53H50Q54 53 54 49V42" />
+  </g>
+  <path d="M19 21V43M25 21V43M32 21V43M39 21V43M44 21V43" stroke-width="2.2" stroke="var(--foreground)" />
+  <path d="M24 21V43M33 21V43" stroke-width="4" stroke="var(--foreground)" />
+  <rect x="5" y="29" width="54" height="6" opacity=".18" fill="var(--color-rose-500)" />
+  <rect x="5" y="30.4" width="54" height="3.2" rx="1.6" fill="var(--color-rose-500)" />
+</svg>

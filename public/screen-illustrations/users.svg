@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Users</title>
+  <style>
+    :root {
+      --card: oklch(1 0 0);
+      --color-blue-400: oklch(70.7% 0.165 254.624);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+      --color-amber-300: oklch(87.9% 0.169 91.605);
+      --color-orange-500: oklch(70.5% 0.213 47.604);
+      --color-purple-400: oklch(71.4% 0.203 305.504);
+      --color-violet-600: oklch(54.1% 0.281 293.009);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="azure" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-400)" />
+      <stop offset="1" stop-color="var(--color-blue-600)" />
+    </linearGradient>
+    <linearGradient id="peach" x2="0" y2="1">
+      <stop stop-color="var(--color-amber-300)" />
+      <stop offset="1" stop-color="var(--color-orange-500)" />
+    </linearGradient>
+    <linearGradient id="purple" x2="0" y2="1">
+      <stop stop-color="var(--color-purple-400)" />
+      <stop offset="1" stop-color="var(--color-violet-600)" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#purple)">
+    <circle cx="16" cy="26" r="8" />
+    <path d="M3 45a13 11 0 0 1 26 0Z" />
+  </g>
+  <g fill="url(#peach)">
+    <circle cx="48" cy="26" r="8" />
+    <path d="M35 45a13 11 0 0 1 26 0Z" />
+  </g>
+  <g fill="url(#azure)" stroke-width="2.6" stroke="var(--card)">
+    <circle cx="32" cy="24" r="11" />
+    <path d="M13 52a19 17 0 0 1 38 0Z" />
+  </g>
+</svg>

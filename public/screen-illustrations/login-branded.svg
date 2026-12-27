@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Branded login</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --card: oklch(1 0 0);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <rect x="18" y="8" width="28" height="28" rx="6.7" fill="var(--foreground)" />
+  <circle cx="32" cy="22" r="9" fill="var(--card)" />
+  <rect x="8" y="41" width="48" height="14" rx="7" fill="var(--foreground)" fill-opacity="0.1" />
+  <path d="M20 48h.1m8 0h.1m8 0h.1m8 0h.1" stroke-linecap="round" stroke-width="4" stroke="var(--foreground)" />
+</svg>

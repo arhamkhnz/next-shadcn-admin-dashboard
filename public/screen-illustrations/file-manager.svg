@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>File manager</title>
+  <style>
+    :root {
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+      --color-sky-200: oklch(90.1% 0.058 230.902);
+      --color-blue-500: oklch(62.3% 0.214 259.815);
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--color-sky-200)" />
+      <stop offset="1" stop-color="var(--color-blue-500)" />
+    </linearGradient>
+  </defs>
+  <path d="M8 45V17q0-4 5-4h11l5 5h22q5 0 5 5v22Z" fill="var(--color-blue-600)" />
+  <rect x="11" y="21" width="42" height="27" rx="3" fill="var(--color-sky-200)" />
+  <rect x="11" y="25" width="42" height="21" rx="3" fill="white" />
+  <path d="M6 33q-.4-5 4-5h44q4.4 0 4 5l-1 15q0 4-5 4H12q-5 0-5-4Z" fill="url(#sky)" />
+  <path d="M14 44h12" stroke-width="3" stroke-linecap="round" stroke="white" />
+</svg>

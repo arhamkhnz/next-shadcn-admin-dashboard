@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Employee profile</title>
+  <style>
+    :root {
+      --color-orange-100: oklch(95.4% 0.038 75.164);
+      --color-orange-400: oklch(75% 0.183 55.934);
+      --card: oklch(1 0 0);
+      --foreground: oklch(0.145 0 0);
+      --color-green-300: oklch(87.1% 0.15 154.449);
+      --color-emerald-600: oklch(59.6% 0.145 163.225);
+      --color-amber-300: oklch(87.9% 0.169 91.605);
+      --color-orange-500: oklch(70.5% 0.213 47.604);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card: oklch(0.205 0 0);
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="var(--color-green-300)" />
+      <stop offset="1" stop-color="var(--color-emerald-600)" />
+    </linearGradient>
+    <linearGradient id="peach" x2="0" y2="1">
+      <stop stop-color="var(--color-amber-300)" />
+      <stop offset="1" stop-color="var(--color-orange-500)" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="29" r="20" fill="var(--color-orange-100)" />
+  <circle cx="32" cy="24" r="8" fill="var(--color-orange-400)" />
+  <path d="M18 43a14 11 0 0 1 28 0q-14 12-28 0" fill="url(#peach)" />
+  <circle cx="47" cy="43" r="7.5" fill="url(#green)" stroke-width="3" stroke="var(--card)" />
+  <path d="M21 55H42" stroke-width="3.7" stroke-linecap="round" stroke="var(--foreground)" />
+</svg>
