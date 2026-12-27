@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Productivity</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-violet-500: oklch(60.6% 0.25 292.717);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <circle cx="32" cy="32" r="21" fill="none" stroke-width="6" stroke="var(--foreground)" stroke-opacity="0.1" />
+  <path
+    d="M32 11A21 21 0 1 1 11 32"
+    fill="none"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke="var(--color-violet-500)"
+  />
+  <path
+    d="M23 32l6 6 12-13"
+    fill="none"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke="var(--foreground)"
+  />
+</svg>

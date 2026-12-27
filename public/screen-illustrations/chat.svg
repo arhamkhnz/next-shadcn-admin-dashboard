@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Chat</title>
+  <style>
+    :root {
+      --card: oklch(1 0 0);
+      --foreground: oklch(0.145 0 0);
+      --bubble: oklch(87% 0 none);
+      --color-blue-400: oklch(70.7% 0.165 254.624);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card: oklch(0.205 0 0);
+        --foreground: oklch(0.985 0 0);
+        --bubble: oklch(43.9% 0 none);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="azure" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-400)" />
+      <stop offset="1" stop-color="var(--color-blue-600)" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#azure)" d="M19 10h17a11.5 11.5 0 0 1 0 23H21l-10 5 1-7Q7 27 7 22q0-12 12-12" />
+  <path d="M17 21H37" stroke-width="4" stroke-linecap="round" stroke="white" />
+  <path
+    stroke-width="2"
+    d="M32 29h14q12 0 12 11 0 6-5 9l1 7-10-5H32a11 11 0 0 1 0-22Z"
+    fill="var(--bubble)"
+    stroke="var(--card)"
+  />
+  <path d="M32 40h.1m7 0h.1m7 0h.1" stroke-linecap="round" stroke-width="4" stroke="var(--foreground)" />
+</svg>

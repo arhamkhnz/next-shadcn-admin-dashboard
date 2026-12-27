@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Crypto</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-red-400: oklch(70.4% 0.191 22.216);
+      --color-emerald-500: oklch(69.6% 0.17 162.48);
+      --color-green-300: oklch(87.1% 0.15 154.449);
+      --color-emerald-600: oklch(59.6% 0.145 163.225);
+      --color-rose-500: oklch(64.5% 0.246 16.439);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="var(--color-green-300)" />
+      <stop offset="1" stop-color="var(--color-emerald-600)" />
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="var(--color-red-400)" />
+      <stop offset="1" stop-color="var(--color-rose-500)" />
+    </linearGradient>
+  </defs>
+  <g stroke-dasharray="2 2" stroke-width="1.5" stroke="var(--foreground)" stroke-opacity="0.1">
+    <path d="M0 17H64M0 32H64M0 47H64" />
+  </g>
+  <g stroke-width="2.3" stroke-linecap="round">
+    <path d="M12 33v22m25-37v27" stroke="var(--color-red-400)" />
+    <path d="M24 23v26m25-41v27" stroke="var(--color-emerald-500)" />
+  </g>
+  <rect x="8" y="38" width="8" height="12" rx="1.6" fill="url(#red)" />
+  <rect x="20" y="27" width="8" height="16" rx="1.6" fill="url(#green)" />
+  <rect x="33" y="24" width="8" height="14" rx="1.6" fill="url(#red)" />
+  <rect x="45" y="12" width="8" height="18" rx="1.6" fill="url(#green)" />
+</svg>

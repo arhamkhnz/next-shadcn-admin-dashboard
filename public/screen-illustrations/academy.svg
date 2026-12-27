@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Academy</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-amber-300: oklch(87.9% 0.169 91.605);
+      --color-orange-500: oklch(70.5% 0.213 47.604);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="peach" x2="0" y2="1">
+      <stop stop-color="var(--color-amber-300)" />
+      <stop offset="1" stop-color="var(--color-orange-500)" />
+    </linearGradient>
+  </defs>
+  <rect x="7" y="10" width="50" height="34" rx="7" fill="url(#peach)" />
+  <path d="M27 20q0-2 2-1l12 7q2 1 0 2L29 35q-2 1-2-1Z" fill="white" />
+  <path d="M11 51H53" stroke-width="4" stroke-linecap="round" stroke="var(--foreground)" stroke-opacity="0.1" />
+  <path d="M11 51H35" stroke-width="4" stroke-linecap="round" stroke="var(--foreground)" />
+  <circle cx="35" cy="51" r="4" fill="var(--foreground)" />
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Patient monitoring</title>
+  <style>
+    :root {
+      --color-red-400: oklch(70.4% 0.191 22.216);
+      --color-rose-500: oklch(64.5% 0.246 16.439);
+    }
+  </style>
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="var(--color-red-400)" />
+      <stop offset="1" stop-color="var(--color-rose-500)" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#red)" d="M32 54C20 47 6 36 6 23 6 7 25 6 32 18 40 6 58 7 58 23 58 36 44 47 32 54" />
+  <path
+    d="M10 32H22L27 22L33 40L38 28L41 32H54"
+    fill="none"
+    stroke-width="3.4"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    stroke="white"
+  />
+</svg>

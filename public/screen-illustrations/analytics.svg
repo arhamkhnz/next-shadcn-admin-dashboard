@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Analytics</title>
+  <style>
+    :root {
+      --color-blue-500: oklch(62.3% 0.214 259.815);
+      --color-blue-300: oklch(80.9% 0.105 251.813);
+      --color-amber-400: oklch(82.8% 0.189 84.429);
+      --foreground: oklch(0.145 0 0);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <g fill="none" transform="rotate(-90 32 32)" stroke-width="10">
+    <circle cx="32" cy="32" r="18.5" stroke-dasharray="57 60" stroke="var(--color-blue-500)" />
+    <circle cx="32" cy="32" r="18.5" stroke-dasharray="27 90" stroke-dashoffset="-60" stroke="var(--color-blue-300)" />
+    <circle cx="32" cy="32" r="18.5" stroke-dasharray="23 99" stroke-dashoffset="-90" stroke="var(--color-amber-400)" />
+  </g>
+  <circle cx="32" cy="32" r="5" fill="var(--foreground)" fill-opacity="0.2" />
+</svg>

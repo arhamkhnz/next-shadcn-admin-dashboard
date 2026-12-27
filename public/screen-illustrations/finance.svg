@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Finance</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --card: oklch(1 0 0);
+      --color-lime-100: oklch(96.7% 0.067 122.328);
+      --color-green-300: oklch(87.1% 0.15 154.449);
+      --color-emerald-600: oklch(59.6% 0.145 163.225);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="var(--color-green-300)" />
+      <stop offset="1" stop-color="var(--color-emerald-600)" />
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-10 32 32)">
+    <rect x="7" y="13" width="49" height="32" rx="6.5" fill="var(--foreground)" />
+    <path d="M7 21h49" opacity=".48" stroke-width="4.5" stroke="var(--foreground)" stroke-opacity="0.1" />
+  </g>
+  <rect
+    x="10"
+    y="21"
+    width="47"
+    height="31"
+    rx="6"
+    fill="url(#green)"
+    stroke-width="1.7"
+    stroke="var(--card)"
+  />
+  <rect x="16" y="28" width="10" height="8" rx="2" fill="var(--color-lime-100)" />
+  <path d="M17 44h6m4 0h6m4 0h5" stroke-width="2.6" stroke-linecap="round" stroke="white" />
+  <path d="M43 29h7m-4.5 5H50" stroke-linecap="round" stroke-width="2.6" opacity=".84" stroke="white" />
+</svg>

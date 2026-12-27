@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Mail</title>
+  <style>
+    :root {
+      --color-blue-300: oklch(80.9% 0.105 251.813);
+      --card: oklch(1 0 0);
+      --color-blue-400: oklch(70.7% 0.165 254.624);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+      --color-sky-200: oklch(90.1% 0.058 230.902);
+      --color-blue-500: oklch(62.3% 0.214 259.815);
+      --color-red-400: oklch(70.4% 0.191 22.216);
+      --color-rose-500: oklch(64.5% 0.246 16.439);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card: oklch(0.205 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="azure" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-400)" />
+      <stop offset="1" stop-color="var(--color-blue-600)" />
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--color-sky-200)" />
+      <stop offset="1" stop-color="var(--color-blue-500)" />
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="var(--color-red-400)" />
+      <stop offset="1" stop-color="var(--color-rose-500)" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#azure)" d="M6 23L27 9q5-3 10 0l21 14v22q0 8-8 8H14q-8 0-8-8Z" />
+  <rect x="13" y="16" width="38" height="29" rx="4" fill="white" />
+  <path d="M20 23H42M20 29H32" stroke-width="3.5" stroke-linecap="round" stroke="var(--color-blue-300)" />
+  <path fill="url(#sky)" d="M6 23 32 39 58 23v22q0 8-8 8H14q-8 0-8-8Z" />
+  <path fill="url(#azure)" d="M7 49 28 34q4-3 8 0l21 15q-2 4-7 4H14q-5 0-7-4" />
+  <circle cx="50" cy="15" r="8" fill="url(#red)" stroke-width="2.5" stroke="var(--card)" />
+</svg>

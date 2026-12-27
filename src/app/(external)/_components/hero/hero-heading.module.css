@@ -1,0 +1,41 @@
+.inactive {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inactive {
+    transition: visibility 0s 230ms;
+  }
+
+  .icon {
+    /* Keep fractional SVG positions on the same layer when scaling ends. */
+    will-change: transform;
+    transform: scale(1);
+    transition:
+      transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease-out,
+      filter 200ms ease-out;
+  }
+
+  .inactive .icon {
+    opacity: 0;
+    transform: scale(0.76);
+    filter: blur(0.085em);
+    transition-duration: 230ms;
+    transition-timing-function: ease-out;
+  }
+
+  .label {
+    transition:
+      opacity 180ms ease-out 75ms,
+      filter 180ms ease-out 75ms;
+  }
+
+  .inactive .label {
+    opacity: 0;
+    filter: blur(0.04em);
+    transition-duration: 125ms;
+    transition-delay: 0s;
+    transition-timing-function: ease-in;
+  }
+}

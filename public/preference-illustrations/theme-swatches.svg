@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>Theme color swatches</title>
+  <style>
+    #swatches {
+      --color-stone-50: oklch(98.5% 0.001 106.423);
+      --color-stone-300: oklch(86.9% 0.005 56.366);
+      --color-stone-400: oklch(70.9% 0.01 56.259);
+    }
+    :root {
+      --swatch-0: oklch(0.205 0 0);
+      --swatch-1: oklch(0.64 0.17 36.44);
+      --swatch-2: oklch(0.5106 0.2301 276.9656);
+      --swatch-3: oklch(0.6489 0.237 26.9728);
+    }
+  </style>
+  <g id="swatches" transform="rotate(-11 96 96)">
+    <defs>
+      <linearGradient id="gloss" x2="55%" y2="100%">
+        <stop stop-color="white" stop-opacity=".4" />
+        <stop offset=".5" stop-color="white" stop-opacity="0" />
+        <stop offset="1" stop-opacity=".14" />
+      </linearGradient>
+      <linearGradient id="edge" x2="20%" y2="100%">
+        <stop stop-color="white" stop-opacity=".75" />
+        <stop offset=".3" stop-color="white" stop-opacity=".16" />
+        <stop offset="1" stop-opacity=".15" />
+      </linearGradient>
+      <path id="left" d="M20 0H27.5A4 4 0 0 1 31.5 4V104A4 4 0 0 1 27.5 108H20A20 20 0 0 1 0 88V20A20 20 0 0 1 20 0Z" />
+      <path id="middle" d="M4 0H27.5A4 4 0 0 1 31.5 4V104A4 4 0 0 1 27.5 108H4A4 4 0 0 1 0 104V4A4 4 0 0 1 4 0Z" />
+      <path id="right" d="M4 0H11.5A20 20 0 0 1 31.5 20V88A20 20 0 0 1 11.5 108H4A4 4 0 0 1 0 104V4A4 4 0 0 1 4 0Z" />
+    </defs>
+    <rect x="20" y="38" width="152" height="122" rx="27" fill="var(--color-stone-400)" />
+    <rect x="20" y="36" width="152" height="122" rx="27" fill="var(--color-stone-300)" />
+    <rect x="20" y="33" width="152" height="122" rx="27" fill="var(--color-stone-50)" stroke="black" stroke-opacity=".1" />
+    <g transform="translate(27 40)" stroke-width="2">
+      <g fill="currentColor" stroke="currentColor">
+        <use href="#left" color="var(--swatch-3)" />
+        <use href="#middle" x="35.5" color="var(--swatch-2)" />
+        <use href="#middle" x="71" color="var(--swatch-1)" />
+        <use href="#right" x="106.5" color="var(--swatch-0)" />
+      </g>
+      <g fill="url(#gloss)" stroke="url(#edge)">
+        <use href="#left" />
+        <use href="#middle" x="35.5" />
+        <use href="#middle" x="71" />
+        <use href="#right" x="106.5" />
+      </g>
+    </g>
+    <circle cx="149.25" cy="129" r="7.5" fill="none" stroke="var(--background, white)" stroke-width="2.5" />
+  </g>
+</svg>

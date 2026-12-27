@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Split-screen signup</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-purple-400: oklch(71.4% 0.203 305.504);
+      --color-violet-600: oklch(54.1% 0.281 293.009);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="purple" x2="0" y2="1">
+      <stop stop-color="var(--color-purple-400)" />
+      <stop offset="1" stop-color="var(--color-violet-600)" />
+    </linearGradient>
+  </defs>
+  <rect width="26" height="64" fill="url(#purple)" />
+  <path d="M13 20Q14 31 24 32 14 33 13 44 12 33 2 32 12 31 13 20Z" fill="white" />
+  <path d="M34 17h19M34 25h11" stroke-width="4" stroke-linecap="round" stroke="var(--foreground)" stroke-opacity="0.2" />
+  <circle cx="44" cy="42" r="11" fill="url(#purple)" />
+  <path d="M39 42h10m-5-5v10" stroke-width="3" stroke-linecap="round" stroke="white" />
+</svg>

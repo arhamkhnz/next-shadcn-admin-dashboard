@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>Sidebar layout</title>
+  <style>
+    :root, #sidebar, #inset, #floating {
+      --color-zinc-100: oklch(96.7% 0.001 286.375);
+      --color-zinc-300: oklch(87.1% 0.006 286.286);
+      --color-zinc-400: oklch(70.5% 0.015 286.067);
+      --color-zinc-500: oklch(55.2% 0.016 285.938);
+      --color-indigo-100: oklch(93% 0.034 272.788);
+      --color-indigo-200: oklch(87% 0.065 274.039);
+      --color-indigo-400: oklch(67.3% 0.182 276.935);
+      --color-indigo-700: oklch(45.7% 0.24 277.023);
+      --color-indigo-950: oklch(25.7% 0.09 281.288);
+    }
+  </style>
+  <defs>
+    <linearGradient id="rail" x2="85%" y2="100%">
+      <stop stop-color="var(--color-indigo-400)" />
+      <stop offset="1" stop-color="var(--color-indigo-700)" />
+    </linearGradient>
+    <g id="frame">
+      <rect x="23" y="39" width="146" height="122" rx="18" fill="var(--color-zinc-400)" />
+      <rect x="23" y="36" width="146" height="122" rx="18" fill="var(--color-zinc-300)" />
+      <rect x="23" y="31" width="146" height="122" rx="18" fill="var(--color-zinc-100)" stroke="black" stroke-opacity=".1" />
+    </g>
+    <g id="menu" fill="white">
+      <circle cx="5" cy="5" r="5" />
+      <rect y="19" width="26" height="4" rx="2" />
+      <rect y="31" width="26" height="4" rx="2" opacity=".6" />
+      <rect y="43" width="17" height="4" rx="2" opacity=".6" />
+      <rect y="86" width="24" height="4" rx="2" opacity=".6" />
+    </g>
+    <g id="content">
+      <rect width="40" height="6" rx="3" fill="var(--color-zinc-500)" />
+      <rect y="17" width="65" height="46" rx="6" fill="var(--color-indigo-100)" stroke="var(--color-indigo-200)" />
+      <rect y="74" width="65" height="6" rx="3" fill="var(--color-zinc-300)" />
+      <rect y="86" width="49" height="6" rx="3" fill="var(--color-zinc-300)" />
+    </g>
+    <g id="inset" transform="rotate(-7 96 96)">
+      <use href="#frame" />
+      <rect x="28" y="36" width="136" height="112" rx="13" fill="url(#rail)" stroke="white" stroke-opacity=".3" />
+      <rect x="76" y="44" width="80" height="96" rx="8" fill="var(--color-zinc-100)" />
+      <use href="#menu" x="38" y="47" />
+      <use href="#content" transform="translate(86 56) scale(.9 .86)" />
+    </g>
+    <g id="floating" transform="rotate(-7 96 96)">
+      <use href="#frame" />
+      <rect x="40" y="53" width="38" height="87" rx="9" fill="var(--color-indigo-950)" fill-opacity=".2" />
+      <rect x="38" y="48" width="38" height="87" rx="9" fill="url(#rail)" stroke="white" stroke-opacity=".3" />
+      <use href="#menu" transform="translate(46 56) scale(.8)" />
+      <use href="#content" x="87" y="47" />
+    </g>
+  </defs>
+  <g id="sidebar" transform="rotate(-7 96 96)">
+    <use href="#frame" />
+    <rect x="28" y="36" width="48" height="112" rx="13" fill="url(#rail)" stroke="white" stroke-opacity=".3" />
+    <use href="#menu" x="38" y="47" />
+    <use href="#content" x="87" y="47" />
+  </g>
+</svg>

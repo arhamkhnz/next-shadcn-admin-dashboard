@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Split-screen login</title>
+  <style>
+    :root {
+      --foreground: oklch(0.145 0 0);
+      --color-blue-400: oklch(70.7% 0.165 254.624);
+      --color-blue-600: oklch(54.6% 0.245 262.881);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --foreground: oklch(0.985 0 0);
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="azure" x2="0" y2="1">
+      <stop stop-color="var(--color-blue-400)" />
+      <stop offset="1" stop-color="var(--color-blue-600)" />
+    </linearGradient>
+  </defs>
+  <rect width="26" height="64" fill="url(#azure)" />
+  <path
+    fill="none"
+    opacity=".7"
+    stroke-width="4.5"
+    d="M-7 43l27-27M-8 55l28-28M-6 64l26-26"
+    stroke="white"
+  />
+  <path d="M34 23H54" stroke-width="11" stroke-linecap="round" stroke="var(--foreground)" stroke-opacity="0.1" />
+  <path d="M36 23h.1m7 0h.1m7 0h.1" stroke-linecap="round" stroke-width="4" stroke="var(--foreground)" />
+  <rect x="29" y="33" width="30" height="14" rx="5" fill="url(#azure)" />
+  <path
+    d="M39 40H49m-4-4 4 4-4 4"
+    fill="none"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    stroke="white"
+  />
+</svg>
