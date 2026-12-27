@@ -7,20 +7,20 @@ export function SponsorSection() {
     <section aria-labelledby="sponsor" className="flex flex-col items-center gap-6 py-16 text-center sm:py-20 lg:py-24">
       <h2
         id="sponsor"
-        className="flex scroll-mt-24 items-center justify-center gap-[0.26em] text-[clamp(2rem,7.6vw,2.75rem)] leading-[1.09] font-[652] tracking-[-0.045em]"
+        className="flex scroll-mt-24 items-center justify-center gap-2 text-4xl leading-none font-semibold tracking-tighter sm:gap-3 sm:text-5xl"
       >
         Your{" "}
-        <span className="border-foreground/25 bg-muted/50 relative -rotate-4 rounded-[0.32em] border-2 border-dashed px-[0.28em] pt-[0.02em] pb-[0.12em] text-[0.9em] font-bold italic">
+        <span className="border-foreground/25 bg-muted/50 relative -rotate-4 rounded-lg border-2 border-dashed px-2 pt-px pb-1 text-3xl leading-8 font-bold italic sm:rounded-xl sm:px-3.5 sm:text-4xl sm:leading-11">
           logo
           <Heart
             aria-hidden
-            className="text-background absolute -top-[0.32em] -right-[0.32em] size-[0.62em] rotate-16 fill-rose-500"
+            className="text-background absolute top-0 right-0 size-4.5 translate-x-1/2 -translate-y-1/2 rotate-16 fill-rose-500 sm:size-6"
             strokeWidth={2.5}
           />
         </span>{" "}
         here
       </h2>
-      <p className="text-muted-foreground text-base/relaxed sm:text-lg/relaxed">
+      <p className="text-muted-foreground leading-relaxed sm:text-lg">
         The demo says I made $1,250. <span className="inline-block">My bank disagrees.</span>
         <span className="block text-balance">Sponsor Studio Admin and I’ll feature your logo on this page.</span>
       </p>

@@ -18,7 +18,7 @@ type MobileNavigationProps = {
 };
 
 export function MobileNavigation({ items }: MobileNavigationProps) {
-  const followingAnchor = useRef(false);
+  const followingAnchor = useRef<boolean>(false);
 
   return (
     <DropdownMenu modal={false}>

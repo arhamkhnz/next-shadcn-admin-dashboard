@@ -65,7 +65,7 @@ function CustomerRow({ customer }: { customer: (typeof customers)[number] }) {
           )}
           {billing === "Pending" && <Loader />}
           {billing === "Overdue" && <CircleAlert className="text-amber-600 dark:text-amber-500" />}
-          {billing === "Trial" && <Clock3 className="text-muted-foreground" />}
+          {billing === "Trial" && <Clock3 />}
           {billing}
         </span>
       </td>
@@ -83,7 +83,7 @@ function CustomerRow({ customer }: { customer: (typeof customers)[number] }) {
 export function CustomersTable() {
   return (
     <div className={previewCardClassName}>
-      <div className="flex items-start justify-between gap-1 px-4">
+      <div className="flex items-start justify-between gap-1">
         <div className="flex flex-col gap-1">
           <p className="font-heading text-base leading-none font-medium">18,426 Customers</p>
           <p className="text-muted-foreground">
@@ -92,7 +92,7 @@ export function CustomersTable() {
         </div>
         <CustomerAction icon={Download} label="Export" />
       </div>
-      <div className="flex items-center justify-between gap-3 px-4">
+      <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span
             aria-hidden
@@ -109,7 +109,7 @@ export function CustomersTable() {
           <CustomerAction icon={ArrowUpDown} label="Sort" />
         </div>
       </div>
-      <div className="mx-4 overflow-hidden rounded-lg border">
+      <div className="overflow-hidden rounded-lg border">
         <table aria-label="Recent customers" className="w-full table-fixed text-left whitespace-nowrap">
           {/* Match the dashboard's column widths with a smaller sample of customers. */}
           <colgroup>

@@ -31,7 +31,7 @@ function MiniApp({ icon, className }: { icon: ScreenIconName; className: string 
       unoptimized
       draggable={false}
       className={cn(
-        "from-card to-muted ring-foreground/10 relative block shrink-0 rounded-[24%] bg-linear-to-b",
+        "from-card to-muted ring-foreground/10 relative shrink-0 rounded-[24%] bg-linear-to-b",
         "from-35% shadow-sm ring-1 motion-safe:transition-transform motion-safe:duration-200",
         className,
       )}
@@ -41,7 +41,7 @@ function MiniApp({ icon, className }: { icon: ScreenIconName; className: string 
 
 function ScreenLinks() {
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-4 gap-y-6 sm:grid-cols-7 sm:gap-y-8 lg:gap-y-10">
+    <div className="grid w-full max-w-5xl grid-cols-4 gap-y-6 self-center sm:grid-cols-7 sm:gap-y-8 lg:gap-y-10">
       {screenGroups.map(({ name: group, screens }) => (
         <ul key={group} aria-label={group} className="contents">
           {screens.map((screen) => {
@@ -55,7 +55,7 @@ function ScreenLinks() {
                 <Link
                   href={href}
                   prefetch={false}
-                  aria-label={accessibleName}
+                  aria-label={label === name ? undefined : accessibleName}
                   className="group/app focus-visible:outline-ring mx-auto flex w-fit min-w-12 flex-col items-center gap-2 rounded-xl text-center focus-visible:outline-2 focus-visible:outline-offset-4 lg:gap-3"
                 >
                   <MiniApp
@@ -65,8 +65,8 @@ function ScreenLinks() {
                   <span
                     className={cn(
                       "text-foreground/85 group-hover/app:text-foreground group-focus-visible/app:text-foreground",
-                      "text-[0.6875rem]/4 font-medium tracking-tight text-balance min-[24rem]:text-xs",
-                      "md:text-[0.8125rem]/5 lg:text-[0.9375rem]/5",
+                      "text-[0.6875rem] leading-4 font-medium tracking-tight text-balance min-[24rem]:text-xs",
+                      "md:text-[0.8125rem] md:leading-5 lg:text-[0.9375rem]",
                       isAuth && "max-[24rem]:max-w-11",
                     )}
                   >
@@ -91,7 +91,7 @@ export function ScreenLauncher() {
       <h2
         id="screens-title"
         aria-label={`Explore ${screenCount} screens`}
-        className="mb-10 flex items-center justify-center gap-[0.26em] text-[clamp(1.5rem,7.6vw,2.75rem)] leading-[1.09] font-[652] tracking-[-0.045em] whitespace-nowrap sm:mb-14 lg:mb-20"
+        className="flex items-center justify-center gap-2 text-[clamp(1.5rem,7.6vw,2.75rem)] leading-none font-semibold tracking-tighter whitespace-nowrap sm:gap-3"
       >
         Explore{" "}
         <Button
@@ -103,11 +103,7 @@ export function ScreenLauncher() {
         >
           <MiniApp icon={left} className="absolute left-0 size-[0.85em] -rotate-12" />
           <MiniApp icon={right} className="absolute right-0 size-[0.85em] rotate-12" />
-          <MiniApp
-            key={center}
-            icon={center}
-            className="motion-safe:animate-in motion-safe:zoom-in-90 size-[1.04em] motion-safe:duration-200"
-          />
+          <MiniApp key={center} icon={center} className="motion-safe:animate-in motion-safe:zoom-in-90 size-[1.04em]" />
         </Button>{" "}
         {screenCount} screens
       </h2>

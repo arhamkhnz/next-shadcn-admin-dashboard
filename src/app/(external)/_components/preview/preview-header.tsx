@@ -8,13 +8,13 @@ import { PreviewAvatar } from "./preview-avatar";
 
 export function PreviewHeader() {
   return (
-    <div className="flex h-12 items-center justify-between border-b px-6">
-      <div aria-hidden className="text-muted-foreground flex items-center gap-2 text-sm select-none">
-        <span className="text-foreground hover:bg-muted -ml-1 grid size-7 place-items-center rounded-md">
-          <PanelLeft className="size-4" />
+    <div className="flex h-12 items-center justify-between border-b pr-6 pl-5">
+      <div aria-hidden className="flex items-center gap-4 text-sm select-none">
+        <span className={buttonVariants({ variant: "ghost", size: "icon-sm" })}>
+          <PanelLeft />
         </span>
-        <span className="bg-border mx-2 h-4 w-px" />
-        <span className="flex items-center gap-1.5">
+        <span className="bg-border h-4 w-px" />
+        <span className="text-muted-foreground flex items-center gap-1.5 border border-transparent">
           <Search className="size-4" />
           Search
           <kbd className="bg-muted inline-flex h-5 items-center gap-1 rounded border px-1.5 text-[10px] font-medium">

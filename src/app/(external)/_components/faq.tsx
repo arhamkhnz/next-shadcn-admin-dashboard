@@ -3,6 +3,8 @@ import { MessageCircleQuestionMark } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { APP_CONFIG } from "@/config/app-config";
 
+import { SectionHeading, SectionIcon } from "./section-heading";
+
 const { repository } = APP_CONFIG;
 const dashboardPath = "src/app/(main)/dashboard";
 const crmPath = `${dashboardPath}/crm`;
@@ -105,29 +107,23 @@ const questions = [
 export function FAQ() {
   return (
     <section aria-labelledby="faq" className="flex flex-col items-center gap-6 py-16 sm:gap-8 sm:py-20 lg:py-24">
-      <h2
-        id="faq"
-        className="flex scroll-mt-12 items-center justify-center gap-[0.26em] text-[clamp(1.625rem,8vw,2.75rem)] leading-[1.09] font-[652] tracking-[-0.045em]"
-      >
+      <SectionHeading id="faq" compact>
         Common{" "}
-        <span
-          aria-hidden
-          className="bg-primary text-primary-foreground grid size-[0.92em] place-items-center rounded-[24%] shadow-sm"
-        >
-          <MessageCircleQuestionMark className="size-[0.6em]" />
-        </span>{" "}
+        <SectionIcon>
+          <MessageCircleQuestionMark />
+        </SectionIcon>{" "}
         questions
-      </h2>
+      </SectionHeading>
       <Accordion type="multiple" defaultValue={["license"]} className="max-w-3xl">
         {questions.map(({ id, question, answer }) => (
           <AccordionItem key={id} value={id} className="group/faq py-2">
-            <AccordionTrigger className="cursor-pointer items-center gap-4 py-3 transition-colors hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5 motion-reduce:transition-none sm:py-4">
-              <span className="text-base leading-snug tracking-tight text-balance sm:text-lg">{question}</span>
+            <AccordionTrigger className="cursor-pointer items-center gap-4 py-3 text-base leading-snug tracking-tight text-balance sm:py-4 sm:text-lg">
+              {question}
             </AccordionTrigger>
             {/* Keep answers in the initial HTML and animate only the answer row. */}
-            <div className="grid grid-rows-[0fr] group-data-closed/faq:invisible group-data-open/faq:grid-rows-[1fr] motion-safe:transition-[grid-template-rows,visibility] [&>[role=region]]:animate-none">
-              <AccordionContent forceMount className="h-auto pb-3 sm:pr-9 sm:pb-4">
-                <p className="text-muted-foreground [&_a]:text-foreground [&_a]:decoration-border [&_a:hover]:decoration-foreground [&_code]:bg-muted [&_code]:text-foreground text-[0.9375rem] leading-relaxed text-pretty sm:text-base/relaxed [&_code]:rounded-md [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:whitespace-nowrap">
+            <div className="grid grid-rows-[0fr] group-data-closed/faq:invisible group-data-open/faq:grid-rows-[1fr] motion-safe:transition-[grid-template-rows,visibility] *:[[role=region]]:animate-none">
+              <AccordionContent forceMount className="h-auto pb-3 sm:pr-8 sm:pb-4">
+                <p className="text-muted-foreground [&_code]:bg-muted [&_code]:text-foreground leading-relaxed sm:text-base [&_code]:rounded [&_code]:px-1 [&_code]:text-sm">
                   {answer}
                 </p>
               </AccordionContent>

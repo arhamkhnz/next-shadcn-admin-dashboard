@@ -51,8 +51,8 @@ function ChartFilter({ label, className }: { label: string; className: string })
       tabIndex={-1}
       aria-disabled="true"
       className={cn(
-        "border-input hover:bg-muted flex h-7 cursor-pointer items-center justify-between rounded-md border",
-        "dark:bg-input/30 dark:hover:bg-input/50 pr-2 pl-2.5 text-sm transition-colors select-none active:translate-y-px",
+        "border-input flex h-7 cursor-pointer items-center justify-between rounded-md border",
+        "dark:bg-input/30 dark:hover:bg-input/50 pr-2 pl-2.5 transition-colors select-none",
         className,
       )}
     >
@@ -65,7 +65,7 @@ function ChartFilter({ label, className }: { label: string; className: string })
 export function CustomerActivityChart() {
   return (
     <div className={previewCardClassName}>
-      <div className="flex items-start justify-between gap-1 px-4">
+      <div className="flex items-start justify-between gap-1">
         <div className="flex flex-col gap-1">
           <p className="font-heading text-base leading-none font-medium">Customer Activity</p>
           <p className="text-muted-foreground">Customer activity for the last 3 months</p>
@@ -79,8 +79,8 @@ export function CustomerActivityChart() {
         </div>
       </div>
 
-      <div className="flex h-72 flex-col px-4 text-xs">
-        <div className="mb-5 flex justify-end gap-4 pb-3">
+      <div className="flex h-72 flex-col text-xs">
+        <div className="mb-8 flex justify-end gap-4">
           {legend.map((key) => (
             <span key={key} className="flex items-center gap-1.5">
               <span className="size-2 rounded-xs" style={{ backgroundColor: chartConfig[key].color }} />
@@ -101,7 +101,7 @@ export function CustomerActivityChart() {
             </linearGradient>
           </defs>
           {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
-            <path key={tick} d={`M0 ${height * tick}H${width}`} className="stroke-border/50" strokeOpacity={0.5} />
+            <path key={tick} d={`M0 ${height * tick}H${width}`} className="stroke-border/25" />
           ))}
           <path d={`${customers}V${height}H0Z`} fill="url(#preview-new-customers)" />
           <g fill="none" className="*:[vector-effect:non-scaling-stroke]">

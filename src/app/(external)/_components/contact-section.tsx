@@ -5,7 +5,9 @@ import { APP_CONFIG } from "@/config/app-config";
 import { rootUser } from "@/data/users";
 import { getInitials } from "@/lib/utils";
 
-const contactCopy = "text-muted-foreground text-base/relaxed text-balance sm:text-lg/relaxed";
+import { SectionHeading } from "./section-heading";
+
+const contactCopy = "text-muted-foreground leading-relaxed text-balance sm:text-lg";
 const contactLink =
   "text-foreground decoration-border hover:decoration-foreground font-medium whitespace-nowrap underline underline-offset-4";
 
@@ -13,10 +15,7 @@ export function ContactSection() {
   return (
     <section aria-labelledby="contact" className="flex flex-col items-center gap-6 py-16 text-center sm:py-20 lg:py-24">
       <div className="flex flex-col items-center gap-4">
-        <h2
-          id="contact"
-          className="flex scroll-mt-12 items-center justify-center gap-[0.26em] text-[clamp(2rem,7.6vw,2.75rem)] leading-[1.09] font-[652] tracking-[-0.045em]"
-        >
+        <SectionHeading id="contact">
           Let’s{" "}
           <Avatar
             aria-hidden
@@ -26,7 +25,7 @@ export function ContactSection() {
             <AvatarFallback className="tracking-normal">{getInitials(rootUser.name)}</AvatarFallback>
           </Avatar>{" "}
           talk
-        </h2>
+        </SectionHeading>
         <p className={contactCopy}>
           Want to work together?{" "}
           <a href="mailto:md.arhamkhan09@gmail.com" className={contactLink}>
@@ -49,7 +48,7 @@ export function ContactSection() {
         <span className="block sm:inline">Have a screen or feature in mind?</span>{" "}
         <a href={`${APP_CONFIG.repository}/issues/new`} target="_blank" rel="noreferrer" className={contactLink}>
           Open a GitHub issue
-          <ArrowUpRight aria-hidden className="ml-0.5 inline size-[1em]" />
+          <ArrowUpRight aria-hidden size="1em" className="ml-0.5 inline" />
         </a>
       </p>
     </section>

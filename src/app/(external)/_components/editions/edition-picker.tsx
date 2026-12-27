@@ -18,6 +18,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
+import { SectionHeading, SectionIcon } from "../section-heading";
 import { editions } from "./edition-options";
 import { TechnologyIcon } from "./technology-icon";
 
@@ -28,19 +29,13 @@ export function EditionPicker() {
   return (
     <section aria-labelledby="variants" className="flex flex-col gap-9 py-16 sm:gap-12 sm:py-20 lg:py-24">
       <div className="flex flex-col items-center gap-4 text-center">
-        <h2
-          id="variants"
-          className="flex scroll-mt-12 items-center justify-center gap-[0.26em] text-[clamp(1.625rem,8vw,2.75rem)] leading-[1.09] font-[652] tracking-[-0.045em]"
-        >
+        <SectionHeading id="variants" compact>
           Choose your{" "}
-          <span
-            aria-hidden
-            className="bg-primary text-primary-foreground grid size-[0.92em] place-items-center rounded-[24%] shadow-sm"
-          >
-            <ComponentIcon className="size-[0.6em] fill-current" strokeWidth={1.25} />
-          </span>{" "}
+          <SectionIcon>
+            <ComponentIcon className="fill-current" strokeWidth={1.25} />
+          </SectionIcon>{" "}
           edition
-        </h2>
+        </SectionHeading>
         <p className="text-muted-foreground leading-relaxed text-balance sm:text-lg">
           Start with the stack you already use.
         </p>
@@ -107,7 +102,7 @@ export function EditionPicker() {
               className="col-start-1 row-start-2 flex min-w-0 flex-col gap-6 data-[state=inactive]:invisible sm:gap-8"
             >
               <CodeBlock className="border-border grow rounded-xl">
-                <CodeBlockHeader className="bg-muted/50 border-b px-4 py-3">
+                <CodeBlockHeader className="bg-muted/50 border-b px-4 pb-3">
                   <CodeBlockTitle className="flex items-center *:[svg]:me-2">
                     <Terminal aria-hidden className="size-4" />
                     Run locally
@@ -134,7 +129,7 @@ export function EditionPicker() {
                 </CodeBlockHeader>
                 <CodeBlockContent
                   wrap
-                  className="p-4 text-xs/6 group-has-data-[slot=code-block-header]/code-block:pt-4 sm:text-sm/7"
+                  className="p-4 text-xs leading-6 group-has-data-[slot=code-block-header]/code-block:pt-4 sm:text-sm sm:leading-7"
                 >
                   {commands.map((command) => (
                     <CodeBlockLine
@@ -142,10 +137,10 @@ export function EditionPicker() {
                       className="grid grid-cols-[1rem_1fr] gap-2 wrap-anywhere before:min-w-0 before:text-center before:content-['$'/''] before:select-none"
                     >
                       {/* Prefer wrapping at URL path boundaries on narrow screens. */}
-                      {command.split(/(?<=\w\/)/).map((part) => (
+                      {command.split(/(?<=\w\/)/).map((part, index) => (
                         <Fragment key={part}>
+                          {index > 0 && <wbr />}
                           {part}
-                          <wbr />
                         </Fragment>
                       ))}
                     </CodeBlockLine>
@@ -155,7 +150,7 @@ export function EditionPicker() {
               <Button
                 asChild
                 size="lg"
-                className="h-11 gap-2 self-center pr-4 text-[0.9375rem]/5 font-[550] tracking-[-0.01em] has-data-[icon=inline-start]:pl-3.5"
+                className="h-11 gap-2 self-center pr-4 text-[0.9375rem] leading-5 font-[550] tracking-[-0.01em] has-data-[icon=inline-start]:pl-3.5"
               >
                 <a href={repository} target="_blank" rel="noreferrer" aria-label={`View on GitHub — ${stack}`}>
                   <SimpleIcon icon={siGithub} aria-hidden data-icon="inline-start" className="fill-current" />

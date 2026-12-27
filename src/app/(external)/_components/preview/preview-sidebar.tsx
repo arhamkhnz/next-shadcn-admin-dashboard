@@ -3,6 +3,7 @@ import { ChevronRight, EllipsisVertical, Mail, PlusCircle } from "lucide-react";
 import { siX } from "simple-icons";
 
 import { AppLogo } from "@/components/app-logo";
+import { buttonVariants } from "@/components/ui/button";
 import { APP_CONFIG } from "@/config/app-config";
 import { rootUser } from "@/data/users";
 import { type NavBadge, sidebarItems } from "@/navigation/sidebar/sidebar-items";
@@ -30,21 +31,18 @@ export function PreviewSidebar() {
         <AppLogo className="size-4" />
         {APP_CONFIG.name}
       </div>
-      <div className="min-h-0 flex-1 overflow-clip">
-        <div className="flex items-center gap-2 p-2">
-          <span className="bg-primary text-primary-foreground hover:bg-primary/90 flex h-8 flex-1 items-center gap-2 rounded-md px-2 transition-colors">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-clip p-2 *:shrink-0">
+        <div className="flex items-center gap-2">
+          <span className="bg-primary text-primary-foreground hover:bg-primary/90 flex h-8 flex-1 items-center gap-2 rounded-md px-2">
             <PlusCircle className="size-4" />
             Quick Create
           </span>
-          <span
-            title="Inbox"
-            className="bg-background hover:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/50 grid size-9 place-items-center rounded-lg border transition-colors"
-          >
-            <Mail className="size-4" />
+          <span title="Inbox" className={buttonVariants({ variant: "outline", size: "icon-lg" })}>
+            <Mail />
           </span>
         </div>
         {sidebarItems.map((group) => (
-          <div key={group.id} className="p-2">
+          <div key={group.id}>
             {group.label && (
               <p className="text-sidebar-foreground/70 flex h-8 items-center px-2 text-xs font-medium">{group.label}</p>
             )}
@@ -54,7 +52,6 @@ export function PreviewSidebar() {
                   <span
                     className={cn(
                       row,
-                      "transition-colors",
                       item.disabled && "pointer-events-none opacity-50",
                       item.id === "default" && "bg-sidebar-accent text-sidebar-accent-foreground font-medium",
                     )}

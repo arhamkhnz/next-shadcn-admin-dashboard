@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>Font sample</title>
+  <style>
+    #sample {
+      --color-stone-50: oklch(98.5% 0.001 106.423);
+      --color-stone-200: oklch(92.3% 0.003 48.717);
+      --color-stone-300: oklch(86.9% 0.005 56.366);
+      --color-stone-400: oklch(70.9% 0.01 56.259);
+      --color-stone-500: oklch(55.3% 0.013 58.071);
+      --color-neutral-800: oklch(26.9% 0 none);
+    }
+  </style>
+  <g id="sample" transform="rotate(9 96 96)">
+    <defs>
+      <linearGradient id="base">
+        <stop stop-color="var(--color-stone-400)" />
+        <stop offset=".14" stop-color="var(--color-stone-300)" />
+        <stop offset=".8" stop-color="var(--color-stone-400)" />
+        <stop offset="1" stop-color="var(--color-stone-500)" />
+      </linearGradient>
+      <radialGradient id="key" cx="50%" cy="100%" r="110%">
+        <stop stop-color="white" />
+        <stop offset="1" stop-color="var(--color-stone-200)" />
+      </radialGradient>
+    </defs>
+    <rect x="32" y="47" width="128" height="110" rx="22" fill="var(--color-stone-500)" />
+    <rect x="32" y="45" width="128" height="110" rx="22" fill="url(#base)" />
+    <rect x="32" y="39" width="128" height="110" rx="22" fill="var(--color-stone-300)" />
+    <rect x="32" y="35" width="128" height="110" rx="22" fill="var(--color-stone-50)" stroke="var(--color-stone-300)" />
+    <rect x="39" y="42" width="114" height="96" rx="16" fill="url(#key)" stroke="black" stroke-opacity=".05" />
+    <text x="94" y="110" text-anchor="middle" font-size="57" font-weight="550" letter-spacing="-3" fill="var(--color-neutral-800)">Aa</text>
+  </g>
+</svg>

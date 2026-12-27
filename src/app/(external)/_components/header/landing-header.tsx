@@ -32,14 +32,14 @@ export function LandingHeader() {
         <NavigationMenu
           aria-label="Main"
           viewport={false}
-          className="col-span-4 hidden w-max justify-self-center md:flex"
+          className="col-span-4 w-max justify-self-center max-md:hidden"
         >
           <NavigationMenuList className="gap-2 lg:gap-4">
             {navigation.map(({ href, label }) => (
               <NavigationMenuItem key={href}>
                 <NavigationMenuLink
                   href={href}
-                  className="text-muted-foreground hover:text-foreground focus:text-foreground px-1.5 font-medium transition-colors hover:bg-transparent focus:bg-transparent lg:px-2 lg:text-[0.9375rem]"
+                  className="text-muted-foreground hover:text-foreground focus:text-foreground font-medium transition-colors hover:bg-transparent focus:bg-transparent max-lg:px-1.5 lg:text-[0.9375rem]"
                 >
                   {label}
                 </NavigationMenuLink>

@@ -1,6 +1,7 @@
+import { MetricCards } from "@/app/(main)/dashboard/default/_components/metric-cards";
+
 import { CustomerActivityChart } from "./customer-activity-chart";
 import { CustomersTable } from "./customers-table";
-import { MetricCards } from "./metric-cards";
 import { PreviewHeader } from "./preview-header";
 import { PreviewSidebar } from "./preview-sidebar";
 
@@ -19,7 +20,8 @@ export function DashboardPreview() {
           <PreviewSidebar />
           <div className="min-w-0 flex-1 mask-b-from-[calc(100%-2rem)]">
             <PreviewHeader />
-            <div className="flex flex-col gap-6 p-6">
+            {/* Keep the dashboard metrics in one row even below the xl breakpoint. */}
+            <div className="flex flex-col gap-6 p-6 *:first:grid-cols-4">
               <MetricCards />
               <CustomerActivityChart />
               <CustomersTable />

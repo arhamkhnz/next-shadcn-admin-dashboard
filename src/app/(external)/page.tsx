@@ -16,8 +16,6 @@ import { SponsorSection } from "./_components/sponsor-section";
 import { TechStack } from "./_components/tech-stack";
 
 export const metadata: Metadata = {
-  title: APP_CONFIG.meta.title,
-  description: APP_CONFIG.meta.description,
   alternates: {
     canonical: "/",
   },
@@ -32,32 +30,35 @@ export const metadata: Metadata = {
 };
 
 export default function LandingPage() {
+  const homepageUrl = new URL("/", APP_CONFIG.url).href;
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": `${APP_CONFIG.url}/#website`,
+        "@id": `${homepageUrl}#website`,
         name: APP_CONFIG.name,
         description: APP_CONFIG.meta.description,
-        url: new URL("/", APP_CONFIG.url).href,
+        url: homepageUrl,
         inLanguage: "en",
       },
       {
         "@type": "SoftwareSourceCode",
-        "@id": `${APP_CONFIG.url}/#source-code`,
+        "@id": `${homepageUrl}#source-code`,
         name: APP_CONFIG.name,
         description: APP_CONFIG.meta.description,
-        url: new URL("/", APP_CONFIG.url).href,
+        url: homepageUrl,
         codeRepository: APP_CONFIG.repository,
         license: `${APP_CONFIG.repository}/blob/main/LICENSE`,
         programmingLanguage: "TypeScript",
         runtimePlatform: "Next.js, React",
-        isPartOf: { "@id": `${APP_CONFIG.url}/#website` },
+        isPartOf: { "@id": `${homepageUrl}#website` },
         author: {
           "@type": "Person",
           name: "Arham Khan",
-          url: "https://github.com/arhamkhnz",
+          alternateName: "arhamkhnz",
+          url: "https://arhamkhnz.com",
+          sameAs: ["https://github.com/arhamkhnz", "https://x.com/arhamkhnz"],
         },
       },
     ],
@@ -74,7 +75,7 @@ export default function LandingPage() {
       />
       <LandingHeader />
       <div className="mx-auto max-w-[clamp(70rem,75vw,81rem)] px-4 sm:px-5">
-        <main className="grid grid-cols-12 *:col-span-full">
+        <main className="grid grid-cols-1">
           <HeroSection />
           <DashboardPreview />
           <TechStack />
