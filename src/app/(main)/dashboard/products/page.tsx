@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { createScreenMetadata } from "@/app/social/screen-metadata";
 
 import { AddProductDrawer } from "./_components/add-product-drawer";
 import { Products } from "./_components/products";
 
-export const metadata: Metadata = {
+export const metadata = createScreenMetadata({
   title: "Product Catalog with shadcn/ui",
   description:
     "Find products by name or SKU, compare prices and stock levels, and copy a listing to start a new draft.",
-  alternates: { canonical: "/dashboard/products" },
-};
+  canonical: "/dashboard/products",
+});
 
 export default function Page() {
   return (

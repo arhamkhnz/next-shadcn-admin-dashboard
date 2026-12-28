@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createScreenMetadata } from "@/app/social/screen-metadata";
 
 import { CalendarPanel } from "./_components/calendar-panel";
 import { FocusCard } from "./_components/focus-card";
@@ -10,13 +10,11 @@ import { SummaryCards } from "./_components/summary-cards";
 import { TasksSection } from "./_components/tasks-section";
 import { WeeklySummaryCard } from "./_components/weekly-summary-card";
 
-export const metadata: Metadata = {
+export const metadata = createScreenMetadata({
   title: "Productivity Dashboard with shadcn/ui",
   description: "Check off today’s tasks, review project deadlines, and see how close you are to your weekly goals.",
-  alternates: {
-    canonical: "/dashboard/productivity",
-  },
-};
+  canonical: "/dashboard/productivity",
+});
 
 export default function Page() {
   return (

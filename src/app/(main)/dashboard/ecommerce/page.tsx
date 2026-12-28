@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { Settings2 } from "lucide-react";
-import type { Metadata } from "next";
 
+import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
@@ -14,13 +14,11 @@ import { StoreTraffic } from "./_components/store-traffic";
 import { TopProducts } from "./_components/top-products";
 import { TrafficSources } from "./_components/traffic-sources";
 
-export const metadata: Metadata = {
+export const metadata = createScreenMetadata({
   title: "E-commerce Dashboard with shadcn/ui",
   description: "Review store sales and inventory, then find orders that still need payment or fulfillment.",
-  alternates: {
-    canonical: "/dashboard/ecommerce",
-  },
-};
+  canonical: "/dashboard/ecommerce",
+});
 
 export default function Page() {
   const formattedDate = format(new Date(), "EEEE, do MMMM yyyy");

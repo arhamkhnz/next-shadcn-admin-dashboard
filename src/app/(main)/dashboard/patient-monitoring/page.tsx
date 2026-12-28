@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { Network, Printer, Volume2 } from "lucide-react";
-import type { Metadata } from "next";
 
+import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -10,13 +10,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { patients } from "./_components/data";
 import { PatientMonitoring } from "./_components/patient-monitoring";
 
-export const metadata: Metadata = {
+export const metadata = createScreenMetadata({
   title: "Patient Monitoring Dashboard with shadcn/ui",
   description: "Explore simulated patient data, including ECG waveforms, heart rate trends, oxygen levels, and alerts.",
-  alternates: {
-    canonical: "/dashboard/patient-monitoring",
-  },
-};
+  canonical: "/dashboard/patient-monitoring",
+});
 
 export default function Page() {
   const now = new Date();

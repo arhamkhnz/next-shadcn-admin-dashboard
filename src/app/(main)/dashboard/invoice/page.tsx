@@ -1,17 +1,15 @@
 import { Save, Send } from "lucide-react";
-import type { Metadata } from "next";
 
+import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Button } from "@/components/ui/button";
 
 import { Invoice } from "./_components/invoice";
 
-export const metadata: Metadata = {
+export const metadata = createScreenMetadata({
   title: "Invoice Generator with shadcn/ui",
   description: "Create and print a client invoice with a live preview of line items, taxes, discounts, and the total.",
-  alternates: {
-    canonical: "/dashboard/invoice",
-  },
-};
+  canonical: "/dashboard/invoice",
+});
 
 export default function Page() {
   return (

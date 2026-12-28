@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { Download, RotateCw, Settings2 } from "lucide-react";
-import type { Metadata } from "next";
 
+import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -14,13 +14,11 @@ import { TransactionsOverviewCard } from "./_components/transactions-overview-ca
 import { UpcomingTransactions } from "./_components/upcoming-transactions";
 import { Wallet } from "./_components/wallet";
 
-export const metadata: Metadata = {
+export const metadata = createScreenMetadata({
   title: "Personal Finance Dashboard with shadcn/ui",
   description: "Compare income and spending, check your savings rate, and see which bills are due next.",
-  alternates: {
-    canonical: "/dashboard/finance",
-  },
-};
+  canonical: "/dashboard/finance",
+});
 
 export default function Page() {
   const formattedDate = format(new Date(), "EEEE, do MMMM yyyy");

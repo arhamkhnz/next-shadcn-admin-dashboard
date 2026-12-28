@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
+import { createScreenMetadata } from "@/app/social/screen-metadata";
 
 import { Calendar } from "./_components/calendar";
 
-export const metadata: Metadata = {
+export const metadata = createScreenMetadata({
   title: "Event Calendar with shadcn/ui",
   description: "See meetings, workshops, and deadlines in one calendar, from a single day to a full month.",
-  alternates: {
-    canonical: "/dashboard/calendar",
-  },
-};
+  canonical: "/dashboard/calendar",
+});
 
 export default function Page() {
   return <Calendar />;
