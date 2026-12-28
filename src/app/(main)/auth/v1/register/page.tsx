@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Command } from "lucide-react";
 
+import { ScreenGuide } from "@/app/(main)/_components/screen-guide";
 import { createScreenMetadata } from "@/app/social/screen-metadata";
 
 import { RegisterForm } from "../../_components/register-form";
@@ -16,6 +17,11 @@ export const metadata = createScreenMetadata({
 export default function RegisterV1() {
   return (
     <div className="flex h-dvh">
+      {/* To remove the guide from this signup page, delete the div below and the ScreenGuide import.
+          To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
+      <div className="absolute top-2 left-2">
+        <ScreenGuide />
+      </div>
       <div className="bg-background flex w-full items-center justify-center p-8 lg:w-2/3">
         <div className="w-full max-w-md space-y-10 py-24 lg:py-32">
           <div className="space-y-4 text-center">

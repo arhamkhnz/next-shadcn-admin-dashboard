@@ -5,6 +5,7 @@ import * as React from "react";
 import { cn } from "cn";
 import { Check, EllipsisVertical, LogOut, PenLine, Settings2, UserPlus, UsersRound } from "lucide-react";
 
+import { ScreenGuide } from "@/app/(main)/_components/screen-guide";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -126,7 +127,12 @@ export function MailSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenu className="gap-1">{mailNavigation.navFooter.map(renderNavItem)}</SidebarMenu>
+        <SidebarMenu className="gap-1">
+          {/* To remove the guide from Mail, delete <ScreenGuide /> and its import.
+              To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
+          <ScreenGuide />
+          {mailNavigation.navFooter.map(renderNavItem)}
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );

@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 
 import { cn } from "cn";
 
+import { ScreenGuide } from "@/app/(main)/_components/screen-guide";
 import { AppSidebar } from "@/app/(main)/dashboard/_components/sidebar/app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -11,7 +12,6 @@ import { users } from "@/data/users";
 import { getPreference } from "@/server/server-actions";
 
 import { AccountSwitcher } from "./_components/header/account-switcher";
-import { GitHubRepositoriesMenu } from "./_components/header/github-repositories-menu";
 import { LayoutControls } from "./_components/header/layout-controls";
 import { SearchDialog } from "./_components/header/search-dialog";
 import { ThemeSwitcher } from "./_components/header/theme-switcher";
@@ -61,9 +61,12 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
               <SearchDialog />
             </div>
             <div className="flex items-center gap-2">
+              {/* To remove the entire menu from the dashboard header, delete <ScreenGuide /> and its import.
+                  To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts.
+                  This keeps the Editions menu in the dashboard header. */}
+              <ScreenGuide />
               <LayoutControls />
               <ThemeSwitcher />
-              <GitHubRepositoriesMenu />
               <AccountSwitcher users={users} />
             </div>
           </div>
