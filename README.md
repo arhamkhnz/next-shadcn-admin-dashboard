@@ -67,15 +67,15 @@ Open **Code & editions** on any screen to view its source.
 - [Split-screen signup](https://studio-admin.arhamkhnz.com/auth/v1/register)
 - [Branded signup](https://studio-admin.arhamkhnz.com/auth/v2/register)
 
-The demo uses sample data. To enable sign-in and permissions, connect your own authentication provider and backend.
+### Roadmap
 
-<details>
-<summary>Roadmap</summary>
+- Healthcare dashboard
+- Restaurant dashboard
+- Hotel dashboard
+- Role-based access control
+- Multi-tenancy support
 
-- Healthcare, restaurant, and hotel dashboards
-- Role-based access control and multi-tenancy support
-
-</details>
+_\* The demo uses sample data. To enable sign-in and permissions, connect your own authentication provider and backend._
 
 ## Getting started
 
@@ -109,17 +109,11 @@ Questions about setup or customization? [Read the FAQ ↗](https://studio-admin.
 
 ## Tech stack
 
-| Category | Technology |
-| --- | --- |
-| Framework | Next.js 16 with App Router, React 19 |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Components | shadcn/ui, Radix UI |
-| Charts | Recharts |
-| Tables | TanStack Table |
-| Forms and validation | React Hook Form, Zod |
-| State management | Zustand |
-| Tooling | Biome, Husky |
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS v4, shadcn/ui, Radix UI
+- TanStack Table, Recharts
+- React Hook Form, Zod, Zustand
+- Biome, Husky
 
 ## Project structure
 
@@ -148,8 +142,6 @@ See the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-
 
 Open **Preferences** in the [dashboard](https://studio-admin.arhamkhnz.com/dashboard/default) to change the theme, font, and layout.
 
-Looking for individual blocks? Explore [Studio Blocks ↗](https://studio-blocks.arhamkhnz.com/).
-
 ## Contributing
 
 Contributions are welcome. Please read the [contribution guidelines](./CONTRIBUTING.md) before opening a pull request.
@@ -160,9 +152,7 @@ Have a screen or feature in mind? [Open an issue ↗](https://github.com/arhamkh
 
 ## Support the project
 
-The demo says I made $1,250. My bank disagrees.
-
-[❤️ Sponsor Studio Admin](https://github.com/sponsors/arhamkhnz)
+[❤️ Sponsor Studio Admin](https://github.com/sponsors/arhamkhnz) and I’ll feature your name or logo here in the README.
 
 ## License
 
