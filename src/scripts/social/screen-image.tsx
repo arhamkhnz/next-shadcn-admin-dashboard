@@ -1,18 +1,16 @@
 import { ImageResponse } from "next/og";
 
-import geistMedium from "geist/fonts/geist-sans/Geist-Medium.ttf?social";
-import geistSemiBold from "geist/fonts/geist-sans/Geist-SemiBold.ttf?social";
 import { siShadcnui } from "simple-icons";
 import colors from "tailwindcss/colors";
 
-import { AppLogo } from "@/components/app-logo";
-import { APP_CONFIG } from "@/config/app-config";
+import type { ScreenCard } from "../../app/social/screen-metadata";
+import { AppLogo } from "../../components/app-logo";
+import { APP_CONFIG } from "../../config/app-config";
+import { toHex } from "./illustration";
+import { readFileSync } from "node:fs";
 
-import { loadIllustration, toHex } from "./illustration";
-import type { ScreenCard } from "./screen-metadata";
-
-const medium = Buffer.from(geistMedium);
-const semiBold = Buffer.from(geistSemiBold);
+const medium = readFileSync(require.resolve("geist/fonts/geist-sans/Geist-Medium.ttf"));
+const semiBold = readFileSync(require.resolve("geist/fonts/geist-sans/Geist-SemiBold.ttf"));
 const foreground = toHex(colors.neutral[950]);
 
 function Guides({ size, accent }: { size: number; accent: string }) {
@@ -57,9 +55,8 @@ function Guides({ size, accent }: { size: number; accent: string }) {
   );
 }
 
-export function createScreenImage(card: ScreenCard, size: { width: number; height: number }) {
-  const { before, after, fontSize, icon } = card;
-  const src = loadIllustration(icon);
+export function createScreenImage(card: ScreenCard, src: string, size: { width: number; height: number }) {
+  const { before, after, fontSize } = card;
   const accent = toHex(colors[card.accent][500]);
   const tile = Math.round(fontSize * 1.13);
   const radius = Math.round(tile * 0.24);

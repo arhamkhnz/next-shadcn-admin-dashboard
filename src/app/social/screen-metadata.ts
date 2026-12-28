@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
 
-import { type ScreenIconName, screenGroups } from "@/app/(external)/_components/screens/screen-groups";
-import { APP_CONFIG } from "@/config/app-config";
+import { APP_CONFIG } from "../../config/app-config";
+import { type ScreenIconName, screenGroups } from "../(external)/_components/screens/screen-groups";
+
+export const imageSizes = {
+  "og.png": { width: 1200, height: 630 },
+  "x.png": { width: 1200, height: 600 },
+};
+
+const homepageImageAlt =
+  "Studio Admin — 28 open-source dashboard screens. 4 editions. " +
+  "Badges for Next.js, TanStack, React, TypeScript, Tailwind CSS, and shadcn/ui.";
+
+function socialImage(file: keyof typeof imageSizes, url: string, alt: string) {
+  return { ...imageSizes[file], url, type: "image/png", alt };
+}
 
 export const socialMetadata = {
   openGraph: {
@@ -10,17 +23,14 @@ export const socialMetadata = {
     locale: "en_US",
     // Next.js resolves "./" against the current page path.
     url: "./",
+    images: [socialImage("og.png", "/opengraph-image.png", homepageImageAlt)],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@arhamkhnz",
+    images: [socialImage("x.png", "/twitter-image.png", homepageImageAlt)],
   },
 } satisfies Metadata;
-
-export const imageSizes = {
-  "og.png": { width: 1200, height: 630 },
-  "x.png": { width: 1200, height: 600 },
-};
 
 type Headline = [
   before: string,
@@ -82,12 +92,8 @@ export function createScreenMetadata({ title, description, canonical }: ScreenMe
   const card = screenCards.find(({ href }) => href === canonical);
   if (!card) throw new Error(`Missing social image for ${canonical}`);
 
-  const image = (file: keyof typeof imageSizes) => ({
-    ...imageSizes[file],
-    url: `/social/${card.icon}/${file}`,
-    type: "image/png",
-    alt: `${APP_CONFIG.name} — ${card.before} ${card.after} with shadcn/ui`,
-  });
+  const alt = `${APP_CONFIG.name} — ${card.before} ${card.after} with shadcn/ui`;
+  const image = (file: keyof typeof imageSizes) => socialImage(file, `/social/${card.icon}/${file}`, alt);
 
   return {
     title,

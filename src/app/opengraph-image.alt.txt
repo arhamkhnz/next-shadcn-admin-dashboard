@@ -1,1 +1,0 @@
-Studio Admin — 28 open-source dashboard screens. 4 editions. Badges for Next.js, TanStack, React, TypeScript, Tailwind CSS, and shadcn/ui.

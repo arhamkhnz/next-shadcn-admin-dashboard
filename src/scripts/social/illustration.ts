@@ -1,10 +1,6 @@
-import type { ScreenIconName } from "@/app/(external)/_components/screens/screen-groups";
-
-const illustrations = import.meta.glob<string>("/public/screen-illustrations/*.svg", {
-  eager: true,
-  import: "default",
-  query: "?social",
-});
+import type { ScreenIconName } from "../../app/(external)/_components/screens/screen-groups";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 function channel(linear: number) {
   const value = linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055;
@@ -34,8 +30,7 @@ export function toHex(color: string) {
 }
 
 export function loadIllustration(icon: ScreenIconName) {
-  const svg = illustrations[`/public/screen-illustrations/${icon}.svg`];
-  if (!svg) throw new Error(`Missing illustration for ${icon}`);
+  const svg = readFileSync(join("public", "screen-illustrations", `${icon}.svg`), "utf8");
   const light = svg.match(/:root\s*\{([^}]+)\}/)?.[1] ?? "";
   const colors = new Map<string, string>();
   for (const [, name, value] of light.matchAll(/(--[\w-]+):\s*([^;]+);/g)) {
