@@ -98,9 +98,10 @@ export function ScreenGuide() {
         className={cn(
           "bg-popover text-popover-foreground ring-foreground/10 flex-col gap-2.5 rounded-lg p-2.5 text-left text-sm shadow-md ring-1 outline-hidden open:flex",
           "fixed inset-0 m-auto h-fit max-h-[calc(100%-0.5rem)] w-72 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain",
-          // Use the roomier side of the trigger, falling back to the viewport center without anchor positioning.
-          "[position-area:bottom] [position-try:most-height_flip-block]",
-          "supports-[position-area:bottom]:inset-auto supports-[position-area:bottom]:mx-2 supports-[position-area:bottom]:my-1",
+          // Align to the trigger's end, then try its start or center on the roomier side.
+          "[position-area:block-end_span-inline-start]",
+          "[position-try:most-height_flip-block,flip-inline,flip-block_flip-inline,bottom,top]",
+          "supports-[position-area:bottom]:inset-auto supports-[position-area:bottom]:mx-0 supports-[position-area:bottom]:my-1",
           "transition transition-discrete duration-100 ease-out motion-reduce:transition-none",
           "not-open:scale-95 not-open:opacity-0 starting:scale-95 starting:opacity-0",
         )}
