@@ -17,18 +17,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import type { NavMainItem } from "@/navigation/sidebar/sidebar-items";
 import { sidebarItems } from "@/navigation/sidebar/sidebar-items";
-
-type SearchItem = {
-  id: string;
-  group: string;
-  label: string;
-  url: string;
-  icon?: NavMainItem["icon"];
-  disabled?: boolean;
-  newTab?: boolean;
-};
 
 const sidebarGroupLabels = new Set(sidebarItems.flatMap((group) => (group.label ? [group.label] : [])));
 
@@ -36,18 +25,21 @@ function getSubItemGroup(groupLabel: string | undefined, itemTitle: string) {
   return sidebarGroupLabels.has(itemTitle) ? (groupLabel ?? "Other") : itemTitle;
 }
 
-const searchItems: SearchItem[] = sidebarItems.flatMap((group) =>
+const searchItems = sidebarItems.flatMap((group) =>
   group.items.flatMap((item) => {
+    if (item.disabled) return [];
+
     if (item.subItems) {
-      return item.subItems.map((sub) => ({
-        id: sub.id,
-        group: getSubItemGroup(group.label, item.title),
-        label: sub.title,
-        url: sub.url,
-        icon: item.icon,
-        disabled: sub.disabled,
-        newTab: sub.newTab,
-      }));
+      return item.subItems
+        .filter((sub) => !sub.disabled)
+        .map((sub) => ({
+          id: sub.id,
+          group: getSubItemGroup(group.label, item.title),
+          label: sub.title,
+          url: sub.url,
+          icon: item.icon,
+          newTab: sub.newTab,
+        }));
     }
     return [
       {
@@ -56,18 +48,13 @@ const searchItems: SearchItem[] = sidebarItems.flatMap((group) =>
         label: item.title,
         url: item.url,
         icon: item.icon,
-        disabled: item.disabled,
         newTab: item.newTab,
       },
     ];
   }),
 );
 
-function getAvailableItems(items: SearchItem[]) {
-  return items.filter((item) => !item.disabled && !item.url.includes("coming-soon"));
-}
-
-const recommendations = getAvailableItems(searchItems);
+type SearchItem = (typeof searchItems)[number];
 
 function groupBy(items: SearchItem[]) {
   const groups = [...new Set(items.map((item) => item.group))];
@@ -79,7 +66,6 @@ function groupBy(items: SearchItem[]) {
 
 export function SearchDialog() {
   const [open, setOpen] = React.useState(false);
-  const [query, setQuery] = React.useState("");
   const router = useRouter();
 
   React.useEffect(() => {
@@ -93,14 +79,8 @@ export function SearchDialog() {
     return () => document.removeEventListener("keydown", down);
   }, []);
 
-  const handleOpenChange = (value: boolean) => {
-    setOpen(value);
-    if (!value) setQuery("");
-  };
-
   const handleSelect = (item: SearchItem) => {
-    if (item.disabled) return;
-    handleOpenChange(false);
+    setOpen(false);
     if (item.newTab) {
       window.open(item.url, "_blank", "noopener,noreferrer");
     } else {
@@ -115,7 +95,6 @@ export function SearchDialog() {
         <CommandGroup heading={group}>
           {groupItems.map((item) => (
             <CommandItem
-              disabled={item.disabled}
               key={`${group}-${item.id}`}
               value={`${item.group} ${item.label}`}
               onSelect={() => handleSelect(item)}
@@ -133,7 +112,7 @@ export function SearchDialog() {
   return (
     <>
       <Button
-        onClick={() => handleOpenChange(true)}
+        onClick={() => setOpen(true)}
         variant="link"
         className="text-muted-foreground px-0! font-normal hover:no-underline"
       >
@@ -143,12 +122,12 @@ export function SearchDialog() {
           <span className="text-xs">⌘</span>J
         </kbd>
       </Button>
-      <CommandDialog open={open} onOpenChange={handleOpenChange}>
+      <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
-          <CommandInput placeholder="Search dashboards, users, and more…" value={query} onValueChange={setQuery} />
+          <CommandInput placeholder="Search dashboards, users, and more…" />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
-            {query ? renderGroups(searchItems) : renderGroups(recommendations)}
+            {renderGroups(searchItems)}
           </CommandList>
         </Command>
       </CommandDialog>

@@ -40,8 +40,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <Link prefetch={false} href="/dashboard/default">
+            <SidebarMenuButton asChild tooltip="Back to homepage">
+              <Link prefetch={false} href="/">
                 <AppLogo />
                 <span className="text-base font-semibold">{APP_CONFIG.name}</span>
               </Link>

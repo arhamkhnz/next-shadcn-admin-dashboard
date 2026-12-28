@@ -9,7 +9,17 @@ const nextConfig = {
       {
         source: "/dashboard",
         destination: "/dashboard/default",
-        permanent: false,
+        permanent: true,
+      },
+      {
+        source: "/login",
+        destination: "/auth/v1/login",
+        permanent: true,
+      },
+      {
+        source: "/register",
+        destination: "/auth/v1/register",
+        permanent: true,
       },
     ];
   },

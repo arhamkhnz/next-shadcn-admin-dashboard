@@ -175,19 +175,31 @@ function NavItem({ item, isItemActive, isSubItemActive, isSubmenuOpen }: NavItem
 }
 
 function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
+  const content = (
+    <>
+      <NavLinkIcon item={item} showFallback={showIconFallback} />
+      <span>{item.title}</span>
+    </>
+  );
+
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild aria-disabled={item.disabled} tooltip={item.title} isActive={isActive}>
-        <Link
-          prefetch={false}
-          href={item.url}
-          target={item.newTab ? "_blank" : undefined}
-          rel={item.newTab ? "noreferrer" : undefined}
-        >
-          <NavLinkIcon item={item} showFallback={showIconFallback} />
-          <span>{item.title}</span>
-        </Link>
-      </SidebarMenuButton>
+      {item.disabled ? (
+        <SidebarMenuButton disabled tooltip={item.title}>
+          {content}
+        </SidebarMenuButton>
+      ) : (
+        <SidebarMenuButton asChild tooltip={item.title} isActive={isActive}>
+          <Link
+            prefetch={false}
+            href={item.url}
+            target={item.newTab ? "_blank" : undefined}
+            rel={item.newTab ? "noreferrer" : undefined}
+          >
+            {content}
+          </Link>
+        </SidebarMenuButton>
+      )}
       <NavItemBadge badge={item.badge} />
     </SidebarMenuItem>
   );
