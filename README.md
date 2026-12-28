@@ -4,12 +4,7 @@ A free, open-source admin dashboard template with 28 ready-to-use screens, built
 
 [![Open demo](./media/open-demo.svg)](https://studio-admin.arhamkhnz.com/dashboard/default)&ensp;[![Get started](./media/get-started.svg)](#getting-started)
 
-<a href="https://studio-admin.arhamkhnz.com/dashboard/default">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./media/default/default-dark.webp">
-    <img src="./media/default/default-light.webp" alt="Studio Admin dashboard showing revenue, customer activity, and layout preferences">
-  </picture>
-</a>
+[![Studio Admin in dark mode showing revenue, customer activity, and account growth](./media/default/default-dark.webp)](https://studio-admin.arhamkhnz.com/dashboard/default)
 
 Most admin templates I came across, free or paid, felt cluttered, outdated, or too rigid. I wanted something clean and minimal, with the flexibility to change themes, fonts, and layouts without touching the code. So I built Studio Admin.
 
