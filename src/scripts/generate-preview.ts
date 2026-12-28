@@ -133,8 +133,9 @@ async function generatePreview() {
         "--headless",
         "--no-first-run",
         "--hide-scrollbars",
+        // Keep the desktop layout and capture it at 2× for a 3840 × 2160 image.
         "--window-size=1920,1080",
-        "--force-device-scale-factor=1",
+        "--force-device-scale-factor=2",
         "--default-background-color=00000000",
         `--user-data-dir=${join(temp, "profile")}`,
         `--screenshot=${screenshot}`,
