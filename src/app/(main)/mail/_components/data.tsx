@@ -27,7 +27,7 @@ export type Attachment = {
   icon: typeof siFigma;
 };
 
-export type Mail = {
+type SampleMail = {
   id: string;
   accountId: number;
   from: Recipient;
@@ -45,6 +45,11 @@ export type Mail = {
   messageCount?: number;
 };
 
+export type Mail = SampleMail & {
+  listDate: string;
+  detailDate: string;
+};
+
 export type MailNavItem = {
   id: string;
   title: string;
@@ -59,7 +64,7 @@ type MailNavigation = {
   navFooter: MailNavItem[];
 };
 
-export const mails: Mail[] = [
+export const mails: SampleMail[] = [
   {
     id: "6c84fb90-12c4-11e1-840d-7b25c5ee775a",
     accountId: 1,

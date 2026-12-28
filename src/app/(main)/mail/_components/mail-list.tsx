@@ -1,7 +1,4 @@
 import { cn } from "cn";
-import { differenceInDays } from "date-fns/differenceInDays";
-import { format } from "date-fns/format";
-import { formatDistanceToNow } from "date-fns/formatDistanceToNow";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -79,14 +76,15 @@ export function MailList({ groups, onSelectMail }: MailListProps) {
                           </div>
                         </div>
 
-                        <div
+                        <time
+                          dateTime={item.receivedAt}
                           className={cn(
                             "text-muted-foreground shrink-0 text-xs",
                             mail.selected === item.id && "text-foreground",
                           )}
                         >
-                          {formatMailDate(item.receivedAt)}
-                        </div>
+                          {item.listDate}
+                        </time>
                       </div>
 
                       <p className="text-muted-foreground mt-2 line-clamp-2 text-xs leading-5">{item.body}</p>
@@ -100,14 +98,4 @@ export function MailList({ groups, onSelectMail }: MailListProps) {
       </div>
     </ScrollArea>
   );
-}
-
-function formatMailDate(date: string) {
-  const mailDate = new Date(date);
-
-  if (differenceInDays(new Date(), mailDate) <= 3) {
-    return formatDistanceToNow(mailDate, { addSuffix: true });
-  }
-
-  return format(mailDate, "d MMM yyyy");
 }

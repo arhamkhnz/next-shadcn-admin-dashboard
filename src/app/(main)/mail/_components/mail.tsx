@@ -9,33 +9,17 @@ import { setClientCookie } from "@/lib/cookie.client";
 
 import type { Mail } from "./data";
 import { MailInbox } from "./mail-inbox";
-import {
-  DEFAULT_MAIL_LAYOUT,
-  MAIL_DETAIL_PANEL_ID,
-  MAIL_LAYOUT_COOKIE,
-  MAIL_LIST_PANEL_ID,
-} from "./mail-layout-config";
+import { MAIL_DETAIL_PANEL_ID, MAIL_LAYOUT_COOKIE, MAIL_LIST_PANEL_ID } from "./mail-layout-config";
 import { MailView } from "./mail-view";
 import { useMail } from "./use-mail";
 
 interface MailProps {
   mails: Mail[];
-  defaultLayout: number[] | undefined;
+  defaultLayout: readonly [number, number];
 }
 
-export function MailComponent({ mails, defaultLayout = [...DEFAULT_MAIL_LAYOUT] }: MailProps) {
+export function MailComponent({ mails, defaultLayout }: MailProps) {
   const { isMobile } = useSidebar();
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) {
-    return (
-      <div className="text-muted-foreground flex size-full items-center justify-center text-sm">Loading mail...</div>
-    );
-  }
 
   return isMobile ? (
     <MailMobileLayout mails={mails} />
@@ -64,23 +48,27 @@ function MailMobileLayout({ mails }: Pick<MailProps, "mails">) {
   );
 }
 
-function MailDesktopLayout({ mails, defaultLayout = [...DEFAULT_MAIL_LAYOUT] }: MailProps) {
+function MailDesktopLayout({ mails, defaultLayout }: MailProps) {
   const [mail] = useMail();
 
   return (
     <ResizablePanelGroup
       orientation="horizontal"
-      onLayoutChanged={(layout) => {
-        const sizes = [layout[MAIL_LIST_PANEL_ID], layout[MAIL_DETAIL_PANEL_ID]];
+      defaultLayout={{ [MAIL_LIST_PANEL_ID]: defaultLayout[0], [MAIL_DETAIL_PANEL_ID]: defaultLayout[1] }}
+      onLayoutChanged={(layout, { isUserInteraction, requestedLayout }) => {
+        if (!isUserInteraction) return;
+
+        const split = requestedLayout ?? layout;
+        const sizes = [split[MAIL_LIST_PANEL_ID], split[MAIL_DETAIL_PANEL_ID]];
         setClientCookie(MAIL_LAYOUT_COOKIE, JSON.stringify(sizes));
       }}
-      className="h-full"
+      className="max-md:*:not-first:hidden! max-md:*:first:grow!"
     >
-      <ResizablePanel id={MAIL_LIST_PANEL_ID} defaultSize={`${defaultLayout[0]}%`} minSize="30%" className="min-h-0">
+      <ResizablePanel id={MAIL_LIST_PANEL_ID} minSize="30%" className="min-h-0">
         <MailInbox mails={mails} />
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel id={MAIL_DETAIL_PANEL_ID} defaultSize={`${defaultLayout[1]}%`} minSize="30%" className="min-h-0">
+      <ResizablePanel id={MAIL_DETAIL_PANEL_ID} minSize="30%" className="min-h-0">
         <MailView mail={mails.find((item) => item.id === mail.selected) || null} />
       </ResizablePanel>
     </ResizablePanelGroup>
