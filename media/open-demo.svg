@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="36" viewBox="0 0 132 36" color="#fafafa">
+  <title>Open demo</title>
+  <style>@media (prefers-color-scheme: dark) { svg { color: #171717 } rect { fill: #fafafa } }</style>
+  <rect width="132" height="36" rx="8" fill="#171717"/>
+  <text x="54" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">Open demo</text>
+  <path d="M104 23l10-10m-10 0h10v10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

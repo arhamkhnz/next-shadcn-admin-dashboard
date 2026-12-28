@@ -2,7 +2,7 @@
 
 A free, open-source admin dashboard template built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
 
-[**Live demo ↗**](https://studio-admin.arhamkhnz.com/dashboard/default) · [Website](https://studio-admin.arhamkhnz.com) · [Screens](#screens) · [Editions](#editions) · [Getting started](#getting-started) · [FAQ](https://studio-admin.arhamkhnz.com/#faq) · [Sponsor](https://github.com/sponsors/arhamkhnz)
+[![Open demo](./media/open-demo.svg)](https://studio-admin.arhamkhnz.com/dashboard/default)&ensp;[![Get started](./media/get-started.svg)](#getting-started)
 
 <a href="https://studio-admin.arhamkhnz.com/dashboard/default">
   <picture>
@@ -36,51 +36,38 @@ All four editions include the same screens. Choose the one that fits your team's
 
 ## Screens
 
-Open a screen in the demo, then select **Code & editions** to view its source and sample data where available.
+Open **Code & editions** on any screen to view its source.
 
-### Dashboards
+- [Overview](https://studio-admin.arhamkhnz.com/dashboard/default)
+- [CRM](https://studio-admin.arhamkhnz.com/dashboard/crm)
+- [Finance](https://studio-admin.arhamkhnz.com/dashboard/finance)
+- [Analytics](https://studio-admin.arhamkhnz.com/dashboard/analytics)
+- [Productivity](https://studio-admin.arhamkhnz.com/dashboard/productivity)
+- [E-commerce](https://studio-admin.arhamkhnz.com/dashboard/ecommerce)
+- [Academy](https://studio-admin.arhamkhnz.com/dashboard/academy)
+- [Logistics](https://studio-admin.arhamkhnz.com/dashboard/logistics)
+- [Infrastructure](https://studio-admin.arhamkhnz.com/dashboard/infrastructure)
+- [File manager](https://studio-admin.arhamkhnz.com/dashboard/file-manager)
+- [Patient monitoring](https://studio-admin.arhamkhnz.com/dashboard/patient-monitoring)
+- [Crypto](https://studio-admin.arhamkhnz.com/dashboard/crypto)
+- [Point of sale](https://studio-admin.arhamkhnz.com/dashboard/pos)
+- [HR](https://studio-admin.arhamkhnz.com/dashboard/hr)
+- [Products](https://studio-admin.arhamkhnz.com/dashboard/products)
+- [Mail](https://studio-admin.arhamkhnz.com/mail)
+- [Chat](https://studio-admin.arhamkhnz.com/chat)
+- [Calendar](https://studio-admin.arhamkhnz.com/dashboard/calendar)
+- [Kanban](https://studio-admin.arhamkhnz.com/dashboard/kanban)
+- [Tasks](https://studio-admin.arhamkhnz.com/dashboard/tasks)
+- [Invoice](https://studio-admin.arhamkhnz.com/dashboard/invoice)
+- [Profile](https://studio-admin.arhamkhnz.com/dashboard/profile)
+- [Users](https://studio-admin.arhamkhnz.com/dashboard/users)
+- [Roles & permissions](https://studio-admin.arhamkhnz.com/dashboard/roles)
+- [Split-screen login](https://studio-admin.arhamkhnz.com/auth/v1/login)
+- [Branded login](https://studio-admin.arhamkhnz.com/auth/v2/login)
+- [Split-screen signup](https://studio-admin.arhamkhnz.com/auth/v1/register)
+- [Branded signup](https://studio-admin.arhamkhnz.com/auth/v2/register)
 
-| Screen | What's included |
-| --- | --- |
-| [Overview ↗](https://studio-admin.arhamkhnz.com/dashboard/default) | Revenue, customer growth, and overdue payments |
-| [CRM ↗](https://studio-admin.arhamkhnz.com/dashboard/crm) | Sales pipeline, deals at risk, and upcoming meetings |
-| [Finance ↗](https://studio-admin.arhamkhnz.com/dashboard/finance) | Income, spending, and upcoming bills |
-| [Analytics ↗](https://studio-admin.arhamkhnz.com/dashboard/analytics) | Traffic sources, popular pages, and simulated visitor activity |
-| [Productivity ↗](https://studio-admin.arhamkhnz.com/dashboard/productivity) | Daily tasks and progress toward weekly goals |
-| [E-commerce ↗](https://studio-admin.arhamkhnz.com/dashboard/ecommerce) | Sales, inventory, and orders awaiting payment or fulfillment |
-| [Academy ↗](https://studio-admin.arhamkhnz.com/dashboard/academy) | Teaching schedules and overdue assignments |
-| [Logistics ↗](https://studio-admin.arhamkhnz.com/dashboard/logistics) | Shipment map, delivery delays, and customs holds |
-| [Infrastructure ↗](https://studio-admin.arhamkhnz.com/dashboard/infrastructure) | Uptime and resource usage across staging and production |
-| [File manager ↗](https://studio-admin.arhamkhnz.com/dashboard/file-manager) | Grid and list views, file details, and ownership |
-| [Patient monitoring ↗](https://studio-admin.arhamkhnz.com/dashboard/patient-monitoring) | Simulated vital signs, ECG waveforms, and alerts |
-| [Crypto ↗](https://studio-admin.arhamkhnz.com/dashboard/crypto) | Portfolio holdings, price trends, and monthly gains and losses |
-| [Point of sale ↗](https://studio-admin.arhamkhnz.com/dashboard/pos) | Orders, discounts, and simulated checkout |
-| [HR ↗](https://studio-admin.arhamkhnz.com/dashboard/hr) | Attendance, overtime, and hiring progress |
-
-### Apps & pages
-
-| Screen | What's included |
-| --- | --- |
-| [Products ↗](https://studio-admin.arhamkhnz.com/dashboard/products) | Product catalog, pricing, and stock levels |
-| [Mail ↗](https://studio-admin.arhamkhnz.com/mail) | Inbox, pinned messages, and attachments |
-| [Chat ↗](https://studio-admin.arhamkhnz.com/chat) | Customer conversations, replies, and internal notes |
-| [Calendar ↗](https://studio-admin.arhamkhnz.com/dashboard/calendar) | Daily, weekly, and monthly event views |
-| [Kanban ↗](https://studio-admin.arhamkhnz.com/dashboard/kanban) | Drag-and-drop task board |
-| [Tasks ↗](https://studio-admin.arhamkhnz.com/dashboard/tasks) | Task lists with status and priority filters |
-| [Invoice ↗](https://studio-admin.arhamkhnz.com/dashboard/invoice) | Invoice creation, live preview, and printing |
-| [Profile ↗](https://studio-admin.arhamkhnz.com/dashboard/profile) | Employee details, documents, and upcoming time off |
-| [Users ↗](https://studio-admin.arhamkhnz.com/dashboard/users) | Team members, roles, and pending invitations |
-| [Roles & permissions ↗](https://studio-admin.arhamkhnz.com/dashboard/roles) | Role owners, access levels, and review status |
-
-### Authentication
-
-| Layout | Login | Register |
-| --- | --- | --- |
-| Split screen | [Preview login ↗](https://studio-admin.arhamkhnz.com/auth/v1/login) | [Preview signup ↗](https://studio-admin.arhamkhnz.com/auth/v1/register) |
-| Branded | [Preview login ↗](https://studio-admin.arhamkhnz.com/auth/v2/login) | [Preview signup ↗](https://studio-admin.arhamkhnz.com/auth/v2/register) |
-
-> [!NOTE]
-> The demo uses sample data. The login and signup forms validate input without creating accounts or starting sessions. For production, connect your own backend and authentication provider, and enforce permissions on your server.
+The demo uses sample data. To enable sign-in and permissions, connect your own authentication provider and backend.
 
 <details>
 <summary>Roadmap</summary>
@@ -108,6 +95,8 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000) or the URL shown in your terminal.
+
+Questions about setup or customization? [Read the FAQ ↗](https://studio-admin.arhamkhnz.com/#faq)
 
 <details>
 <summary>Previous versions</summary>
@@ -157,17 +146,7 @@ See the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-
 
 ## Customization
 
-Open **Preferences** from the gear icon in the [dashboard](https://studio-admin.arhamkhnz.com/dashboard/default) to try different themes, fonts, and layouts.
-
-| What to change | Where to look |
-| --- | --- |
-| App name, URL, and the Code & editions menu | [`src/config/app-config.ts`](./src/config/app-config.ts) |
-| Sidebar navigation | [`src/navigation/sidebar/sidebar-items.ts`](./src/navigation/sidebar/sidebar-items.ts) |
-| Default theme, font, and layout | [`src/lib/preferences/preferences-config.ts`](./src/lib/preferences/preferences-config.ts) |
-| Theme presets | [`src/styles/presets/`](./src/styles/presets/) |
-| Available fonts | [`src/lib/fonts/registry.ts`](./src/lib/fonts/registry.ts) |
-
-The default theme uses shadcn/ui's neutral palette. Tangerine, Brutalist, and Soft Pop take inspiration from [tweakcn](https://tweakcn.com).
+Open **Preferences** in the [dashboard](https://studio-admin.arhamkhnz.com/dashboard/default) to change the theme, font, and layout.
 
 Looking for individual blocks? Explore [Studio Blocks ↗](https://studio-blocks.arhamkhnz.com/).
 
