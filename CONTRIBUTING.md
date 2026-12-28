@@ -14,27 +14,26 @@ The goal is to keep the codebase modular, scalable, and easy to extend.
 
 ## Project Layout
 
-We use a **colocation-based file system**. Each feature keeps its own pages, components, and logic.
+See the [project structure](./README.md#project-structure) for an overview of `src/`.
 
-```
-src
-├── app               # Next.js routes (App Router)
-│   ├── (auth)        # Auth layouts & screens
-│   ├── (main)        # Main dashboard routes
-│   │   └── (dashboard)
-│   │       ├── crm
-│   │       ├── finance
-│   │       ├── default
-│   │       └── ...
-│   └── layout.tsx
-├── components        # Shared UI components
-├── hooks             # Reusable hooks
-├── lib               # Config & utilities
-├── styles            # Tailwind / theme setup
-└── types             # TypeScript definitions
-```
+Keep each screen's code in its route folder. For example, the [CRM dashboard](./src/app/%28main%29/dashboard/crm)
+uses `page.tsx` to assemble the screen and `_components/` for its components, sample data, and schemas.
+Move code to a shared folder when another feature needs it.
 
-If you’d like a more detailed example of this setup, check out the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template), where the full structure is explained with examples.
+### Where to Contribute
+
+| Area | Path |
+| --- | --- |
+| Landing page | `src/app/(external)/` |
+| Dashboard screens | `src/app/(main)/dashboard/<screen>/` |
+| Shared dashboard header and sidebar | `src/app/(main)/dashboard/_components/` |
+| Login and signup | `src/app/(main)/auth/` |
+| Chat and Mail | `src/app/(main)/chat/` and `src/app/(main)/mail/` |
+| Sidebar navigation items | `src/navigation/sidebar/sidebar-items.ts` |
+| Shared components | `src/components/` |
+| Shared hooks and utilities | `src/hooks/` and `src/lib/` |
+| App settings | `src/config/app-config.ts` |
+| Theme presets | `src/styles/presets/` |
 
 ---
 
@@ -83,17 +82,6 @@ If you’d like a more detailed example of this setup, check out the [Next Coloc
 
 - Open a Pull Request once ready.
 - If your change adds a new UI screen or component, include a screenshot in your PR description.
-
----
-
-## Where to Contribute
-
-- **External Pages**: Landing pages or other non-dashboard routes → `src/app/(external)/`  
-- **Auth Screens**: Login, register, and authentication layouts → `src/app/(main)/auth/`  
-- **Dashboard Screens**: Feature dashboards like CRM, Finance, Analytics → `src/app/(main)/dashboard/`
-- **Components**: Reusable UI goes in `src/components/`  
-- **Hooks**: Custom logic goes in `src/hooks/`  
-- **Themes**: New presets under `src/styles/presets/`  
 
 ---
 

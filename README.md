@@ -1,6 +1,6 @@
 # Studio Admin
 
-A free, open-source admin dashboard template built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
+A free, open-source admin dashboard template with 28 ready-to-use screens, built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
 
 [![Open demo](./media/open-demo.svg)](https://studio-admin.arhamkhnz.com/dashboard/default)&ensp;[![Get started](./media/get-started.svg)](#getting-started)
 
@@ -67,6 +67,8 @@ Open **Code & editions** on any screen to view its source.
 - [Split-screen signup](https://studio-admin.arhamkhnz.com/auth/v1/register)
 - [Branded signup](https://studio-admin.arhamkhnz.com/auth/v2/register)
 
+_\* The demo uses sample data. To enable sign-in and permissions, connect your own authentication provider and backend._
+
 ### Roadmap
 
 - Healthcare dashboard
@@ -74,8 +76,6 @@ Open **Code & editions** on any screen to view its source.
 - Hotel dashboard
 - Role-based access control
 - Multi-tenancy support
-
-_\* The demo uses sample data. To enable sign-in and permissions, connect your own authentication provider and backend._
 
 ## Getting started
 
@@ -85,7 +85,9 @@ _\* The demo uses sample data. To enable sign-in and permissions, connect your o
 
 ### Run locally
 
-With Node.js and npm installed, run the following commands for the Next.js + Radix UI edition.
+We recommend Node.js 22.22.1 or later and npm.
+
+Run the following commands for the Next.js + Radix UI edition.
 
 ```bash
 git clone https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git
@@ -142,17 +144,18 @@ See the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-
 
 Open **Preferences** in the [dashboard](https://studio-admin.arhamkhnz.com/dashboard/default) to change the theme, font, and layout.
 
+- Update your app name, website URL, and repository in `src/config/app-config.ts`.
+- Set `showScreenGuide` to `false` to disable screen guides.
+
 ## Contributing
 
 Contributions are welcome. Please read the [contribution guidelines](./CONTRIBUTING.md) before opening a pull request.
-
-If you're working from a fork or an older clone, review the latest changes before syncing. Some updates may include breaking changes.
 
 Have a screen or feature in mind? [Open an issue ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/issues/new)
 
 ## Support the project
 
-[❤️ Sponsor Studio Admin](https://github.com/sponsors/arhamkhnz) and I’ll feature your name or logo here in the README.
+❤️ [Sponsor Studio Admin](https://github.com/sponsors/arhamkhnz) and I’ll feature your name or logo here in the README.
 
 ## License
 
