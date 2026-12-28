@@ -4,9 +4,8 @@ import { tasks } from "./_components/data";
 import { Tasks } from "./_components/tasks";
 
 export const metadata: Metadata = {
-  title: "Open Source Task Manager with shadcn/ui",
-  description:
-    "Explore an open source task manager for searching, filtering, organizing, and tracking work in one place.",
+  title: "Task Manager with shadcn/ui",
+  description: "Find high-priority tasks in the backlog and see which bugs and features are already in progress.",
   alternates: {
     canonical: "/dashboard/tasks",
   },

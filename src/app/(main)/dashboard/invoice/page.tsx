@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Invoice } from "./_components/invoice";
 
 export const metadata: Metadata = {
-  title: "Open Source Invoice Dashboard with shadcn/ui",
-  description:
-    "Explore an open source invoice dashboard for creating, reviewing, saving, and sending customer invoices.",
+  title: "Invoice Generator with shadcn/ui",
+  description: "Create and print a client invoice with a live preview of line items, taxes, discounts, and the total.",
   alternates: {
     canonical: "/dashboard/invoice",
   },

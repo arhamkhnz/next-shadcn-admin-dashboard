@@ -13,9 +13,8 @@ import { TrafficQuality } from "./_components/traffic-quality";
 import "@/styles/flag-icons/flags.css";
 
 export const metadata: Metadata = {
-  title: "Open Source Analytics Dashboard with shadcn/ui",
-  description:
-    "Explore an open source analytics dashboard with traffic metrics, realtime visitors, page performance, and conversion insights.",
+  title: "Web Analytics Dashboard with shadcn/ui",
+  description: "See which channels bring in visitors and compare page views, average time on page, and bounce rates.",
   alternates: {
     canonical: "/dashboard/analytics",
   },

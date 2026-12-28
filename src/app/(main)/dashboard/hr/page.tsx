@@ -13,9 +13,8 @@ import { KpiCards } from "./_components/kpi-cards";
 import { OvertimeOverview } from "./_components/overtime-overview";
 
 export const metadata: Metadata = {
-  title: "Open Source HR Dashboard with shadcn/ui",
-  description:
-    "Explore an open source HR dashboard with workforce metrics, attendance, overtime, employee tenure, and a hiring pipeline.",
+  title: "HR Dashboard with shadcn/ui",
+  description: "Review attendance and overtime trends, then see how many candidates are at each hiring stage.",
   alternates: {
     canonical: "/dashboard/hr",
   },

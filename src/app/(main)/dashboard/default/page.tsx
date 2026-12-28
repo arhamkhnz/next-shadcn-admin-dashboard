@@ -5,9 +5,8 @@ import { PerformanceOverview } from "./_components/performance-overview";
 import { SubscriberOverview } from "./_components/subscriber-overview";
 
 export const metadata: Metadata = {
-  title: "Open Source Business Dashboard with shadcn/ui",
-  description:
-    "Explore an open source admin dashboard with business metrics, customer activity, performance charts, and customer data.",
+  title: "Business Dashboard with shadcn/ui",
+  description: "Track revenue and customer growth, review recent signups, and find accounts with overdue payments.",
   alternates: {
     canonical: "/dashboard/default",
   },

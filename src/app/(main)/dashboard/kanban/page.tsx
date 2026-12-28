@@ -6,9 +6,8 @@ import { initialBoard } from "./_components/data";
 import { Kanban } from "./_components/kanban";
 
 export const metadata: Metadata = {
-  title: "Open Source Kanban Board with shadcn/ui",
-  description:
-    "Explore an open source Kanban board for organizing work, tracking progress, and managing tasks visually.",
+  title: "Kanban Board with shadcn/ui",
+  description: "Move tasks from idea to release and see what’s in development or testing on a Kanban board.",
   alternates: {
     canonical: "/dashboard/kanban",
   },

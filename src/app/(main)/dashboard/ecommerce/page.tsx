@@ -15,9 +15,8 @@ import { TopProducts } from "./_components/top-products";
 import { TrafficSources } from "./_components/traffic-sources";
 
 export const metadata: Metadata = {
-  title: "Open Source E-commerce Dashboard with shadcn/ui",
-  description:
-    "Explore an open source e-commerce dashboard with sales metrics, orders, store traffic, inventory, products, and reviews.",
+  title: "E-commerce Dashboard with shadcn/ui",
+  description: "Review store sales and inventory, then find orders that still need payment or fulfillment.",
   alternates: {
     canonical: "/dashboard/ecommerce",
   },

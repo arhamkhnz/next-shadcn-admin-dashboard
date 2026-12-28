@@ -7,9 +7,8 @@ import { LoginForm } from "../../_components/login-form";
 import { GoogleButton } from "../../_components/social-auth/google-button";
 
 export const metadata: Metadata = {
-  title: "Open Source Split Screen Login Page with shadcn/ui",
-  description:
-    "Explore an open source split screen login page with email and password fields, social sign-in, and a registration link.",
+  title: "Split-Screen Login Page with shadcn/ui",
+  description: "A split-screen login page with a welcome panel on desktop and a compact sign-in form on mobile.",
   alternates: {
     canonical: "/auth/v1/login",
   },

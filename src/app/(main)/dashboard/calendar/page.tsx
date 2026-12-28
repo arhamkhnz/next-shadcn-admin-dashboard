@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Calendar } from "./_components/calendar";
 
 export const metadata: Metadata = {
-  title: "Open Source Calendar with shadcn/ui",
-  description: "Explore an open source calendar interface for organizing events, schedules, and daily activities.",
+  title: "Event Calendar with shadcn/ui",
+  description: "See meetings, workshops, and deadlines in one calendar, from a single day to a full month.",
   alternates: {
     canonical: "/dashboard/calendar",
   },

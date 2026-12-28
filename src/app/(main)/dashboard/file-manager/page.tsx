@@ -13,9 +13,8 @@ import { FileManagerToolbar } from "./_components/file-manager-toolbar";
 import { FoldersSection } from "./_components/folders-section";
 
 export const metadata: Metadata = {
-  title: "Open Source File Manager with shadcn/ui",
-  description:
-    "Explore an open source file manager for browsing, organizing, uploading, and viewing files and folders.",
+  title: "File Manager with shadcn/ui",
+  description: "See who owns each file, when it was last updated, and whether it’s shared with others.",
   alternates: {
     canonical: "/dashboard/file-manager",
   },

@@ -11,9 +11,8 @@ import { TasksSection } from "./_components/tasks-section";
 import { WeeklySummaryCard } from "./_components/weekly-summary-card";
 
 export const metadata: Metadata = {
-  title: "Open Source Productivity Dashboard with shadcn/ui",
-  description:
-    "Explore an open source productivity dashboard with tasks, projects, focus time, notes, schedules, and weekly progress.",
+  title: "Productivity Dashboard with shadcn/ui",
+  description: "Check off today’s tasks, review project deadlines, and see how close you are to your weekly goals.",
   alternates: {
     canonical: "/dashboard/productivity",
   },

@@ -15,9 +15,8 @@ import { UpcomingTransactions } from "./_components/upcoming-transactions";
 import { Wallet } from "./_components/wallet";
 
 export const metadata: Metadata = {
-  title: "Open Source Finance Dashboard with shadcn/ui",
-  description:
-    "Explore an open source personal finance dashboard with net worth, spending, income sources, account allocation, transactions, and wallets.",
+  title: "Personal Finance Dashboard with shadcn/ui",
+  description: "Compare income and spending, check your savings rate, and see which bills are due next.",
   alternates: {
     canonical: "/dashboard/finance",
   },

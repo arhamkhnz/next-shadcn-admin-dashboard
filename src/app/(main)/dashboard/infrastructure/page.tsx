@@ -8,9 +8,8 @@ import { ProjectEnvironments } from "./_components/project-environments";
 import "@/styles/flag-icons/flags.css";
 
 export const metadata: Metadata = {
-  title: "Open Source Infrastructure Dashboard with shadcn/ui",
-  description:
-    "Explore an open source infrastructure dashboard with environments, server health, uptime, resource usage, and deployment status.",
+  title: "Infrastructure Dashboard with shadcn/ui",
+  description: "Compare uptime, response times, and resource usage across staging and production environments.",
   alternates: {
     canonical: "/dashboard/infrastructure",
   },

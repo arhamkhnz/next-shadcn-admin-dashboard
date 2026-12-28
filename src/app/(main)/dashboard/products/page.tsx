@@ -4,8 +4,9 @@ import { AddProductDrawer } from "./_components/add-product-drawer";
 import { Products } from "./_components/products";
 
 export const metadata: Metadata = {
-  title: "Open Source Product Management Dashboard with shadcn/ui",
-  description: "Manage an ecommerce product catalog with categories, inventory, availability, pricing, and sales.",
+  title: "Product Catalog with shadcn/ui",
+  description:
+    "Find products by name or SKU, compare prices and stock levels, and copy a listing to start a new draft.",
   alternates: { canonical: "/dashboard/products" },
 };
 

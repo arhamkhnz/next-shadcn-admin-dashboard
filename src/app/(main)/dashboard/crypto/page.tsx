@@ -13,9 +13,8 @@ import { PortfolioHoldings } from "./_components/portfolio-holdings";
 import { PriceChart } from "./_components/price-chart";
 
 export const metadata: Metadata = {
-  title: "Open Source Crypto Dashboard with shadcn/ui",
-  description:
-    "Explore an open source crypto dashboard UI with portfolio holdings, price charts, exchange allocation, and account activity.",
+  title: "Crypto Portfolio Dashboard with shadcn/ui",
+  description: "Review monthly gains and losses, price trends, and the share of the portfolio held on each exchange.",
   alternates: {
     canonical: "/dashboard/crypto",
   },

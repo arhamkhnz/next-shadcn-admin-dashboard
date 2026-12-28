@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(APP_CONFIG.url),
   applicationName: APP_CONFIG.name,
   authors: [{ name: "Arham Khan", url: "https://github.com/arhamkhnz" }],
-  title: APP_CONFIG.meta.title,
+  title: {
+    default: APP_CONFIG.meta.title,
+    template: `%s | ${APP_CONFIG.name}`,
+  },
   description: APP_CONFIG.meta.description(screenCount),
   robots: { "max-image-preview": "large" },
   openGraph: {

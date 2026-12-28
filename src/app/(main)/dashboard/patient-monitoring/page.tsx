@@ -11,9 +11,8 @@ import { patients } from "./_components/data";
 import { PatientMonitoring } from "./_components/patient-monitoring";
 
 export const metadata: Metadata = {
-  title: "Open Source Patient Monitoring Dashboard with shadcn/ui",
-  description:
-    "Explore an open source patient monitoring dashboard with live vital signs, ECG waveforms, patient trends, alarms, and device status.",
+  title: "Patient Monitoring Dashboard with shadcn/ui",
+  description: "Explore simulated patient data, including ECG waveforms, heart rate trends, oxygen levels, and alerts.",
   alternates: {
     canonical: "/dashboard/patient-monitoring",
   },
