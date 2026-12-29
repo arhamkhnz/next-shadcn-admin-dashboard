@@ -1,0 +1,61 @@
+import { format } from "date-fns";
+
+import { createScreenMetadata } from "@/app/social/screen-metadata";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+import { DailyGoals } from "./_components/daily-goals";
+import { HeartRate } from "./_components/heart-rate";
+import { KpiStrip } from "./_components/kpi-strip";
+import { SleepStages } from "./_components/sleep-stages";
+import { WorkoutToolbar } from "./_components/workout-toolbar";
+
+export const metadata = createScreenMetadata({
+  title: "Health & Fitness Dashboard with shadcn/ui",
+  description: "Track daily activity, heart rate, sleep patterns, and health readings.",
+  canonical: "/dashboard/health-fitness",
+});
+
+export default function Page() {
+  const today = new Date();
+  const date = format(today, "yyyy-MM-dd");
+
+  return (
+    <div className="@container/main flex flex-col gap-4">
+      <header className="flex flex-col gap-5 @2xl:flex-row @2xl:items-center @2xl:justify-between">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl leading-none tracking-tighter">Good Afternoon, Arham</h1>
+          <p className="text-muted-foreground text-sm @lg:text-base">{format(today, "EEEE, MMMM d")}</p>
+        </div>
+
+        <DailyGoals />
+      </header>
+
+      <Tabs defaultValue="overview" className="gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <TabsList aria-label="Health and fitness" className="max-w-full justify-start gap-1 overflow-x-auto">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+            <TabsTrigger value="sleep">Sleep</TabsTrigger>
+            <TabsTrigger value="workouts">Workouts</TabsTrigger>
+          </TabsList>
+
+          <WorkoutToolbar today={date} />
+        </div>
+
+        <TabsContent value="overview" className="grid grid-cols-1 gap-4 @2xl:grid-cols-12">
+          <KpiStrip />
+          <div className="col-span-full min-w-0 @4xl:col-span-8">
+            <HeartRate date={date} />
+          </div>
+          <div className="col-span-full min-w-0">
+            <SleepStages />
+          </div>
+        </TabsContent>
+
+        <TabsContent value="activity" />
+        <TabsContent value="sleep" />
+        <TabsContent value="workouts" />
+      </Tabs>
+    </div>
+  );
+}

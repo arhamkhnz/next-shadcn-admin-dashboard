@@ -19,6 +19,7 @@ export const screenGroups = [
         icon: "patient-monitoring",
       },
       { name: "Crypto", href: "/dashboard/crypto", icon: "crypto" },
+      { name: "Health & Fitness", href: "/dashboard/health-fitness", icon: "health-fitness" },
       { name: "Point of sale", href: "/dashboard/pos", icon: "pos" },
       { name: "HR", href: "/dashboard/hr", icon: "hr" },
     ],

@@ -53,6 +53,7 @@ const headlines = {
   "file-manager": ["File", "Manager", 140, "blue"],
   "patient-monitoring": ["Patient", "Monitoring", 109, "rose"],
   crypto: ["Crypto", "Portfolio", 123, "emerald"],
+  "health-fitness": ["Health & Fitness", "Dashboard", 76, "orange"],
   pos: ["Point of", "Sale", 140, "rose"],
   hr: ["HR", "Dashboard", 135, "violet"],
   products: ["Product", "Catalog", 121, "blue"],

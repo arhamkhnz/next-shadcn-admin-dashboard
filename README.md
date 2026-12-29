@@ -66,7 +66,7 @@ _\* The demo uses sample data. To enable sign-in and permissions, connect your o
 
 ### Roadmap
 
-- Healthcare dashboard
+- Health & Fitness dashboard
 - Restaurant dashboard
 - Hotel dashboard
 - Role-based access control
