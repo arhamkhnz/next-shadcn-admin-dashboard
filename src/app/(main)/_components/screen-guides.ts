@@ -67,7 +67,8 @@ export const screenGuides: Record<string, Guide | undefined> = {
   },
   "/dashboard/health-fitness": {
     title: "Health & Fitness",
-    description: "Check your daily goals, review health readings, and explore sleep stages and heart rate trends.",
+    description: "Review your daily activity, nutrition, heart rate, and sleep in one place.",
+    sampleData: "_components/heart-data.ts",
   },
   "/dashboard/pos": {
     title: "Point of sale",

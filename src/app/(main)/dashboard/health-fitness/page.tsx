@@ -4,14 +4,17 @@ import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { DailyGoals } from "./_components/daily-goals";
+import { EnergyBalance } from "./_components/energy-balance";
 import { HeartRate } from "./_components/heart-rate";
 import { KpiStrip } from "./_components/kpi-strip";
+import { Nutrition } from "./_components/nutrition";
 import { SleepStages } from "./_components/sleep-stages";
 import { WorkoutToolbar } from "./_components/workout-toolbar";
 
 export const metadata = createScreenMetadata({
   title: "Health & Fitness Dashboard with shadcn/ui",
-  description: "Track daily activity, heart rate, sleep patterns, and health readings.",
+  description:
+    "Track daily steps, compare calorie intake and burn, and explore heart rate trends, nutrition, and sleep stages.",
   canonical: "/dashboard/health-fitness",
 });
 
@@ -47,6 +50,10 @@ export default function Page() {
           <div className="col-span-full min-w-0 @4xl:col-span-8">
             <HeartRate date={date} />
           </div>
+          <div className="col-span-full min-w-0 @4xl:col-span-8">
+            <EnergyBalance date={date} />
+          </div>
+          <Nutrition />
           <div className="col-span-full min-w-0">
             <SleepStages />
           </div>

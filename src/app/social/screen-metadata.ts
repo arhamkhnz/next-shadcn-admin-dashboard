@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { APP_CONFIG } from "../../config/app-config";
-import { type ScreenIconName, screenGroups } from "../(external)/_components/screens/screen-groups";
+import { type ScreenIconName, screenCount, screenGroups } from "../(external)/_components/screens/screen-groups";
 
 export const imageSizes = {
   "og.png": { width: 1200, height: 630 },
@@ -9,7 +9,7 @@ export const imageSizes = {
 };
 
 const homepageImageAlt =
-  "Studio Admin — 28 open-source dashboard screens. 4 editions. " +
+  `Studio Admin — ${screenCount} open-source dashboard screens. 4 editions. ` +
   "Badges for Next.js, TanStack, React, TypeScript, Tailwind CSS, and shadcn/ui.";
 
 function socialImage(file: keyof typeof imageSizes, url: string, alt: string) {
