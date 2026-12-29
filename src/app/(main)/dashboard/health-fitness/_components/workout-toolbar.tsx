@@ -35,7 +35,7 @@ export function WorkoutToolbar({ today }: { today: string }) {
           />
         </PopoverContent>
       </Popover>
-      <Button type="button" aria-disabled="true">
+      <Button type="button">
         <Plus data-icon="inline-start" />
         Log workout
       </Button>

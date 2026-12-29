@@ -23,7 +23,7 @@ export default function Page() {
   const date = format(today, "yyyy-MM-dd");
 
   return (
-    <div className="@container/main flex flex-col gap-4">
+    <div className="@container/main flex min-h-full flex-col gap-4">
       <header className="flex flex-col gap-5 @2xl:flex-row @2xl:items-center @2xl:justify-between">
         <div className="flex flex-col gap-2">
           <h1 className="text-3xl leading-none tracking-tighter">Good Afternoon, Arham</h1>
@@ -33,7 +33,7 @@ export default function Page() {
         <DailyGoals />
       </header>
 
-      <Tabs defaultValue="overview" className="gap-4">
+      <Tabs defaultValue="overview" className="flex-1 gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <TabsList aria-label="Health and fitness" className="max-w-full justify-start gap-1 overflow-x-auto">
             <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -59,9 +59,15 @@ export default function Page() {
           </div>
         </TabsContent>
 
-        <TabsContent value="activity" />
-        <TabsContent value="sleep" />
-        <TabsContent value="workouts" />
+        {["Activity", "Sleep", "Workouts"].map((label) => (
+          <TabsContent
+            key={label}
+            value={label.toLowerCase()}
+            className="border-border text-muted-foreground grid place-items-center rounded-xl border border-dashed p-4"
+          >
+            {label} view coming soon.
+          </TabsContent>
+        ))}
       </Tabs>
     </div>
   );
