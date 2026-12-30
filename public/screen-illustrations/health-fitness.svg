@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Health &amp; Fitness</title>
+  <style>
+    :root {
+      --color-orange-500: oklch(70.5% 0.213 47.604);
+      --color-emerald-500: oklch(69.6% 0.17 162.48);
+      --color-indigo-500: oklch(58.5% 0.233 277.117);
+    }
+  </style>
+  <g fill="none" stroke-width="6" stroke-linecap="round" transform="rotate(-90 32 32)">
+    <g stroke="var(--color-orange-500)">
+      <circle cx="32" cy="32" r="24" stroke-opacity="0.18" />
+      <circle cx="32" cy="32" r="24" stroke-dasharray="124 151" />
+    </g>
+    <g stroke="var(--color-indigo-500)">
+      <circle cx="32" cy="32" r="16" stroke-opacity="0.18" />
+      <circle cx="32" cy="32" r="16" stroke-dasharray="65 101" />
+    </g>
+    <g stroke="var(--color-emerald-500)">
+      <circle cx="32" cy="32" r="8" stroke-opacity="0.18" />
+      <circle cx="32" cy="32" r="8" stroke-dasharray="21 51" />
+    </g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # Studio Admin
 
-A free, open-source admin dashboard template with 28 ready-to-use screens, built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
+A free, open-source admin dashboard template with 29 ready-to-use screens, built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
 
 [![Open demo](./media/open-demo.svg)](https://studio-admin.arhamkhnz.com/dashboard/default)&ensp;[![Get started](./media/get-started.svg)](#getting-started)
 
@@ -10,7 +10,7 @@ Most admin templates I came across, free or paid, felt cluttered, outdated, or t
 
 ## Features
 
-- 28 ready-to-use screens across four editions
+- 29 ready-to-use screens across four editions
 - Responsive layouts with light, dark, and system modes
 - 4 theme presets, 19 fonts, and 3 sidebar styles
 - Interactive charts, filterable tables, and forms
@@ -45,6 +45,7 @@ Open **Code & editions** on any screen to view its source.
 - [File manager](https://studio-admin.arhamkhnz.com/dashboard/file-manager)
 - [Patient monitoring](https://studio-admin.arhamkhnz.com/dashboard/patient-monitoring)
 - [Crypto](https://studio-admin.arhamkhnz.com/dashboard/crypto)
+- [Health & Fitness](https://studio-admin.arhamkhnz.com/dashboard/health-fitness)
 - [Point of sale](https://studio-admin.arhamkhnz.com/dashboard/pos)
 - [HR](https://studio-admin.arhamkhnz.com/dashboard/hr)
 - [Products](https://studio-admin.arhamkhnz.com/dashboard/products)
@@ -66,7 +67,6 @@ _\* The demo uses sample data. To enable sign-in and permissions, connect your o
 
 ### Roadmap
 
-- Healthcare dashboard
 - Restaurant dashboard
 - Hotel dashboard
 - Role-based access control
