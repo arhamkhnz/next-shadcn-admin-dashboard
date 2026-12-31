@@ -100,7 +100,7 @@ export function Roles({ roles }: { roles: Role[] }) {
         <TabsContent value="roles">
           <div className="flex flex-col gap-4">
             <Alert className="border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50">
-              <AlertTriangle className="size-4" />
+              <AlertTriangle />
               <AlertTitle>Review required</AlertTitle>
               <AlertDescription>3 roles have unreviewed permission changes.</AlertDescription>
               <AlertAction>
