@@ -105,10 +105,6 @@ export type PreferenceValueMap = {
 
 export const PREFERENCE_KEYS = Object.freeze(Object.keys(PREFERENCE_REGISTRY) as PreferenceKey[]);
 
-export function getPreferencePersistence(key: PreferenceKey): PreferencePersistence {
-  return PREFERENCE_REGISTRY[key].persistence;
-}
-
 export const PREFERENCE_DEFAULTS = Object.fromEntries(
   PREFERENCE_KEYS.map((key) => [key, PREFERENCE_REGISTRY[key].defaultValue]),
 ) as PreferenceValueMap;

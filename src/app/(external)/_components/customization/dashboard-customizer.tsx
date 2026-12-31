@@ -1,22 +1,16 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 
 import { cn } from "cn";
 
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { fontOptions, fontRegistry } from "@/lib/fonts/registry";
+import { SIDEBAR_VARIANT_OPTIONS } from "@/lib/preferences/layout";
 import { PREFERENCE_DEFAULTS, parsePreference } from "@/lib/preferences/preferences-config";
 import { THEME_PRESET_OPTIONS } from "@/lib/preferences/theme";
-import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 import { FontSample, SidebarDiagram, ThemeSwatches } from "./preference-artwork";
-
-const sidebarStyles = [
-  ["inset", "Inset"],
-  ["sidebar", "Sidebar"],
-  ["floating", "Floating"],
-] as const;
 
 type PreferenceSelectProps = {
   label: string;
@@ -55,14 +49,17 @@ function PreferenceSelect({ label, value, onChange, artwork, children }: Prefere
 }
 
 export function DashboardCustomizer() {
-  const pageMode = usePreferencesStore((state) => state.resolvedThemeMode);
   const [preset, setPreset] = useState(PREFERENCE_DEFAULTS.theme_preset);
   const [font, setFont] = useState(PREFERENCE_DEFAULTS.font);
   const [sidebar, setSidebar] = useState(PREFERENCE_DEFAULTS.sidebar_variant);
 
   const presets = THEME_PRESET_OPTIONS.map(({ label, value, primary }) => (
     <SelectItem key={value} value={value} className="text-xs">
-      <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: primary[pageMode] }} />
+      <span
+        aria-hidden
+        className="size-2.5 rounded-full bg-(--preset-light) dark:bg-(--preset-dark)"
+        style={{ "--preset-light": primary.light, "--preset-dark": primary.dark } as CSSProperties}
+      />
       {label}
     </SelectItem>
   ));
@@ -79,7 +76,7 @@ export function DashboardCustomizer() {
         label="Theme"
         value={preset}
         onChange={(value) => setPreset(parsePreference("theme_preset", value))}
-        artwork={<ThemeSwatches preset={preset} mode={pageMode} />}
+        artwork={<ThemeSwatches preset={preset} />}
       >
         {presets}
       </PreferenceSelect>
@@ -97,9 +94,9 @@ export function DashboardCustomizer() {
         onChange={(value) => setSidebar(parsePreference("sidebar_variant", value))}
         artwork={<SidebarDiagram variant={sidebar} />}
       >
-        {sidebarStyles.map(([value, text]) => (
+        {SIDEBAR_VARIANT_OPTIONS.map(({ label, value }) => (
           <SelectItem key={value} value={value} className="text-xs">
-            {text}
+            {label}
           </SelectItem>
         ))}
       </PreferenceSelect>
