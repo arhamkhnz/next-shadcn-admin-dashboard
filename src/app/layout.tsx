@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 
 import type { Metadata } from "next";
 
-import { screenCount } from "@/app/(external)/_components/screens/screen-groups";
 import { socialMetadata } from "@/app/social/screen-metadata";
 import { AppToaster } from "@/components/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
+import { screenCount } from "@/config/screen";
 import { fontVars } from "@/lib/fonts/registry";
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { ThemeBootScript } from "@/scripts/theme-boot";

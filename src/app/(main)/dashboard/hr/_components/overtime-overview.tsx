@@ -64,7 +64,7 @@ export function OvertimeOverview() {
         <div className="relative min-h-44 flex-1">
           <ChartContainer
             config={chartConfig}
-            className="absolute inset-0 mx-auto aspect-auto h-full w-full max-w-80"
+            className="absolute inset-0 mx-auto aspect-auto size-full max-w-80"
             aria-label="Submitted overtime hours by approval status"
           >
             <RadialBarChart

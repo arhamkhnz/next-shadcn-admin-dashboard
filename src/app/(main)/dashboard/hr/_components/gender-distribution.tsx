@@ -29,7 +29,7 @@ export function GenderDistribution() {
         <div className="relative min-h-72 flex-1">
           <ChartContainer
             config={chartConfig}
-            className="absolute inset-0 aspect-auto h-full w-full"
+            className="absolute inset-0 aspect-auto size-full"
             aria-label="Employee gender distribution by age group"
           >
             <AreaChart accessibilityLayer data={genderByAgeGroup} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>

@@ -116,11 +116,7 @@ export function NavMain({ items }: NavMainProps) {
                 <PlusCircleIcon />
                 <span>Quick Create</span>
               </SidebarMenuButton>
-              <Button
-                size="icon"
-                className="h-9 w-9 shrink-0 group-data-[collapsible=icon]:opacity-0"
-                variant="outline"
-              >
+              <Button size="icon" className="size-9 shrink-0 group-data-[collapsible=icon]:opacity-0" variant="outline">
                 <MailIcon />
                 <span className="sr-only">Inbox</span>
               </Button>
@@ -177,7 +173,7 @@ function NavItem({ item, isItemActive, isSubItemActive, isSubmenuOpen }: NavItem
 }
 
 function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
-  const { isMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
   const tooltip = isMobile ? undefined : item.title;
   const content = (
     <>
@@ -197,6 +193,7 @@ function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
           <Link
             prefetch={false}
             href={item.url}
+            onNavigate={() => setOpenMobile(false)}
             target={item.newTab ? "_blank" : undefined}
             rel={item.newTab ? "noreferrer" : undefined}
           >
@@ -265,6 +262,7 @@ function NavDropdownItem({ item, isActive, isSubItemActive }: NavDropdownItemPro
 }
 
 function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: NavCollapsibleItemProps) {
+  const { setOpenMobile } = useSidebar();
   const Icon = item.icon;
 
   return (
@@ -294,6 +292,7 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
                     <Link
                       prefetch={false}
                       href={subItem.url}
+                      onNavigate={() => setOpenMobile(false)}
                       target={subItem.newTab ? "_blank" : undefined}
                       rel={subItem.newTab ? "noreferrer" : undefined}
                     >

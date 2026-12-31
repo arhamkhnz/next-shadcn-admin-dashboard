@@ -1,4 +1,4 @@
-import type { ScreenIconName } from "../../app/(external)/_components/screens/screen-groups";
+import type { ScreenIconName } from "../../config/screen";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 

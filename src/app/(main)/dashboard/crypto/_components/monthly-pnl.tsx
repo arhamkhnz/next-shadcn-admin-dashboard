@@ -29,7 +29,7 @@ export function MonthlyPnl() {
         <div className="relative min-h-64 flex-1">
           <ChartContainer
             config={chartConfig}
-            className="absolute inset-0 aspect-auto h-full w-full"
+            className="absolute inset-0 aspect-auto size-full"
             aria-label="Monthly realized profit and loss"
           >
             <BarChart accessibilityLayer data={chartData} margin={{ top: 12, right: 4, left: -12, bottom: 4 }}>

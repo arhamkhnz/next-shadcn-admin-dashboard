@@ -45,5 +45,9 @@ export const screenGroups = [
   },
 ] as const;
 
-export type ScreenIconName = (typeof screenGroups)[number]["screens"][number]["icon"];
-export const screenCount = screenGroups.reduce((count, { screens }) => count + screens.length, 0);
+export type Screen = (typeof screenGroups)[number]["screens"][number];
+export type ScreenPath = Screen["href"];
+export type ScreenIconName = Screen["icon"];
+
+export const screens = screenGroups.flatMap<Screen>((group) => group.screens);
+export const screenCount = screens.length;

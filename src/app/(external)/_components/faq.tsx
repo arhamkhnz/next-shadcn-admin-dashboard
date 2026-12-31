@@ -2,8 +2,8 @@ import { MessageCircleQuestionMark } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { APP_CONFIG } from "@/config/app-config";
+import { screenCount } from "@/config/screen";
 
-import { screenCount } from "./screens/screen-groups";
 import { SectionHeading, SectionIcon } from "./section-heading";
 
 const { repository } = APP_CONFIG;

@@ -30,7 +30,7 @@ export function HiringPipeline() {
         <div className="relative min-h-52 flex-1">
           <ChartContainer
             config={chartConfig}
-            className="absolute inset-0 aspect-auto h-full w-full"
+            className="absolute inset-0 aspect-auto size-full"
             aria-label="Current candidate counts by hiring stage"
           >
             <BarChart

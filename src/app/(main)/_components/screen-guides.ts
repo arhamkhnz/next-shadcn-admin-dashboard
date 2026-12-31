@@ -1,6 +1,4 @@
-import type { screenGroups } from "@/app/(external)/_components/screens/screen-groups";
-
-type ScreenPath = (typeof screenGroups)[number]["screens"][number]["href"];
+import type { ScreenPath } from "@/config/screen";
 
 type Guide = {
   title: string;

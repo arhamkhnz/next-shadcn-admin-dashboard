@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { APP_CONFIG } from "../../config/app-config";
-import { type ScreenIconName, screenCount, screenGroups } from "../(external)/_components/screens/screen-groups";
+import { type ScreenIconName, type ScreenPath, screenCount, screens } from "../../config/screen";
 
 export const imageSizes = {
   "og.png": { width: 1200, height: 630 },
@@ -72,21 +72,17 @@ const headlines = {
   "signup-branded": ["Branded", "Signup", 124, "violet"],
 } satisfies Record<ScreenIconName, Headline>;
 
-type Screen = (typeof screenGroups)[number]["screens"][number];
-
-export const screenCards = screenGroups
-  .flatMap<Screen>(({ screens }) => screens)
-  .map(({ href, icon }) => {
-    const [before, after, fontSize, accent] = headlines[icon];
-    return { href, icon, before, after, fontSize, accent };
-  });
+export const screenCards = screens.map(({ href, icon }) => {
+  const [before, after, fontSize, accent] = headlines[icon];
+  return { href, icon, before, after, fontSize, accent };
+});
 
 export type ScreenCard = (typeof screenCards)[number];
 
 type ScreenMetadata = {
   title: string;
   description: string;
-  canonical: ScreenCard["href"];
+  canonical: ScreenPath;
 };
 
 export function createScreenMetadata({ title, description, canonical }: ScreenMetadata): Metadata {

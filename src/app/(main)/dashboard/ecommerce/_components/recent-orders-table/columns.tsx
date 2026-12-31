@@ -187,13 +187,13 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
     header: () => <div className="flex w-full justify-end">Actions</div>,
     cell: () => (
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <div className="flex w-full justify-end">
+        <div className="flex w-full justify-end">
+          <DropdownMenuTrigger asChild>
             <Button aria-label="Open order actions" size="icon-sm" variant="ghost">
               <MoreHorizontal />
             </Button>
-          </div>
-        </DropdownMenuTrigger>
+          </DropdownMenuTrigger>
+        </div>
         <DropdownMenuContent align="end" className="w-40">
           <DropdownMenuLabel>Order Actions</DropdownMenuLabel>
           <DropdownMenuGroup>
