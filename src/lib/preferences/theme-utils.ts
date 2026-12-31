@@ -1,4 +1,9 @@
-import type { ResolvedThemeMode, ThemeMode } from "./theme";
+import { type ResolvedThemeMode, THEME_MODE_VALUES, type ThemeMode } from "./theme";
+
+export function getNextThemeMode(mode: ThemeMode): ThemeMode {
+  const index = THEME_MODE_VALUES.indexOf(mode);
+  return THEME_MODE_VALUES[(index + 1) % THEME_MODE_VALUES.length];
+}
 
 function resolveThemeMode(mode: ThemeMode): ResolvedThemeMode {
   if (mode === "system") {

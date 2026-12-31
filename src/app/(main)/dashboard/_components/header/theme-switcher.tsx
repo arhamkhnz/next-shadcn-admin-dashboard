@@ -4,9 +4,8 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
+import { getNextThemeMode } from "@/lib/preferences/theme-utils";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
-
-const THEME_CYCLE = ["light", "dark", "system"] as const;
 
 export function ThemeSwitcher() {
   const { themeMode, setPreference } = usePreferencesStore(
@@ -17,10 +16,7 @@ export function ThemeSwitcher() {
   );
 
   const cycleTheme = () => {
-    const currentIndex = THEME_CYCLE.indexOf(themeMode);
-    const nextTheme = THEME_CYCLE[(currentIndex + 1) % THEME_CYCLE.length];
-
-    setPreference("theme_mode", nextTheme);
+    setPreference("theme_mode", getNextThemeMode(themeMode));
   };
 
   return (

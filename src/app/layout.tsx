@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 import { screenCount } from "@/app/(external)/_components/screens/screen-groups";
 import { socialMetadata } from "@/app/social/screen-metadata";
-import { Toaster } from "@/components/ui/sonner";
+import { AppToaster } from "@/components/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
 import { fontVars } from "@/lib/fonts/registry";
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <TooltipProvider>
           <PreferencesStoreProvider>
             {children}
-            <Toaster />
+            <AppToaster />
           </PreferencesStoreProvider>
         </TooltipProvider>
       </body>

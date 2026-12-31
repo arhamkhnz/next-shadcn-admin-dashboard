@@ -1,16 +1,3 @@
-/**
- * How each preference should be saved.
- *
- * "client-cookie"  → write cookie on the browser only.
- * "server-cookie"  → write cookie through a Server Action.
- * "localStorage"   → save only on the client (non-layout stuff).
- * "none"           → no saving, resets on reload.
- *
- * Layout-critical prefs (sidebar_variant / sidebar_collapsible)
- * must stay consistent during SSR → so they can’t use localStorage.
- * Others are flexible and can use any persistence.
- */
-
 import { fontKeys } from "@/lib/fonts/registry";
 
 import {
@@ -27,28 +14,35 @@ type LayoutPersistence = Exclude<PreferencePersistence, "localStorage">;
 
 type PreferenceDefinition<
   Values extends readonly string[],
-  Persistence extends PreferencePersistence,
-  Attribute extends `data-${string}`,
+  Persistence extends PreferencePersistence = PreferencePersistence,
 > = {
+  /** Allowed values for this preference. */
   values: Values;
+  /** Used when the stored value is missing or invalid. Must be one of `values`. */
   defaultValue: Values[number];
+  /**
+   * - `client-cookie` writes a cookie in the browser.
+   * - `server-cookie` writes a cookie through a Server Action.
+   * - `localStorage` saves the value in the browser only.
+   * - `none` resets the preference to its default on reload.
+   */
   persistence: Persistence;
-  attribute: Attribute;
+  /** The data attribute on `<html>` that holds the current value. */
+  attribute: `data-${string}`;
 };
 
-function definePreference<
-  const Values extends readonly string[],
-  const Persistence extends PreferencePersistence,
-  const Attribute extends `data-${string}`,
->(definition: PreferenceDefinition<Values, Persistence, Attribute>) {
+/** Defines a preference that supports all four persistence modes. */
+function definePreference<const Values extends readonly string[]>(definition: PreferenceDefinition<Values>) {
   return definition;
 }
 
-function defineSSRPreference<
-  const Values extends readonly string[],
-  const Persistence extends LayoutPersistence,
-  const Attribute extends `data-${string}`,
->(definition: PreferenceDefinition<Values, Persistence, Attribute>) {
+/**
+ * Use for preferences that affect server-rendered layout, such as the sidebar variant and collapse mode.
+ * Choose a cookie or `none` because the server cannot read `localStorage`.
+ */
+function defineSSRPreference<const Values extends readonly string[]>(
+  definition: PreferenceDefinition<Values, LayoutPersistence>,
+) {
   return definition;
 }
 

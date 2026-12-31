@@ -1,18 +1,13 @@
 "use client";
 
-import { setValueToCookie } from "@/server/server-actions";
+import { setPreferenceCookie } from "@/server/server-actions";
 
 import { setClientCookie } from "../cookie.client";
 import { setLocalStorageValue } from "../local-storage.client";
-import {
-  getPreferencePersistence,
-  type PreferenceKey,
-  type PreferencePersistence,
-  type PreferenceValueMap,
-} from "./preferences-config";
+import { getPreferencePersistence, type PreferenceKey, type PreferenceValueMap } from "./preferences-config";
 
-async function persistByMode(mode: PreferencePersistence, key: string, value: string): Promise<void> {
-  switch (mode) {
+export async function persistPreference<K extends PreferenceKey>(key: K, value: PreferenceValueMap[K]): Promise<void> {
+  switch (getPreferencePersistence(key)) {
     case "none":
       return;
 
@@ -21,15 +16,11 @@ async function persistByMode(mode: PreferencePersistence, key: string, value: st
       return;
 
     case "server-cookie":
-      await setValueToCookie(key, value);
+      await setPreferenceCookie(key, value);
       return;
 
     case "localStorage":
       setLocalStorageValue(key, value);
       return;
   }
-}
-
-export function persistPreference<K extends PreferenceKey>(key: K, value: PreferenceValueMap[K]): Promise<void> {
-  return persistByMode(getPreferencePersistence(key), key, value);
 }

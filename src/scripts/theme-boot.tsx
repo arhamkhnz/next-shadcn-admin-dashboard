@@ -1,4 +1,4 @@
-import { PREFERENCE_REGISTRY, type PreferencePersistence } from "@/lib/preferences/preferences-config";
+import { PREFERENCE_REGISTRY } from "@/lib/preferences/preferences-config";
 
 // Keep this function self-contained. The inline script gets only its source and the registry.
 function initializePreferences(registry: typeof PREFERENCE_REGISTRY) {
@@ -9,8 +9,7 @@ function initializePreferences(registry: typeof PREFERENCE_REGISTRY) {
     let stored: string | null = null;
 
     try {
-      // Allow all supported persistence modes, even those currently unused.
-      switch (definition.persistence as PreferencePersistence) {
+      switch (definition.persistence) {
         case "none":
           break;
         case "localStorage":
