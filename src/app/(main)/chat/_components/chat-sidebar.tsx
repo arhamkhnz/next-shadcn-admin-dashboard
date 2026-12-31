@@ -38,8 +38,7 @@ const channelBrandIcons = {
 } as const;
 
 export function ChatSidebar() {
-  const { state } = useSidebar();
-  const _isCollapsed = state === "collapsed";
+  const { isMobile } = useSidebar();
 
   return (
     <Sidebar
@@ -51,7 +50,12 @@ export function ChatSidebar() {
           <SidebarMenu className="gap-1">
             {navItems.map((item) => (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={item.isActive} tooltip={item.title}>
+                <SidebarMenuButton
+                  className="[&_svg]:size-3.5"
+                  size="sm"
+                  isActive={item.isActive}
+                  tooltip={isMobile ? undefined : item.title}
+                >
                   <item.icon />
                   <span className="font-medium">{item.title}</span>
                 </SidebarMenuButton>
@@ -66,7 +70,12 @@ export function ChatSidebar() {
           <SidebarMenu className="gap-1">
             {channelItems.map((item) => (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={item.isActive} tooltip={item.title}>
+                <SidebarMenuButton
+                  className="[&_svg]:size-3.5"
+                  size="sm"
+                  isActive={item.isActive}
+                  tooltip={isMobile ? undefined : item.title}
+                >
                   {item.id in channelBrandIcons ? (
                     <SimpleIcon icon={channelBrandIcons[item.id as keyof typeof channelBrandIcons]} />
                   ) : (
@@ -85,7 +94,12 @@ export function ChatSidebar() {
           <SidebarMenu className="gap-1">
             {viewItems.map((item) => (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={item.isActive} tooltip={item.title}>
+                <SidebarMenuButton
+                  className="[&_svg]:size-3.5"
+                  size="sm"
+                  isActive={item.isActive}
+                  tooltip={isMobile ? undefined : item.title}
+                >
                   <item.icon />
                   <span className="font-medium">{item.title}</span>
                 </SidebarMenuButton>

@@ -16,11 +16,9 @@ export const metadata = createScreenMetadata({
 export default function LoginV1() {
   return (
     <div className="flex h-dvh">
-      {/* To remove the guide from this login page, delete the div below and the ScreenGuide import.
+      {/* To remove the guide from this login page, delete <ScreenGuide /> and its import.
           To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
-      <div className="absolute top-2 right-2">
-        <ScreenGuide />
-      </div>
+      <ScreenGuide className="absolute top-2 right-2" />
       <div className="bg-primary hidden lg:block lg:w-1/3">
         <div className="flex h-full flex-col items-center justify-center p-12 text-center">
           <div className="space-y-6">

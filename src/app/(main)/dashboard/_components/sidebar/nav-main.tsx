@@ -84,6 +84,7 @@ function hasSubItems(item: NavMainItem): item is NavMainParentItem {
 
 export function NavMain({ items }: NavMainProps) {
   const path = usePathname();
+  const { isMobile } = useSidebar();
 
   const isItemActive = (item: NavMainItem) => {
     if (hasSubItems(item)) {
@@ -107,8 +108,9 @@ export function NavMain({ items }: NavMainProps) {
         <SidebarGroupContent className="flex flex-col gap-2">
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-2">
+              {/* A hidden tooltip can open on focus and consume the first Escape in the mobile sidebar. */}
               <SidebarMenuButton
-                tooltip="Quick Create"
+                tooltip={isMobile ? undefined : "Quick Create"}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
               >
                 <PlusCircleIcon />
@@ -175,6 +177,8 @@ function NavItem({ item, isItemActive, isSubItemActive, isSubmenuOpen }: NavItem
 }
 
 function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
+  const { isMobile } = useSidebar();
+  const tooltip = isMobile ? undefined : item.title;
   const content = (
     <>
       <NavLinkIcon item={item} showFallback={showIconFallback} />
@@ -185,11 +189,11 @@ function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
   return (
     <SidebarMenuItem>
       {item.disabled ? (
-        <SidebarMenuButton disabled tooltip={item.title}>
+        <SidebarMenuButton disabled tooltip={tooltip}>
           {content}
         </SidebarMenuButton>
       ) : (
-        <SidebarMenuButton asChild tooltip={item.title} isActive={isActive}>
+        <SidebarMenuButton asChild tooltip={tooltip} isActive={isActive}>
           <Link
             prefetch={false}
             href={item.url}
@@ -267,7 +271,7 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
     <Collapsible asChild defaultOpen={defaultOpen} className="group/collapsible">
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <SidebarMenuButton tooltip={item.title} isActive={isActive} disabled={item.disabled}>
+          <SidebarMenuButton isActive={isActive} disabled={item.disabled}>
             {Icon && <Icon />}
             <span>{item.title}</span>
             <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />

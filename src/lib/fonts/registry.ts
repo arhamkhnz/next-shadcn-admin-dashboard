@@ -18,7 +18,7 @@ import {
   Roboto_Slab,
 } from "next/font/google";
 
-import { GeistPixelSquare } from "geist/font/pixel";
+import { GeistPixelSquare } from "geist/font/pixel/square";
 import { GeistSerif } from "geist/font/serif/variable";
 
 const inter = Inter({

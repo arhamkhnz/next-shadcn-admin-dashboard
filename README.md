@@ -31,7 +31,7 @@ All four editions include the same screens. Choose the one that fits your team's
 
 ## Screens
 
-Open **Code & editions** on any screen to view its source.
+Select the **GitHub icon** on a screen to view its source.
 
 - [Overview](https://studio-admin.arhamkhnz.com/dashboard/default)
 - [CRM](https://studio-admin.arhamkhnz.com/dashboard/crm)
