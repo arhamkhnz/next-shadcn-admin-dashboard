@@ -10,7 +10,7 @@ import { employeeTenure } from "./data";
 const chartConfig = {
   employees: {
     label: "Employees",
-    theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
+    color: "var(--chart-3)",
   },
 } satisfies ChartConfig;
 
@@ -28,7 +28,7 @@ export function EmployeeTenure() {
             aria-label="Employee counts by years of service"
           >
             <BarChart accessibilityLayer data={employeeTenure} margin={{ top: 20, right: 4, left: 0, bottom: 0 }}>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" />
+              <CartesianGrid vertical={false} />
               <XAxis dataKey="years" tickLine={false} axisLine={false} tickMargin={10} interval={0} />
               <YAxis tickLine={false} axisLine={false} width={28} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} />
               <ChartTooltip

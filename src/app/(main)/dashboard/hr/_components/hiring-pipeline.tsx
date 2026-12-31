@@ -10,7 +10,7 @@ import { hiringPipeline } from "./data";
 const chartConfig = {
   candidates: {
     label: "Candidates",
-    theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
+    color: "var(--chart-3)",
   },
 } satisfies ChartConfig;
 

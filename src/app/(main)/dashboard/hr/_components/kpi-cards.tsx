@@ -16,7 +16,7 @@ export function KpiCards() {
               <p className="text-2xl leading-none tracking-tight tabular-nums">{value}</p>
               <div className="text-muted-foreground flex items-center justify-end gap-1 text-xs whitespace-nowrap">
                 {change && (
-                  <span className="font-medium text-emerald-700 tabular-nums dark:text-emerald-400">{change}</span>
+                  <span className="font-medium text-green-700 tabular-nums dark:text-green-300">{change}</span>
                 )}
                 <span>{comparison}</span>
               </div>
