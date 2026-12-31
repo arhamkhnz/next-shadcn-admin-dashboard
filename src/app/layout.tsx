@@ -71,7 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       </head>
       <body className={`${fontVars} min-h-screen antialiased`}>
         <TooltipProvider>
-          <PreferencesStoreProvider initialValues={PREFERENCE_DEFAULTS}>
+          <PreferencesStoreProvider>
             {children}
             <Toaster />
           </PreferencesStoreProvider>

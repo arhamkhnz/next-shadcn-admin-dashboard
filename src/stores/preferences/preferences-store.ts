@@ -18,15 +18,10 @@ export type PreferencesState = {
   resetPreferences: () => void;
 };
 
-export const createPreferencesStore = (initialValues: Partial<PreferenceValueMap> = {}) => {
-  const values: PreferenceValueMap = {
-    ...PREFERENCE_DEFAULTS,
-    ...initialValues,
-  };
-
+export const createPreferencesStore = () => {
   return createStore<PreferencesState>()((set) => ({
-    values,
-    resolvedThemeMode: values.theme_mode === "dark" ? "dark" : "light",
+    values: { ...PREFERENCE_DEFAULTS },
+    resolvedThemeMode: PREFERENCE_DEFAULTS.theme_mode === "dark" ? "dark" : "light",
     isSynced: false,
 
     setPreference: (key, value) => {
