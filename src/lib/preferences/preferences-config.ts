@@ -119,16 +119,10 @@ export const PREFERENCE_DEFAULTS = Object.fromEntries(
   PREFERENCE_KEYS.map((key) => [key, PREFERENCE_REGISTRY[key].defaultValue]),
 ) as PreferenceValueMap;
 
-export function parsePreference<K extends PreferenceKey>(
-  key: K,
-  rawValue: string | null | undefined,
-): PreferenceValueMap[K] {
-  const definition = PREFERENCE_REGISTRY[key];
-  const allowedValues = definition.values as readonly string[];
+export function isPreferenceValue<K extends PreferenceKey>(key: K, value: unknown): value is PreferenceValueMap[K] {
+  return PREFERENCE_REGISTRY[key].values.some((option) => option === value);
+}
 
-  if (rawValue && allowedValues.includes(rawValue)) {
-    return rawValue as PreferenceValueMap[K];
-  }
-
-  return definition.defaultValue as PreferenceValueMap[K];
+export function parsePreference<K extends PreferenceKey>(key: K, value: unknown): PreferenceValueMap[K] {
+  return isPreferenceValue(key, value) ? value : PREFERENCE_DEFAULTS[key];
 }

@@ -9,7 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { fontOptions } from "@/lib/fonts/registry";
-import { PREFERENCE_REGISTRY } from "@/lib/preferences/preferences-config";
+import { isPreferenceValue, type PreferenceKey } from "@/lib/preferences/preferences-config";
 import { THEME_PRESET_OPTIONS } from "@/lib/preferences/theme";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
@@ -33,47 +33,11 @@ export function LayoutControls() {
     font,
   } = values;
 
-  const onThemePresetChange = (value: string) => {
-    const preset = PREFERENCE_REGISTRY.theme_preset.values.find((preset) => preset === value);
-    if (!preset) return;
-    setPreference("theme_preset", preset);
-  };
-
-  const onThemeModeChange = (value: string) => {
-    const mode = PREFERENCE_REGISTRY.theme_mode.values.find((mode) => mode === value);
-    if (!mode) return;
-    setPreference("theme_mode", mode);
-  };
-
-  const onContentLayoutChange = (value: string) => {
-    const layout = PREFERENCE_REGISTRY.content_layout.values.find((layout) => layout === value);
-    if (!layout) return;
-    setPreference("content_layout", layout);
-  };
-
-  const onNavbarStyleChange = (value: string) => {
-    const style = PREFERENCE_REGISTRY.navbar_style.values.find((style) => style === value);
-    if (!style) return;
-    setPreference("navbar_style", style);
-  };
-
-  const onSidebarStyleChange = (value: string) => {
-    const variant = PREFERENCE_REGISTRY.sidebar_variant.values.find((variant) => variant === value);
-    if (!variant) return;
-    setPreference("sidebar_variant", variant);
-  };
-
-  const onSidebarCollapseModeChange = (value: string) => {
-    const collapsible = PREFERENCE_REGISTRY.sidebar_collapsible.values.find((collapsible) => collapsible === value);
-    if (!collapsible) return;
-    setPreference("sidebar_collapsible", collapsible);
-  };
-
-  const onFontChange = (value: string) => {
-    const font = PREFERENCE_REGISTRY.font.values.find((font) => font === value);
-    if (!font) return;
-    setPreference("font", font);
-  };
+  function updatePreference<K extends PreferenceKey>(key: K, value: unknown) {
+    if (isPreferenceValue(key, value)) {
+      setPreference(key, value);
+    }
+  }
 
   return (
     <Popover>
@@ -91,7 +55,7 @@ export function LayoutControls() {
           <div className="space-y-3 **:data-[slot=toggle-group]:w-full **:data-[slot=toggle-group-item]:flex-1 **:data-[slot=toggle-group-item]:text-xs">
             <div className="space-y-1">
               <Label className="text-xs font-medium">Theme Preset</Label>
-              <Select value={themePreset} onValueChange={onThemePresetChange}>
+              <Select value={themePreset} onValueChange={(value) => updatePreference("theme_preset", value)}>
                 <SelectTrigger size="sm" className="w-full text-xs">
                   <SelectValue placeholder="Preset" />
                 </SelectTrigger>
@@ -115,7 +79,7 @@ export function LayoutControls() {
 
             <div className="space-y-1">
               <Label className="text-xs font-medium">Fonts</Label>
-              <Select value={font} onValueChange={onFontChange}>
+              <Select value={font} onValueChange={(value) => updatePreference("font", value)}>
                 <SelectTrigger size="sm" className="w-full text-xs">
                   <SelectValue placeholder="Select font" />
                 </SelectTrigger>
@@ -139,7 +103,7 @@ export function LayoutControls() {
                 variant="outline"
                 type="single"
                 value={themeMode}
-                onValueChange={onThemeModeChange}
+                onValueChange={(value) => updatePreference("theme_mode", value)}
               >
                 <ToggleGroupItem value="light" aria-label="Toggle light">
                   Light
@@ -161,7 +125,7 @@ export function LayoutControls() {
                 variant="outline"
                 type="single"
                 value={contentLayout}
-                onValueChange={onContentLayoutChange}
+                onValueChange={(value) => updatePreference("content_layout", value)}
               >
                 <ToggleGroupItem value="centered" aria-label="Toggle centered">
                   Centered
@@ -180,7 +144,7 @@ export function LayoutControls() {
                 variant="outline"
                 type="single"
                 value={navbarStyle}
-                onValueChange={onNavbarStyleChange}
+                onValueChange={(value) => updatePreference("navbar_style", value)}
               >
                 <ToggleGroupItem value="sticky" aria-label="Toggle sticky">
                   Sticky
@@ -199,7 +163,7 @@ export function LayoutControls() {
                 variant="outline"
                 type="single"
                 value={variant}
-                onValueChange={onSidebarStyleChange}
+                onValueChange={(value) => updatePreference("sidebar_variant", value)}
               >
                 <ToggleGroupItem value="inset" aria-label="Toggle inset">
                   Inset
@@ -221,7 +185,7 @@ export function LayoutControls() {
                 variant="outline"
                 type="single"
                 value={collapsible}
-                onValueChange={onSidebarCollapseModeChange}
+                onValueChange={(value) => updatePreference("sidebar_collapsible", value)}
               >
                 <ToggleGroupItem value="icon" aria-label="Toggle icon">
                   Icon

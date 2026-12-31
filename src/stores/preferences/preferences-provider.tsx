@@ -5,10 +5,8 @@ import { createContext, use, useEffect, useState } from "react";
 import { type StoreApi, useStore } from "zustand";
 
 import {
-  PREFERENCE_DEFAULTS,
   PREFERENCE_KEYS,
   PREFERENCE_REGISTRY,
-  type PreferenceKey,
   type PreferenceValueMap,
   parsePreference,
 } from "@/lib/preferences/preferences-config";
@@ -18,22 +16,17 @@ import { createPreferencesStore, type PreferencesState } from "./preferences-sto
 
 const PreferencesStoreContext = createContext<StoreApi<PreferencesState> | null>(null);
 
-function readDomPreference<K extends PreferenceKey>(key: K): PreferenceValueMap[K] {
-  const definition = PREFERENCE_REGISTRY[key];
-  const rawValue = document.documentElement.getAttribute(definition.attribute);
-
-  return parsePreference(key, rawValue);
-}
-
 function readDomPreferences(): PreferenceValueMap {
-  const values = { ...PREFERENCE_DEFAULTS };
+  const root = document.documentElement;
 
-  function assignPreference<K extends PreferenceKey>(key: K) {
-    values[key] = readDomPreference(key);
-  }
+  return Object.fromEntries(
+    PREFERENCE_KEYS.map((key) => {
+      const { attribute } = PREFERENCE_REGISTRY[key];
+      const value = root.getAttribute(attribute);
 
-  for (const key of PREFERENCE_KEYS) assignPreference(key);
-  return values;
+      return [key, parsePreference(key, value)];
+    }),
+  ) as PreferenceValueMap;
 }
 
 export function PreferencesStoreProvider({ children }: { children: React.ReactNode }) {
