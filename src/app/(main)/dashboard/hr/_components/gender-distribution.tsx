@@ -15,8 +15,8 @@ import {
 import { genderByAgeGroup } from "./data";
 
 const chartConfig = {
-  male: { label: "Male", theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" } },
-  female: { label: "Female", theme: { light: "var(--color-slate-500)", dark: "var(--color-slate-400)" } },
+  male: { label: "Male", color: "var(--chart-3)" },
+  female: { label: "Female", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 export function GenderDistribution() {
@@ -29,12 +29,12 @@ export function GenderDistribution() {
         <div className="relative min-h-72 flex-1">
           <ChartContainer
             config={chartConfig}
-            className="absolute inset-0 aspect-auto h-full w-full"
+            className="absolute inset-0 aspect-auto size-full"
             aria-label="Employee gender distribution by age group"
           >
             <AreaChart accessibilityLayer data={genderByAgeGroup} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" />
-              <XAxis dataKey="ageGroup" axisLine={false} tickLine={false} tickMargin={10} interval={0} />
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="ageGroup" axisLine={false} tickLine={false} tickMargin={10} interval="preserveStartEnd" />
               <YAxis axisLine={false} tickLine={false} width={28} domain={[0, 40]} ticks={[0, 10, 20, 30, 40]} />
               <ChartTooltip
                 content={

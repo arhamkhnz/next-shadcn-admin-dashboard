@@ -1,5 +1,5 @@
 import { createScreenMetadata } from "@/app/social/screen-metadata";
-import { getValueFromCookie } from "@/server/server-actions";
+import { getServerCookie } from "@/lib/cookie.server";
 
 import { mails } from "./_components/data";
 import { MailComponent } from "./_components/mail";
@@ -13,7 +13,7 @@ export const metadata = createScreenMetadata({
 });
 
 export default async function Page() {
-  const layoutCookie = await getValueFromCookie(MAIL_LAYOUT_COOKIE);
+  const layoutCookie = await getServerCookie(MAIL_LAYOUT_COOKIE);
   const now = new Date();
   const messages = mails.map((mail) => ({ ...mail, ...formatMailDates(mail.receivedAt, now) }));
 

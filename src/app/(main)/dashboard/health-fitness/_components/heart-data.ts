@@ -94,19 +94,16 @@ const dailyReadings: DailyHeartRateReading[] = [
   { daysAgo: 0, low: 54, high: 142, workout: "Outdoor run" },
 ];
 
-const today = heartRateData.map(({ time, low, high, workout }, index) => ({
+const today = heartRateData.map(({ time, low, high }, index) => ({
   time,
   // Center each bar on the minutes-since-midnight axis. The tooltip uses the original start time.
   label: (index + 0.5) * 15,
   range: [low, high],
-  opacity: workout ? 1 : 0.65,
 }));
 
 const daily = dailyReadings.map(({ daysAgo, low, high }) => ({
   label: daysAgo,
   range: [low, high],
-  // The run six days ago is the highest workout reading in both the 7D and 30D views.
-  opacity: daysAgo === 6 ? 1 : 0.65,
 }));
 
 // Update these summaries when changing the sample readings. The overall high can exceed the workout peak.

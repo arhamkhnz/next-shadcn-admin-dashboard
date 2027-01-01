@@ -19,7 +19,7 @@ export function MetricCards() {
           <div className="flex flex-wrap items-center gap-2">
             <div className="text-3xl leading-none font-medium tracking-tight tabular-nums">$1,250.00</div>
             <Badge>
-              <TrendingUp className="size-3" />
+              <TrendingUp data-icon="inline-start" />
               +12.5%
             </Badge>
           </div>
@@ -40,7 +40,7 @@ export function MetricCards() {
           <div className="flex flex-wrap items-center gap-2">
             <div className="text-3xl leading-none font-medium tracking-tight tabular-nums">1,234</div>
             <Badge variant="destructive">
-              <TrendingDown className="size-3" />
+              <TrendingDown data-icon="inline-start" />
               -20%
             </Badge>
           </div>
@@ -61,7 +61,7 @@ export function MetricCards() {
           <div className="flex flex-wrap items-center gap-2">
             <div className="text-3xl leading-none font-medium tracking-tight tabular-nums">45,678</div>
             <Badge>
-              <TrendingUp className="size-3" />
+              <TrendingUp data-icon="inline-start" />
               +12.5%
             </Badge>
           </div>
@@ -82,7 +82,7 @@ export function MetricCards() {
           <div className="flex flex-wrap items-center gap-2">
             <div className="text-3xl leading-none font-medium tracking-tight tabular-nums">4.5%</div>
             <Badge>
-              <TrendingUp className="size-3" />
+              <TrendingUp data-icon="inline-start" />
               +4.5%
             </Badge>
           </div>

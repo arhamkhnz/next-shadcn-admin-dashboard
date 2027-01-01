@@ -1,6 +1,6 @@
 "use client";
 
-import { Pie, PieChart } from "recharts";
+import { Label, LabelList, Pie, PieChart } from "recharts";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
@@ -41,7 +41,9 @@ export function ExchangeAllocation() {
                 />
               )}
             />
+            {/* Soften the slices behind foreground labels when contrast-color() is unavailable. */}
             <Pie
+              className="not-supports-[fill:contrast-color(white)]:[&_.recharts-sector]:opacity-30"
               data={exchangeAllocations}
               dataKey="valueUsd"
               nameKey="key"
@@ -52,26 +54,18 @@ export function ExchangeAllocation() {
               paddingAngle={3}
               cornerRadius={5}
               stroke="none"
-              labelLine={false}
               isAnimationActive={false}
-              label={({ cx, cy, midAngle, innerRadius, outerRadius, index }) => {
-                const exchange = exchangeAllocations[index];
-                const radius = (Number(innerRadius) + Number(outerRadius)) / 2;
-                const angle = (-Number(midAngle) * Math.PI) / 180;
-                return (
-                  <text
-                    x={Number(cx) + radius * Math.cos(angle)}
-                    y={Number(cy) + radius * Math.sin(angle)}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fill={exchange.textColor}
-                    className="pointer-events-none text-xs font-medium tabular-nums"
-                  >
-                    {Math.round((exchange.valueUsd / portfolioBalanceUsd) * 100)}%
-                  </text>
-                );
-              }}
-            />
+            >
+              <LabelList
+                dataKey="valueUsd"
+                position="inside"
+                className="fill-foreground pointer-events-none text-xs font-medium tabular-nums"
+                formatter={(value) => `${Math.round((Number(value) / portfolioBalanceUsd) * 100)}%`}
+                content={({ fill, ...props }) => (
+                  <Label {...props} style={{ color: fill, fill: "contrast-color(currentColor)" }} />
+                )}
+              />
+            </Pie>
           </PieChart>
         </ChartContainer>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-3" aria-label="Exchange balances">

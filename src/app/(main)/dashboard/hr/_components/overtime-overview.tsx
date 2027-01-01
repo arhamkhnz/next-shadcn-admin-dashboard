@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-import { cn } from "cn";
 import { Label, PolarAngleAxis, PolarRadiusAxis, RadialBar, RadialBarChart } from "recharts";
 
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,24 +13,19 @@ import { overtimePeriods } from "./data";
 const chartConfig = {
   approved: {
     label: "Approved",
-    theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
+    color: "var(--chart-3)",
   },
   pending: {
     label: "Pending approval",
-    theme: { light: "var(--color-amber-400)", dark: "var(--color-amber-600)" },
+    color: "var(--chart-2)",
   },
   rejected: {
     label: "Rejected",
-    theme: { light: "var(--color-red-400)", dark: "var(--color-red-600)" },
+    color: "var(--chart-1)",
   },
 } satisfies ChartConfig;
 
 const overtimeStatuses = ["approved", "pending", "rejected"] as const;
-const indicatorClasses = {
-  approved: "bg-blue-500 dark:bg-blue-600",
-  pending: "bg-amber-400 dark:bg-amber-600",
-  rejected: "bg-red-400 dark:bg-red-600",
-};
 
 export function OvertimeOverview() {
   const [period, setPeriod] = useState("this-month");
@@ -64,7 +58,7 @@ export function OvertimeOverview() {
         <div className="relative min-h-44 flex-1">
           <ChartContainer
             config={chartConfig}
-            className="absolute inset-0 mx-auto aspect-auto h-full w-full max-w-80"
+            className="absolute inset-0 mx-auto aspect-auto size-full max-w-80"
             aria-label="Submitted overtime hours by approval status"
           >
             <RadialBarChart
@@ -132,7 +126,11 @@ export function OvertimeOverview() {
           {overtimeStatuses.map((status) => (
             <div key={status} className="flex items-center justify-between gap-3 text-sm">
               <dt className="text-muted-foreground flex items-center gap-2">
-                <span className={cn("size-2 shrink-0 rounded-sm", indicatorClasses[status])} aria-hidden="true" />
+                <span
+                  className="size-2 shrink-0 rounded-sm"
+                  style={{ backgroundColor: chartConfig[status].color }}
+                  aria-hidden="true"
+                />
                 {chartConfig[status].label}
               </dt>
               <dd className="font-medium tabular-nums">{selectedPeriod.data[status]} h</dd>

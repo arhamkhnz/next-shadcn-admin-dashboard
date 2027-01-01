@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 
 import { Separator } from "@/components/ui/separator";
 import { APP_CONFIG } from "@/config/app-config";
+import { screenCount } from "@/config/screen";
 
 import { ContactSection } from "./_components/contact-section";
 import { CustomizationSection } from "./_components/customization/customization-section";
@@ -11,7 +12,6 @@ import { LandingHeader } from "./_components/header/landing-header";
 import { HeroSection } from "./_components/hero/hero-section";
 import { LandingFooter } from "./_components/landing-footer";
 import { DashboardPreview } from "./_components/preview/dashboard-preview";
-import { screenCount } from "./_components/screens/screen-groups";
 import { ScreenLauncher } from "./_components/screens/screen-launcher";
 import { SponsorSection } from "./_components/sponsor-section";
 import { TechStack } from "./_components/tech-stack";

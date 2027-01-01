@@ -5,10 +5,8 @@ import { createContext, use, useEffect, useState } from "react";
 import { type StoreApi, useStore } from "zustand";
 
 import {
-  PREFERENCE_DEFAULTS,
   PREFERENCE_KEYS,
   PREFERENCE_REGISTRY,
-  type PreferenceKey,
   type PreferenceValueMap,
   parsePreference,
 } from "@/lib/preferences/preferences-config";
@@ -18,32 +16,21 @@ import { createPreferencesStore, type PreferencesState } from "./preferences-sto
 
 const PreferencesStoreContext = createContext<StoreApi<PreferencesState> | null>(null);
 
-function readDomPreference<K extends PreferenceKey>(key: K): PreferenceValueMap[K] {
-  const definition = PREFERENCE_REGISTRY[key];
-  const rawValue = document.documentElement.getAttribute(definition.attribute);
-
-  return parsePreference(key, rawValue);
-}
-
 function readDomPreferences(): PreferenceValueMap {
-  const values = { ...PREFERENCE_DEFAULTS };
+  const root = document.documentElement;
 
-  function assignPreference<K extends PreferenceKey>(key: K) {
-    values[key] = readDomPreference(key);
-  }
+  return Object.fromEntries(
+    PREFERENCE_KEYS.map((key) => {
+      const { attribute } = PREFERENCE_REGISTRY[key];
+      const value = root.getAttribute(attribute);
 
-  for (const key of PREFERENCE_KEYS) assignPreference(key);
-  return values;
+      return [key, parsePreference(key, value)];
+    }),
+  ) as PreferenceValueMap;
 }
 
-export function PreferencesStoreProvider({
-  children,
-  initialValues,
-}: {
-  children: React.ReactNode;
-  initialValues: PreferenceValueMap;
-}) {
-  const [store] = useState<StoreApi<PreferencesState>>(() => createPreferencesStore(initialValues));
+export function PreferencesStoreProvider({ children }: { children: React.ReactNode }) {
+  const [store] = useState(() => createPreferencesStore());
 
   useEffect(() => {
     store.setState({
@@ -54,31 +41,12 @@ export function PreferencesStoreProvider({
   }, [store]);
 
   useEffect(() => {
-    let unsubscribeMedia: (() => void) | undefined;
+    return subscribeToSystemTheme((systemMode) => {
+      const { values, resolvedThemeMode } = store.getState();
+      if (values.theme_mode !== "system" || resolvedThemeMode === systemMode) return;
 
-    const subscribeForMode = (mode: PreferenceValueMap["theme_mode"]) => {
-      unsubscribeMedia?.();
-      unsubscribeMedia = undefined;
-
-      if (mode === "system") {
-        unsubscribeMedia = subscribeToSystemTheme(() => {
-          store.setState({ resolvedThemeMode: applyThemeMode("system") });
-        });
-      }
-    };
-
-    subscribeForMode(store.getState().values.theme_mode);
-
-    const unsubscribeStore = store.subscribe((state, previousState) => {
-      if (state.values.theme_mode !== previousState.values.theme_mode) {
-        subscribeForMode(state.values.theme_mode);
-      }
+      store.setState({ resolvedThemeMode: applyThemeMode("system") });
     });
-
-    return () => {
-      unsubscribeMedia?.();
-      unsubscribeStore();
-    };
   }, [store]);
 
   return <PreferencesStoreContext.Provider value={store}>{children}</PreferencesStoreContext.Provider>;

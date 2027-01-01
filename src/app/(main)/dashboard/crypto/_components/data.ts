@@ -81,29 +81,25 @@ export const exchangeAllocations = [
     key: "binance",
     name: "Binance",
     valueUsd: 43386.41,
-    fill: "var(--color-blue-500)",
-    textColor: "var(--color-white)",
+    fill: "var(--chart-4)",
   },
   {
     key: "coinbase",
     name: "Coinbase",
     valueUsd: 28924.27,
-    fill: "var(--color-violet-400)",
-    textColor: "var(--color-neutral-950)",
+    fill: "var(--chart-2)",
   },
   {
     key: "kraken",
     name: "Kraken",
     valueUsd: 14462.14,
-    fill: "var(--color-amber-400)",
-    textColor: "var(--color-neutral-950)",
+    fill: "var(--chart-3)",
   },
   {
     key: "okx",
     name: "OKX",
     valueUsd: 9641.42,
-    fill: "var(--color-slate-300)",
-    textColor: "var(--color-neutral-950)",
+    fill: "var(--chart-1)",
   },
 ];
 
@@ -506,8 +502,8 @@ export const accountActivities: AccountActivity[] = [
 ];
 
 export const chartColors = {
-  up: "var(--color-teal-600)",
-  down: "var(--color-red-500)",
+  up: "var(--chart-3)",
+  down: "var(--chart-1)",
   averageBuy: "var(--color-amber-600)",
 } as const;
 
@@ -578,6 +574,6 @@ export function generateMarketCandles(asset: CryptoAsset, range: ChartRange): Ma
     high: candle.high * priceScale,
     low: candle.low * priceScale,
     close: candle.close * priceScale,
-    fill: candle.close >= candle.open ? chartColors.up : chartColors.down,
+    fill: candle.close >= candle.open ? "var(--color-rising)" : "var(--color-falling)",
   }));
 }

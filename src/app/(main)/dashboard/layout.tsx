@@ -9,7 +9,7 @@ import { AppSidebar } from "@/app/(main)/dashboard/_components/sidebar/app-sideb
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { users } from "@/data/users";
-import { getPreference } from "@/server/server-actions";
+import { PREFERENCE_REGISTRY, parsePreference } from "@/lib/preferences/preferences-config";
 
 import { AccountSwitcher } from "./_components/header/account-switcher";
 import { LayoutControls } from "./_components/header/layout-controls";
@@ -18,11 +18,16 @@ import { ThemeSwitcher } from "./_components/header/theme-switcher";
 
 export default async function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const cookieStore = await cookies();
+
+  function readSidebarPreference<K extends "sidebar_variant" | "sidebar_collapsible">(key: K) {
+    const { persistence } = PREFERENCE_REGISTRY[key];
+    const usesCookie = persistence === "client-cookie" || persistence === "server-cookie";
+    return parsePreference(key, usesCookie ? cookieStore.get(key)?.value : undefined);
+  }
+
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
-  const [variant, collapsible] = await Promise.all([
-    getPreference("sidebar_variant"),
-    getPreference("sidebar_collapsible"),
-  ]);
+  const variant = readSidebarPreference("sidebar_variant");
+  const collapsible = readSidebarPreference("sidebar_collapsible");
 
   return (
     <SidebarProvider
@@ -39,7 +44,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
           "[html[data-content-layout=centered]_&>*]:mx-auto",
           "[html[data-content-layout=centered]_&>*]:w-full",
           "[html[data-content-layout=centered]_&>*]:max-w-screen-2xl",
-          "peer-data-[variant=inset]:border",
+          "md:peer-data-[variant=inset]:border",
           "[--dashboard-header-height:--spacing(12)]",
           "min-w-0 overflow-x-clip",
         )}

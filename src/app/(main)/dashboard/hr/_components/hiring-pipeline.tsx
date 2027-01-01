@@ -10,7 +10,7 @@ import { hiringPipeline } from "./data";
 const chartConfig = {
   candidates: {
     label: "Candidates",
-    theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
+    color: "var(--chart-3)",
   },
 } satisfies ChartConfig;
 
@@ -30,7 +30,7 @@ export function HiringPipeline() {
         <div className="relative min-h-52 flex-1">
           <ChartContainer
             config={chartConfig}
-            className="absolute inset-0 aspect-auto h-full w-full"
+            className="absolute inset-0 aspect-auto size-full"
             aria-label="Current candidate counts by hiring stage"
           >
             <BarChart

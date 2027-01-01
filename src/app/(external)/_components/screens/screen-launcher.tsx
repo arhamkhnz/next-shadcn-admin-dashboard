@@ -8,8 +8,7 @@ import Link from "next/link";
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
-
-import { type ScreenIconName, screenCount, screenGroups } from "./screen-groups";
+import { type ScreenIconName, screenCount, screenGroups } from "@/config/screen";
 
 type Stack = readonly [left: ScreenIconName, center: ScreenIconName, right: ScreenIconName];
 

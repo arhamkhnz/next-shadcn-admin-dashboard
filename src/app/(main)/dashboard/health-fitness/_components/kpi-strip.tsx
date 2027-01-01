@@ -12,7 +12,7 @@ export function KpiStrip() {
       <Card size="sm" className="min-h-32 rounded-none ring-0">
         <CardHeader>
           <div className="bg-muted text-foreground flex h-7 w-fit items-center gap-1.5 rounded-md px-2">
-            <ScanHeart aria-hidden className="size-4 text-red-500 dark:text-red-400" />
+            <ScanHeart aria-hidden className="text-muted-foreground size-4" />
             <Separator orientation="vertical" className="my-2" />
             <span className="text-foreground/75 text-xs">8:15 AM</span>
           </div>
@@ -30,7 +30,7 @@ export function KpiStrip() {
       <Card size="sm" className="min-h-32 rounded-none ring-0">
         <CardHeader>
           <div className="bg-muted text-foreground flex h-7 w-fit items-center gap-1.5 rounded-md px-2">
-            <Wind aria-hidden className="size-4 text-violet-600 dark:text-violet-400" />
+            <Wind aria-hidden className="text-muted-foreground size-4" />
             <Separator orientation="vertical" className="my-2" />
             <span className="text-foreground/75 text-xs">7:04 AM</span>
           </div>
@@ -48,7 +48,7 @@ export function KpiStrip() {
       <Card size="sm" className="min-h-32 rounded-none ring-0">
         <CardHeader>
           <div className="bg-muted text-foreground flex h-7 w-fit items-center gap-1.5 rounded-md px-2">
-            <Droplet aria-hidden className="size-4 text-orange-600 dark:text-orange-400" />
+            <Droplet aria-hidden className="text-muted-foreground size-4" />
             <Separator orientation="vertical" className="my-2" />
             <span className="text-foreground/75 text-xs">7:30 AM</span>
           </div>
@@ -66,7 +66,7 @@ export function KpiStrip() {
       <Card size="sm" className="min-h-32 rounded-none ring-0">
         <CardHeader>
           <div className="bg-muted text-foreground flex h-7 w-fit items-center gap-1.5 rounded-md px-2">
-            <GlassWater aria-hidden className="size-4 text-blue-600 dark:text-blue-400" />
+            <GlassWater aria-hidden className="text-muted-foreground size-4" />
             <Separator orientation="vertical" className="my-2" />
             <span className="text-foreground/75 text-xs">1:20 PM</span>
           </div>

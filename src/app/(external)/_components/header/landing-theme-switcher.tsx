@@ -4,7 +4,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { THEME_MODE_VALUES } from "@/lib/preferences/theme";
+import { getNextThemeMode } from "@/lib/preferences/theme-utils";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 export function LandingThemeSwitcher() {
@@ -16,8 +16,7 @@ export function LandingThemeSwitcher() {
   );
 
   const cycleTheme = () => {
-    const currentIndex = THEME_MODE_VALUES.indexOf(themeMode);
-    const nextTheme = THEME_MODE_VALUES[(currentIndex + 1) % THEME_MODE_VALUES.length];
+    const nextTheme = getNextThemeMode(themeMode);
     const updateTheme = () => setPreference("theme_mode", nextTheme);
 
     if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

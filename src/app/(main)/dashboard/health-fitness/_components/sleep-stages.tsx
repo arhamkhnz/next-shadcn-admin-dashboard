@@ -8,10 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
 const chartConfig = {
-  Awake: { label: "Awake", color: "var(--color-orange-400)" },
-  REM: { label: "REM", color: "var(--color-sky-400)" },
-  Core: { label: "Core", color: "var(--color-blue-500)" },
-  Deep: { label: "Deep", color: "var(--color-indigo-600)" },
+  Awake: { label: "Awake", color: "var(--chart-1)" },
+  REM: { label: "REM", color: "var(--chart-2)" },
+  Core: { label: "Core", color: "var(--chart-3)" },
+  Deep: { label: "Deep", color: "var(--chart-4)" },
 } satisfies ChartConfig;
 
 type Stage = keyof typeof chartConfig;
@@ -128,7 +128,7 @@ export function SleepStages() {
     <Card size="sm" className="@container">
       <CardHeader>
         <CardTitle className="text-foreground/75 flex items-center gap-1.5 font-normal">
-          <Moon className="size-4 text-indigo-500" aria-hidden />
+          <Moon className="text-muted-foreground size-4" aria-hidden />
           Sleep stages
         </CardTitle>
         <CardDescription className="text-xs tabular-nums">
@@ -174,7 +174,7 @@ export function SleepStages() {
                   active={active}
                   nameKey="stage"
                   payload={payload.map((item) => ({ ...item, value: undefined }))}
-                  labelClassName="order-last flex justify-between gap-4 text-black tabular-nums dark:text-foreground"
+                  labelClassName="text-foreground order-last flex justify-between gap-4 tabular-nums"
                   labelFormatter={(_, [item]) => (
                     <>
                       {item.payload.timeRange}

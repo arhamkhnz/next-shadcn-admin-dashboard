@@ -8,14 +8,13 @@ import { Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts"
 
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
-import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 import { energyData } from "./energy-data";
 
 const chartConfig = {
-  intake: { label: "Intake (kcal)", color: "var(--color-blue-500)" },
-  burn: { label: "Total burn (kcal)", color: "var(--color-emerald-500)" },
+  intake: { label: "Intake (kcal)", color: "var(--chart-1)" },
+  burn: { label: "Total burn (kcal)", color: "var(--chart-3)" },
 } satisfies ChartConfig;
 
 const rangeFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -32,7 +31,7 @@ export function EnergyBalance({ date }: { date: string }) {
     return {
       intake,
       burn,
-      tick: format(day, days === 7 ? "EEE" : "d"),
+      tick: format(day, daysAgo === days || daysAgo === 1 ? "MMM d" : "d"),
       summary: `${format(day, "EEE, MMM d")} · Balance ${balanceFormat.format(intake - burn)} kcal`,
     };
   });
@@ -45,15 +44,11 @@ export function EnergyBalance({ date }: { date: string }) {
   return (
     <Card size="sm" className="@container h-full">
       <CardHeader className="items-center">
-        <div className="flex flex-col gap-1 @md:flex-row @md:items-center @md:gap-3">
-          <CardTitle className="text-foreground/75 flex items-center gap-1.5 font-normal">
-            <Flame className="size-4 text-orange-500" aria-hidden />
-            Energy balance
-          </CardTitle>
-          <Separator orientation="vertical" className="hidden @md:block" />
-          <span className="text-muted-foreground text-xs">{range}</span>
-        </div>
-        <CardAction>
+        <CardTitle className="text-foreground/75 flex items-center gap-1.5 font-normal">
+          <Flame className="text-muted-foreground size-4" aria-hidden />
+          Energy balance
+        </CardTitle>
+        <CardAction className="row-span-1">
           <ToggleGroup
             type="single"
             size="sm"
@@ -104,7 +99,7 @@ export function EnergyBalance({ date }: { date: string }) {
             barCategoryGap="19%"
             margin={{ top: 8, right: 2 }}
           >
-            <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
+            <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis {...axisProps} dataKey="tick" minTickGap={12} interval="preserveStartEnd" />
             <YAxis
               {...axisProps}

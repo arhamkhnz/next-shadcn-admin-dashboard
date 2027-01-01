@@ -8,17 +8,20 @@ import type { DataTableFeatures } from "@/lib/data-table-features";
 import { type AccountActivity, cryptoAssets } from "./data";
 
 const quantityFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 8 });
+const positiveBadge = "bg-green-500/10 text-green-700 dark:bg-green-500/15 dark:text-green-300";
 const statusClasses = {
-  Completed: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-400",
-  Pending: "bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300",
+  Completed: positiveBadge,
+  Pending: "bg-yellow-500/10 text-yellow-700 dark:bg-yellow-500/15 dark:text-yellow-300",
 };
-const activityClasses = {
-  Buy: "bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300",
-  Deposit: "bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300",
-  Sell: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-400",
-  Withdrawal: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-400",
-  Transfer: "bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
-};
+const incoming = { sign: "+", variant: "secondary", className: positiveBadge } as const;
+const outgoing = { sign: "−", variant: "destructive", className: "" } as const;
+const activityDetails = {
+  Buy: incoming,
+  Deposit: incoming,
+  Sell: outgoing,
+  Withdrawal: outgoing,
+  Transfer: { sign: "", variant: "secondary", className: "bg-muted text-foreground" },
+} as const;
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
@@ -58,27 +61,26 @@ export const activityColumns: ColumnDef<DataTableFeatures, AccountActivity>[] = 
   {
     accessorKey: "type",
     header: "Activity",
-    cell: ({ row }) => (
-      <Badge variant="secondary" className={cn("rounded-sm", activityClasses[row.original.type])}>
-        {row.original.type}
-      </Badge>
-    ),
+    cell: ({ row }) => {
+      const { type } = row.original;
+      const { variant, className } = activityDetails[type];
+      return (
+        <Badge variant={variant} className={cn("rounded-sm", className)}>
+          {type}
+        </Badge>
+      );
+    },
   },
   {
     accessorKey: "amount",
     header: () => <div className="text-right">Amount</div>,
     cell: ({ row }) => {
       const { type, amount, symbol } = row.original;
-      const incoming = type === "Buy" || type === "Deposit";
-      const outgoing = type === "Sell" || type === "Withdrawal";
-      let sign = "";
-      if (incoming) sign = "+";
-      else if (outgoing) sign = "−";
 
       return (
         <div className="flex items-baseline justify-end gap-2 text-right">
           <span className="font-mono tabular-nums">
-            {sign}
+            {activityDetails[type].sign}
             {quantityFormatter.format(amount)}
           </span>
           <span className="text-muted-foreground w-7 shrink-0 text-left text-xs">{symbol}</span>

@@ -134,7 +134,7 @@ export function HeroHeading() {
               <span aria-hidden className="bg-background size-[87%] rounded-full" />
             </a>
           </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={10} data-landing-overlay>
+          <TooltipContent side="bottom" sideOffset={10}>
             {label} on GitHub
           </TooltipContent>
         </Tooltip>{" "}

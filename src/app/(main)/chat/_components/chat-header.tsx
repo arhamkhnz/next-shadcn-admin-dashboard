@@ -23,9 +23,9 @@ export function ChatHeader() {
           </InputGroup>
         </div>
         <div className="flex items-center gap-1">
-          {/* To remove the guide from Chat, delete <ScreenGuide /> and its import.
+          {/* To remove the guide from Chat, delete ScreenGuide and its import.
               To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
-          <ScreenGuide />
+          <ScreenGuide className="size-7" />
           <Button variant="ghost" size="icon-sm" aria-label="New conversation">
             <MessageSquarePlus />
           </Button>

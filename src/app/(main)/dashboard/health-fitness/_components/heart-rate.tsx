@@ -13,10 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { heartRatePeriods, restingBaseline } from "./heart-data";
 
 const chartConfig = {
-  range: {
-    label: "Range",
-    theme: { light: "var(--color-red-500)", dark: "var(--color-red-400)" },
-  },
+  range: { label: "Range", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 type Period = keyof typeof heartRatePeriods;
@@ -51,7 +48,7 @@ export function HeartRate({ date }: { date: string }) {
     <Card size="sm" className="@container h-full">
       <CardHeader>
         <CardTitle className="text-foreground/75 flex items-center gap-1.5 font-normal">
-          <Heart className="size-4 text-red-500 dark:text-red-400" /> Heart rate
+          <Heart className="text-muted-foreground size-4" /> Heart rate
         </CardTitle>
         <CardDescription className="text-foreground text-2xl font-medium tracking-tight tabular-nums">
           {low} - {high} <span className="text-muted-foreground text-xs font-normal tracking-normal">BPM</span>
@@ -91,7 +88,7 @@ export function HeartRate({ date }: { date: string }) {
             barCategoryGap="14%"
             margin={{ top: 16, left: 6 }}
           >
-            <CartesianGrid vertical={false} horizontalValues={[90]} stroke="var(--border)" strokeDasharray="3 3" />
+            <CartesianGrid vertical={false} horizontalValues={[90]} stroke="var(--border)" />
             <XAxis
               {...axisProps}
               dataKey="label"
@@ -127,7 +124,7 @@ export function HeartRate({ date }: { date: string }) {
             />
             <ReferenceLine
               y={peak}
-              stroke="var(--color-range)"
+              stroke="var(--destructive)"
               strokeDasharray="4 4"
               strokeOpacity={0.7}
               label={{
@@ -135,7 +132,7 @@ export function HeartRate({ date }: { date: string }) {
                 value: `Peak ${peak} BPM · ${workout}`,
                 position: "insideBottomLeft",
                 dy: -5,
-                className: "fill-red-600 dark:fill-red-400",
+                className: "fill-destructive",
               }}
             />
             <ChartTooltip
@@ -144,7 +141,7 @@ export function HeartRate({ date }: { date: string }) {
                   className="min-w-48 whitespace-nowrap"
                   active={active}
                   payload={payload.map((item) => ({ ...item, value: undefined }))}
-                  labelClassName="order-last flex justify-between gap-4 text-black tabular-nums dark:text-foreground"
+                  labelClassName="text-foreground order-last flex justify-between gap-4 tabular-nums"
                   labelFormatter={(_, [item]) => (
                     <>
                       {formatLabel(item.payload.time ?? label)}
@@ -159,6 +156,7 @@ export function HeartRate({ date }: { date: string }) {
               dataKey="range"
               fill="var(--color-range)"
               stroke="var(--color-range)"
+              opacity={0.65}
               strokeWidth={isToday ? "clamp(2px, 1.5cqw - 2px, 11px)" : 0}
               radius={7}
               maxBarSize={maxBarSizeByDays[days]}

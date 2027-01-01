@@ -1,22 +1,22 @@
 // Sidebar Variant
-const SIDEBAR_VARIANT_OPTIONS = [
-  { label: "Sidebar", value: "sidebar" },
+export const SIDEBAR_VARIANT_OPTIONS = [
   { label: "Inset", value: "inset" },
+  { label: "Sidebar", value: "sidebar" },
   { label: "Floating", value: "floating" },
 ] as const;
 export const SIDEBAR_VARIANT_VALUES = SIDEBAR_VARIANT_OPTIONS.map((v) => v.value);
 export type SidebarVariant = (typeof SIDEBAR_VARIANT_VALUES)[number];
 
 // Sidebar Collapsible
-const SIDEBAR_COLLAPSIBLE_OPTIONS = [
+export const SIDEBAR_COLLAPSIBLE_OPTIONS = [
   { label: "Icon", value: "icon" },
-  { label: "Offcanvas", value: "offcanvas" },
+  { label: "OffCanvas", value: "offcanvas" },
 ] as const;
 export const SIDEBAR_COLLAPSIBLE_VALUES = SIDEBAR_COLLAPSIBLE_OPTIONS.map((v) => v.value);
 export type SidebarCollapsible = (typeof SIDEBAR_COLLAPSIBLE_VALUES)[number];
 
 // Content Layout
-const CONTENT_LAYOUT_OPTIONS = [
+export const CONTENT_LAYOUT_OPTIONS = [
   { label: "Centered", value: "centered" },
   { label: "Full Width", value: "full-width" },
 ] as const;
@@ -24,7 +24,7 @@ export const CONTENT_LAYOUT_VALUES = CONTENT_LAYOUT_OPTIONS.map((v) => v.value);
 export type ContentLayout = (typeof CONTENT_LAYOUT_VALUES)[number];
 
 // Navbar Style
-const NAVBAR_STYLE_OPTIONS = [
+export const NAVBAR_STYLE_OPTIONS = [
   { label: "Sticky", value: "sticky" },
   { label: "Scroll", value: "scroll" },
 ] as const;

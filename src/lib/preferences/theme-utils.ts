@@ -1,4 +1,9 @@
-import type { ResolvedThemeMode, ThemeMode } from "./theme";
+import { type ResolvedThemeMode, THEME_MODE_VALUES, type ThemeMode } from "./theme";
+
+export function getNextThemeMode(mode: ThemeMode): ThemeMode {
+  const index = THEME_MODE_VALUES.indexOf(mode);
+  return THEME_MODE_VALUES[(index + 1) % THEME_MODE_VALUES.length];
+}
 
 function resolveThemeMode(mode: ThemeMode): ResolvedThemeMode {
   if (mode === "system") {
@@ -26,11 +31,11 @@ export function subscribeToSystemTheme(onChange: (mode: ResolvedThemeMode) => vo
   const media = window.matchMedia?.("(prefers-color-scheme: dark)");
   if (!media) return () => undefined;
 
-  const listener = (event: MediaQueryListEvent) => {
-    onChange(event.matches ? "dark" : "light");
-  };
+  const listener = () => onChange(media.matches ? "dark" : "light");
 
   media.addEventListener("change", listener);
+  // Catch any system theme change between the boot script and hydration.
+  listener();
 
   return () => {
     media.removeEventListener("change", listener);

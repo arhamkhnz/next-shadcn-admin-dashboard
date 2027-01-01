@@ -33,6 +33,8 @@ import {
 
 const chartConfig = {
   price: { label: "Price" },
+  rising: { theme: { light: "var(--color-green-700)", dark: "var(--color-green-300)" } },
+  falling: { color: "var(--destructive)" },
 } satisfies ChartConfig;
 
 const PRICE_MARKER_HEIGHT = 18;
@@ -142,7 +144,7 @@ function ReferencePriceLabel({
         y={y}
         textAnchor="start"
         dominantBaseline="central"
-        fill="var(--color-white)"
+        fill="var(--background)"
         className="text-xs tabular-nums"
       >
         {priceFormatter.format(price)}

@@ -7,9 +7,9 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/componen
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
 const chartConfig = {
-  protein: { label: "Protein", color: "var(--color-violet-500)" },
-  carbs: { label: "Carbs", color: "var(--color-amber-400)" },
-  fat: { label: "Fat", color: "var(--color-cyan-500)" },
+  protein: { label: "Protein", color: "var(--chart-3)" },
+  carbs: { label: "Carbs", color: "var(--chart-2)" },
+  fat: { label: "Fat", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 const macros = [
@@ -26,7 +26,7 @@ export function Nutrition() {
     <Card size="sm" className="col-span-full @4xl:col-span-4">
       <CardHeader>
         <CardTitle className="text-foreground/75 flex items-center gap-1.5 font-normal">
-          <Utensils className="size-4 text-violet-500" aria-hidden />
+          <Utensils className="text-muted-foreground size-4" aria-hidden />
           Nutrition today
         </CardTitle>
         <CardAction className="text-muted-foreground self-center text-xs tabular-nums">

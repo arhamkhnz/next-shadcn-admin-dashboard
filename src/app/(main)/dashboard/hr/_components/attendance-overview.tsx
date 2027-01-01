@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { format, parseISO } from "date-fns";
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, BarStack, CartesianGrid, XAxis, YAxis } from "recharts";
 
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -18,18 +18,28 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 
 import { attendanceData } from "./data";
 
+function OnLeaveIndicator() {
+  // A larger viewBox fits more stripes into the small legend and tooltip markers.
+  return (
+    <svg aria-hidden="true" className="on-leave shrink-0 rounded-[2px]" viewBox="0 0 14 14">
+      <rect width="100%" height="100%" fill="url(#hr-on-leave-pattern)" />
+    </svg>
+  );
+}
+
 const chartConfig = {
   present: {
     label: "Present",
-    theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
+    color: "var(--chart-2)",
   },
   onLeave: {
     label: "On leave",
-    theme: { light: "var(--color-amber-400)", dark: "var(--color-amber-600)" },
+    color: "var(--chart-2)",
+    icon: OnLeaveIndicator,
   },
   absent: {
     label: "Absent",
-    theme: { light: "var(--color-red-400)", dark: "var(--color-red-600)" },
+    color: "var(--chart-4)",
   },
 } satisfies ChartConfig;
 
@@ -58,7 +68,19 @@ export function AttendanceOverview() {
       <CardContent>
         <ChartContainer config={chartConfig} className="aspect-auto h-72 w-full" aria-label="Daily employee attendance">
           <BarChart accessibilityLayer data={chartData} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
-            <CartesianGrid vertical={false} strokeDasharray="3 3" />
+            <defs>
+              <pattern
+                id="hr-on-leave-pattern"
+                width="4"
+                height="4"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <rect width="4" height="4" fill="var(--color-onLeave)" />
+                <line x1="2" y1="0" x2="2" y2="4" className="stroke-primary/60" strokeWidth="1.25" />
+              </pattern>
+            </defs>
+            <CartesianGrid vertical={false} />
             <XAxis
               dataKey="date"
               tickLine={false}
@@ -70,44 +92,32 @@ export function AttendanceOverview() {
             <YAxis tickLine={false} axisLine={false} width={36} domain={[0, 300]} ticks={[0, 75, 150, 225, 300]} />
             <ChartTooltip
               cursor={{ fill: "var(--muted)", fillOpacity: 0.5 }}
-              content={({ active, payload, label }) => (
+              content={
                 <ChartTooltipContent
-                  active={active}
-                  payload={payload}
-                  label={label}
                   labelFormatter={(value) => format(parseISO(String(value)), "EEEE, d MMM yyyy")}
-                  indicator="dot"
                   className="min-w-48"
                 />
-              )}
+              }
             />
             <ChartLegend
               verticalAlign="top"
               itemSorter={null}
-              content={<ChartLegendContent verticalAlign="top" className="flex-wrap justify-start pb-6" />}
+              content={<ChartLegendContent className="flex-wrap justify-start pb-6 [&_.on-leave]:size-2" />}
             />
-            <Bar
-              dataKey="present"
-              stackId="attendance"
-              fill="var(--color-present)"
-              maxBarSize={32}
-              isAnimationActive={false}
-            />
-            <Bar
-              dataKey="onLeave"
-              stackId="attendance"
-              fill="var(--color-onLeave)"
-              maxBarSize={32}
-              isAnimationActive={false}
-            />
-            <Bar
-              dataKey="absent"
-              stackId="attendance"
-              fill="var(--color-absent)"
-              radius={[3, 3, 0, 0]}
-              maxBarSize={32}
-              isAnimationActive={false}
-            />
+            <BarStack radius={[3, 3, 0, 0]}>
+              <Bar dataKey="present" fill="var(--color-present)" maxBarSize={32} isAnimationActive={false} />
+              {/* Paint 1px behind both joins to cover subpixel gaps. BarStack clips the stroke at the sides. */}
+              <Bar
+                dataKey="onLeave"
+                fill="url(#hr-on-leave-pattern)"
+                stroke="var(--color-onLeave)"
+                strokeWidth={2}
+                paintOrder="stroke"
+                maxBarSize={32}
+                isAnimationActive={false}
+              />
+              <Bar dataKey="absent" fill="var(--color-absent)" maxBarSize={32} isAnimationActive={false} />
+            </BarStack>
           </BarChart>
         </ChartContainer>
       </CardContent>

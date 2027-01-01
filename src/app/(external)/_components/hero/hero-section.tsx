@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { screenCount } from "@/config/screen";
 
-import { screenCount } from "../screens/screen-groups";
 import { HeroHeading } from "./hero-heading";
 
 const actionClassName = `h-11 grow gap-2 leading-5 font-[550] tracking-[-0.01em]

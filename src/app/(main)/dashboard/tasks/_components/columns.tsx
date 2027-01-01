@@ -146,7 +146,7 @@ export const columns: ColumnDef<DataTableFeatures, Task>[] = [
 
       return (
         <Badge className={cn("gap-1.5 rounded-sm border font-medium", statusStyles[status.value])} variant="outline">
-          {status.icon && <status.icon className="size-4" />}
+          {status.icon && <status.icon data-icon="inline-start" />}
           {status.label}
         </Badge>
       );

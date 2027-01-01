@@ -1,16 +1,3 @@
-/**
- * How each preference should be saved.
- *
- * "client-cookie"  → write cookie on the browser only.
- * "server-cookie"  → write cookie through a Server Action.
- * "localStorage"   → save only on the client (non-layout stuff).
- * "none"           → no saving, resets on reload.
- *
- * Layout-critical prefs (sidebar_variant / sidebar_collapsible)
- * must stay consistent during SSR → so they can’t use localStorage.
- * Others are flexible and can use any persistence.
- */
-
 import { fontKeys } from "@/lib/fonts/registry";
 
 import {
@@ -19,7 +6,7 @@ import {
   SIDEBAR_COLLAPSIBLE_VALUES,
   SIDEBAR_VARIANT_VALUES,
 } from "./layout";
-import { THEME_MODE_VALUES, THEME_PRESET_VALUES } from "./theme";
+import { THEME_MODE_VALUES, THEME_PRESET_VALUES, THEME_RADIUS_VALUES } from "./theme";
 
 export type PreferencePersistence = "none" | "client-cookie" | "server-cookie" | "localStorage";
 
@@ -27,28 +14,35 @@ type LayoutPersistence = Exclude<PreferencePersistence, "localStorage">;
 
 type PreferenceDefinition<
   Values extends readonly string[],
-  Persistence extends PreferencePersistence,
-  Attribute extends `data-${string}`,
+  Persistence extends PreferencePersistence = PreferencePersistence,
 > = {
+  /** Allowed values for this preference. */
   values: Values;
+  /** Used when the stored value is missing or invalid. Must be one of `values`. */
   defaultValue: Values[number];
+  /**
+   * - `client-cookie` writes a cookie in the browser.
+   * - `server-cookie` writes a cookie through a Server Action.
+   * - `localStorage` saves the value in the browser only.
+   * - `none` resets the preference to its default on reload.
+   */
   persistence: Persistence;
-  attribute: Attribute;
+  /** The data attribute on `<html>` that holds the current value. */
+  attribute: `data-${string}`;
 };
 
-function definePreference<
-  const Values extends readonly string[],
-  const Persistence extends PreferencePersistence,
-  const Attribute extends `data-${string}`,
->(definition: PreferenceDefinition<Values, Persistence, Attribute>) {
+/** Defines a preference that supports all four persistence modes. */
+function definePreference<const Values extends readonly string[]>(definition: PreferenceDefinition<Values>) {
   return definition;
 }
 
-function defineSSRPreference<
-  const Values extends readonly string[],
-  const Persistence extends LayoutPersistence,
-  const Attribute extends `data-${string}`,
->(definition: PreferenceDefinition<Values, Persistence, Attribute>) {
+/**
+ * Use for preferences that affect server-rendered layout, such as the sidebar variant and collapse mode.
+ * Choose a cookie or `none` because the server cannot read `localStorage`.
+ */
+function defineSSRPreference<const Values extends readonly string[]>(
+  definition: PreferenceDefinition<Values, LayoutPersistence>,
+) {
   return definition;
 }
 
@@ -65,6 +59,13 @@ export const PREFERENCE_REGISTRY = {
     defaultValue: "default",
     persistence: "client-cookie",
     attribute: "data-theme-preset",
+  }),
+
+  theme_radius: definePreference({
+    values: THEME_RADIUS_VALUES,
+    defaultValue: "default",
+    persistence: "client-cookie",
+    attribute: "data-theme-radius",
   }),
 
   font: definePreference({
@@ -111,24 +112,14 @@ export type PreferenceValueMap = {
 
 export const PREFERENCE_KEYS = Object.freeze(Object.keys(PREFERENCE_REGISTRY) as PreferenceKey[]);
 
-export function getPreferencePersistence(key: PreferenceKey): PreferencePersistence {
-  return PREFERENCE_REGISTRY[key].persistence;
-}
-
 export const PREFERENCE_DEFAULTS = Object.fromEntries(
   PREFERENCE_KEYS.map((key) => [key, PREFERENCE_REGISTRY[key].defaultValue]),
 ) as PreferenceValueMap;
 
-export function parsePreference<K extends PreferenceKey>(
-  key: K,
-  rawValue: string | null | undefined,
-): PreferenceValueMap[K] {
-  const definition = PREFERENCE_REGISTRY[key];
-  const allowedValues = definition.values as readonly string[];
+export function isPreferenceValue<K extends PreferenceKey>(key: K, value: unknown): value is PreferenceValueMap[K] {
+  return PREFERENCE_REGISTRY[key].values.some((option) => option === value);
+}
 
-  if (rawValue && allowedValues.includes(rawValue)) {
-    return rawValue as PreferenceValueMap[K];
-  }
-
-  return definition.defaultValue as PreferenceValueMap[K];
+export function parsePreference<K extends PreferenceKey>(key: K, value: unknown): PreferenceValueMap[K] {
+  return isPreferenceValue(key, value) ? value : PREFERENCE_DEFAULTS[key];
 }
