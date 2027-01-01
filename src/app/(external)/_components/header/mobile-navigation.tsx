@@ -43,7 +43,6 @@ export function MobileNavigation({ items }: MobileNavigationProps) {
       <DropdownMenuContent
         align="end"
         className="w-48 md:hidden"
-        data-landing-overlay
         onCloseAutoFocus={(event) => {
           // Restoring focus to the trigger after a hash change scrolls the page back to the header.
           if (followingAnchor.current) event.preventDefault();

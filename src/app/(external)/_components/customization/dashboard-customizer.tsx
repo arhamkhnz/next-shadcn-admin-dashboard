@@ -39,7 +39,6 @@ function PreferenceSelect({ label, value, onChange, artwork, options }: Preferen
           <SelectValue>{selected?.label}</SelectValue>
         </SelectTrigger>
         <SelectContent
-          data-landing-overlay
           position="popper"
           collisionPadding={12}
           className="max-h-[min(18rem,var(--radix-select-content-available-height))] data-closed:animate-none!"
