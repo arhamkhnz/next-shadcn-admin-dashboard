@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 
-import { Settings } from "lucide-react";
+import { Ban, Settings } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ import {
   SIDEBAR_VARIANT_OPTIONS,
 } from "@/lib/preferences/layout";
 import { isPreferenceValue, type PreferenceKey } from "@/lib/preferences/preferences-config";
-import { THEME_MODE_OPTIONS, THEME_PRESET_OPTIONS } from "@/lib/preferences/theme";
+import { THEME_MODE_OPTIONS, THEME_PRESET_OPTIONS, THEME_RADIUS_OPTIONS } from "@/lib/preferences/theme";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 export function LayoutControls() {
@@ -43,7 +43,7 @@ export function LayoutControls() {
           <Settings />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end">
+      <PopoverContent align="end" className="max-h-(--radix-popover-content-available-height) overflow-y-auto">
         <div className="flex flex-col gap-5">
           <div className="space-y-1.5">
             <h4 className="text-sm leading-none font-medium">Preferences</h4>
@@ -89,6 +89,27 @@ export function LayoutControls() {
                   </SelectGroup>
                 </SelectContent>
               </Select>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <Label id="theme-radius-label" className="text-xs font-medium">
+                Border Radius
+              </Label>
+              <ToggleGroup
+                aria-labelledby="theme-radius-label"
+                size="sm"
+                spacing={0}
+                variant="outline"
+                type="single"
+                value={values.theme_radius}
+                onValueChange={(value) => updatePreference("theme_radius", value)}
+              >
+                {THEME_RADIUS_OPTIONS.map(({ label, value }) => (
+                  <ToggleGroupItem key={value} value={value} aria-label={label}>
+                    {value === "none" ? <Ban aria-hidden /> : label}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
             </div>
 
             <div className="flex flex-col gap-1">

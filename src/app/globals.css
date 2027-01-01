@@ -130,6 +130,27 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Only an explicit radius selection overrides the theme preset. */
+:root[data-theme-radius="none"] {
+  --radius: 0rem;
+}
+
+:root[data-theme-radius="sm"] {
+  --radius: 0.3rem;
+}
+
+:root[data-theme-radius="md"] {
+  --radius: 0.5rem;
+}
+
+:root[data-theme-radius="lg"] {
+  --radius: 1rem;
+}
+
+:root[data-theme-radius="xl"] {
+  --radius: 1.5rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -245,8 +266,10 @@ html {
   overscroll-behavior-y: none;
 }
 
-html:has([data-landing-page]) {
+:root:has([data-landing-page]) {
   @apply scroll-pt-17;
+  /* Keep derived radius tokens at their default on the landing page and its portals. */
+  --radius: 0.625rem;
   view-transition-name: none;
 
   &[data-scroll-behavior="smooth"] {

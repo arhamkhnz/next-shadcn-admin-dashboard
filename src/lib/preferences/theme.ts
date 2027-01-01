@@ -8,6 +8,17 @@ export const THEME_MODE_VALUES = THEME_MODE_OPTIONS.map((o) => o.value);
 export type ThemeMode = (typeof THEME_MODE_VALUES)[number];
 export type ResolvedThemeMode = "light" | "dark";
 
+export const THEME_RADIUS_OPTIONS = [
+  { label: "None", value: "none" },
+  { label: "SM", value: "sm" },
+  { label: "MD", value: "md" },
+  { label: "LG", value: "lg" },
+  { label: "XL", value: "xl" },
+] as const;
+
+export const THEME_RADIUS_VALUES = ["default", ...THEME_RADIUS_OPTIONS.map((option) => option.value)] as const;
+export type ThemeRadius = (typeof THEME_RADIUS_VALUES)[number];
+
 // --- generated:themePresets:start ---
 
 export const THEME_PRESET_OPTIONS = [

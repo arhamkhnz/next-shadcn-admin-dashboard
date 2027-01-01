@@ -6,7 +6,7 @@ import {
   SIDEBAR_COLLAPSIBLE_VALUES,
   SIDEBAR_VARIANT_VALUES,
 } from "./layout";
-import { THEME_MODE_VALUES, THEME_PRESET_VALUES } from "./theme";
+import { THEME_MODE_VALUES, THEME_PRESET_VALUES, THEME_RADIUS_VALUES } from "./theme";
 
 export type PreferencePersistence = "none" | "client-cookie" | "server-cookie" | "localStorage";
 
@@ -59,6 +59,13 @@ export const PREFERENCE_REGISTRY = {
     defaultValue: "default",
     persistence: "client-cookie",
     attribute: "data-theme-preset",
+  }),
+
+  theme_radius: definePreference({
+    values: THEME_RADIUS_VALUES,
+    defaultValue: "default",
+    persistence: "client-cookie",
+    attribute: "data-theme-radius",
   }),
 
   font: definePreference({
