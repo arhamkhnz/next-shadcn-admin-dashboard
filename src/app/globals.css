@@ -53,12 +53,14 @@
 }
 
 /*
- * Keep these styles to give the landing page the default theme.
- * If you remove the landing page or want it to use the dashboard theme,
- * remove the :has() lines above :root and .dark, plus the landing page
- * overrides for shadows, font and radius. Keep the :root and .dark blocks.
+ * :has() matches the body only on the landing page. Setting the default colors
+ * there also covers menus and dialogs that open outside the page container.
+ * :where() keeps these defaults from overriding the selected preset on the dashboard.
+ *
+ * To let the landing page use the dashboard theme, remove the two lines with :where()
+ * and the landing page overrides for shadows, font and radius. Keep :root and .dark.
  */
-:root:has([data-landing-page]),
+:where(body:has([data-landing-page])),
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -98,7 +100,8 @@
   --font-mono: var(--font-geist-mono);
 }
 
-.dark:root:has([data-landing-page]),
+/* In dark mode, use the default dark colors on the landing page. */
+.dark :where(body:has([data-landing-page])),
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -273,7 +276,7 @@ html {
 
 :root:has([data-landing-page]) {
   @apply scroll-pt-17;
-  /* Keep derived radius tokens at their default on the landing page and its portals. */
+  /* Keep the landing page corners the same even when the dashboard radius changes. */
   --radius: 0.625rem;
   view-transition-name: none;
 
