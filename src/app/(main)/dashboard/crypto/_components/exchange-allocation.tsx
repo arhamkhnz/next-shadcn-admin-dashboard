@@ -65,6 +65,7 @@ export function ExchangeAllocation() {
                     textAnchor="middle"
                     dominantBaseline="central"
                     fill={exchange.textColor}
+                    style={{ color: exchange.fill, fill: "contrast-color(currentColor)" }}
                     className="pointer-events-none text-xs font-medium tabular-nums"
                   >
                     {Math.round((exchange.valueUsd / portfolioBalanceUsd) * 100)}%
