@@ -141,7 +141,7 @@ export function HeartRate({ date }: { date: string }) {
                   className="min-w-48 whitespace-nowrap"
                   active={active}
                   payload={payload.map((item) => ({ ...item, value: undefined }))}
-                  labelClassName="order-last flex justify-between gap-4 text-black tabular-nums dark:text-foreground"
+                  labelClassName="text-foreground order-last flex justify-between gap-4 tabular-nums"
                   labelFormatter={(_, [item]) => (
                     <>
                       {formatLabel(item.payload.time ?? label)}

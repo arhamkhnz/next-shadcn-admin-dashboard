@@ -82,28 +82,24 @@ export const exchangeAllocations = [
     name: "Binance",
     valueUsd: 43386.41,
     fill: "var(--chart-4)",
-    textColor: "var(--color-white)",
   },
   {
     key: "coinbase",
     name: "Coinbase",
     valueUsd: 28924.27,
     fill: "var(--chart-2)",
-    textColor: "var(--color-white)",
   },
   {
     key: "kraken",
     name: "Kraken",
     valueUsd: 14462.14,
     fill: "var(--chart-3)",
-    textColor: "var(--color-white)",
   },
   {
     key: "okx",
     name: "OKX",
     valueUsd: 9641.42,
     fill: "var(--chart-1)",
-    textColor: "var(--color-neutral-950)",
   },
 ];
 

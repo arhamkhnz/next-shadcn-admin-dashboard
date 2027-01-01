@@ -174,7 +174,7 @@ export function SleepStages() {
                   active={active}
                   nameKey="stage"
                   payload={payload.map((item) => ({ ...item, value: undefined }))}
-                  labelClassName="order-last flex justify-between gap-4 text-black tabular-nums dark:text-foreground"
+                  labelClassName="text-foreground order-last flex justify-between gap-4 tabular-nums"
                   labelFormatter={(_, [item]) => (
                     <>
                       {item.payload.timeRange}
