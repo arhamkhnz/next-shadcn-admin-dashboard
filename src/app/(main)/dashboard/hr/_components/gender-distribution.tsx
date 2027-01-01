@@ -15,8 +15,8 @@ import {
 import { genderByAgeGroup } from "./data";
 
 const chartConfig = {
-  male: { label: "Male", color: "var(--chart-4)" },
-  female: { label: "Female", color: "var(--chart-2)" },
+  male: { label: "Male", color: "var(--chart-3)" },
+  female: { label: "Female", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 export function GenderDistribution() {
