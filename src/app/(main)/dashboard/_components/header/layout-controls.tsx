@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 
-import { Ban, Settings } from "lucide-react";
+import { Ban, RotateCcw, Settings } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -92,9 +92,23 @@ export function LayoutControls() {
             </div>
 
             <div className="flex flex-col gap-1">
-              <Label id="theme-radius-label" className="text-xs font-medium">
-                Border Radius
-              </Label>
+              <div className="flex h-4 items-center justify-between">
+                <Label id="theme-radius-label" className="text-xs font-medium">
+                  Border Radius
+                </Label>
+                {values.theme_radius !== "default" && (
+                  <Button
+                    type="button"
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label="Reset border radius"
+                    title="Use preset radius"
+                    onClick={() => setPreference("theme_radius", "default")}
+                  >
+                    <RotateCcw aria-hidden />
+                  </Button>
+                )}
+              </div>
               <ToggleGroup
                 aria-labelledby="theme-radius-label"
                 size="sm"
