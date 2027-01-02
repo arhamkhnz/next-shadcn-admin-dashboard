@@ -99,9 +99,9 @@ Questions about setup or customization? [Read the FAQ ↗](https://studio-admin.
 <details>
 <summary>Previous versions</summary>
 
-- [Next.js 15](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next15) — the version before the upgrade to Next.js 16 and React Compiler.
-- [Next.js 14 with Tailwind CSS v3](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next14-tailwindv3) — an older version with a different theme.
-- [Legacy dashboards](./src/app/%28main%29/dashboard/%28legacy%29) — earlier versions of Overview, CRM, Finance, and Analytics.
+- [Next.js 15](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next15) - the version before the upgrade to Next.js 16 and React Compiler.
+- [Next.js 14 with Tailwind CSS v3](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next14-tailwindv3) - an older version with a different theme.
+- [Legacy dashboards](./src/app/%28main%29/dashboard/%28legacy%29) - earlier versions of Overview, CRM, Finance, and Analytics.
 
 </details>
 
