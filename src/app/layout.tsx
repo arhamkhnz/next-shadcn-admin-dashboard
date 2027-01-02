@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { AppToaster } from "@/components/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
+import { screenCount } from "@/config/screen";
 import { fontVars } from "@/lib/fonts/registry";
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { ThemeBootScript } from "@/scripts/theme-boot";
@@ -14,7 +15,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: APP_CONFIG.meta.title,
-  description: APP_CONFIG.meta.description,
+  description: APP_CONFIG.meta.description(screenCount),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
