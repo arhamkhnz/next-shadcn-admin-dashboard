@@ -26,8 +26,8 @@ const questions = [
     id: "editions",
     question: "Which edition should I choose?",
     answer:
-      `All four editions include the same ${screenCount} screens. ` +
-      "For Next.js, choose Radix UI, Base UI, or React Aria. The TanStack Start edition uses Base UI.",
+      `All five editions include the same ${screenCount} screens. ` +
+      "For Next.js, choose Radix UI, Base UI, React Aria, or UI SDK. The TanStack Start edition uses Base UI.",
   },
   {
     id: "saas",

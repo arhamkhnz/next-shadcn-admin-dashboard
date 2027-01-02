@@ -31,7 +31,7 @@ function StackOption({ tech, active }: { tech: Technology; active: boolean }) {
     <span
       className={cn(
         "col-start-1 row-start-1 flex items-center gap-[0.2em]",
-        (name === "Next.js" || name === "Base UI") && "tracking-[-0.021em]",
+        (name === "Next.js" || name === "Base UI" || name === "UI SDK") && "tracking-[-0.021em]",
         (name === "TanStack" || name === "React Aria") && "tracking-[-0.059em]",
         !active && styles.inactive,
       )}

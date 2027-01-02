@@ -9,7 +9,7 @@ export const imageSizes = {
 };
 
 const homepageImageAlt =
-  `Studio Admin — ${screenCount} open-source dashboard screens. 4 editions. ` +
+  `Studio Admin — ${screenCount} open-source dashboard screens. ` +
   "Badges for Next.js, TanStack, React, TypeScript, Tailwind CSS, and shadcn/ui.";
 
 function socialImage(file: keyof typeof imageSizes, url: string, alt: string) {

@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+
 import { siBaseui, siNextdotjs, siRadixui, siReact, siTanstack } from "simple-icons";
 
 import { SimpleIcon } from "@/components/simple-icon";
@@ -19,6 +21,7 @@ const tanstack = {
 const radix = { name: "Radix UI", icon: siRadixui, color: "bg-violet-500 text-white" };
 const base = { name: "Base UI", icon: siBaseui, color: "bg-lime-300 text-neutral-950" };
 const aria = { name: "React Aria", icon: siReact, color: "bg-blue-500 text-white" };
+const uiSdk = { name: "UI SDK", icon: "/ui-sdk.svg#logo", color: "bg-rose-500 text-white" };
 
 export const editions = [
   {
@@ -40,6 +43,12 @@ export const editions = [
     repository: "https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria",
   },
   {
+    id: "uisdk",
+    framework: next,
+    library: uiSdk,
+    repository: "https://github.com/arhamkhnz/next-shadcn-admin-dashboard-uisdk",
+  },
+  {
     id: "tanstack",
     framework: tanstack,
     library: base,
@@ -48,6 +57,18 @@ export const editions = [
 ].map((edition) => ({ ...edition, label: `${edition.framework.name} + ${edition.library.name}` }));
 
 export type Technology = (typeof editions)[number]["framework" | "library"];
+
+export function EditionIcon({ icon, ...props }: ComponentProps<"svg"> & { icon: Technology["icon"] }) {
+  if (typeof icon === "string") {
+    return (
+      <svg aria-hidden {...props}>
+        <use href={icon} />
+      </svg>
+    );
+  }
+
+  return <SimpleIcon icon={icon} aria-hidden {...props} />;
+}
 
 export function TechnologyIcon({ tech }: { tech: Technology }) {
   if ("viewBox" in tech) {
@@ -59,5 +80,5 @@ export function TechnologyIcon({ tech }: { tech: Technology }) {
     );
   }
 
-  return <SimpleIcon icon={tech.icon} aria-hidden className="size-full fill-current" />;
+  return <EditionIcon icon={tech.icon} className="size-full fill-current" />;
 }

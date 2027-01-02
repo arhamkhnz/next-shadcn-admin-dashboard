@@ -8,7 +8,7 @@ import { cn } from "cn";
 import { ArrowUpRight, CodeXml, Database, X } from "lucide-react";
 import { siGithub } from "simple-icons";
 
-import { editions } from "@/app/(external)/_components/editions/edition-options";
+import { EditionIcon, editions } from "@/app/(external)/_components/editions/edition-options";
 import { SimpleIcon } from "@/components/simple-icon";
 import { Button } from "@/components/ui/button";
 import { PopoverDescription, PopoverHeader, PopoverTitle } from "@/components/ui/popover";
@@ -133,7 +133,7 @@ export function ScreenGuide({ className, variant }: ScreenGuideProps) {
 
             return (
               <GuideLink key={id} href={repository} {...getEventProps("GitHub Clicked", { ...eventParams, edition })}>
-                <SimpleIcon icon={icon} data-icon="inline-start" aria-hidden className="size-4 fill-current" />
+                <EditionIcon icon={icon} data-icon="inline-start" className="size-4 fill-current" />
                 {name}
               </GuideLink>
             );

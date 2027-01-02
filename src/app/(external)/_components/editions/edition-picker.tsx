@@ -41,17 +41,17 @@ export function EditionPicker() {
           Start with the stack you already use.
         </p>
       </div>
-      <Tabs defaultValue={editions[0].id} className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-3 sm:gap-4">
+      <Tabs defaultValue={editions[0].id} className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-3 sm:gap-4">
         <TabsList
           aria-label="Dashboard edition"
-          className="grid w-full grid-cols-2 gap-3 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-4 md:grid-cols-4"
+          className="grid w-full grid-cols-2 gap-3 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-4 lg:grid-cols-5"
         >
           {editions.map(({ id, framework, library, label }) => (
             <TabsTrigger
               key={id}
               value={id}
               {...getEventProps("Edition Clicked", { source: "Landing Page - Editions", edition: label })}
-              className="group/edition border-border bg-muted/50 text-foreground data-active:border-foreground dark:text-foreground dark:data-active:border-foreground dark:data-active:bg-background h-auto min-w-0 cursor-pointer flex-col gap-4 rounded-xl px-1 py-5 text-[0.8125rem] tracking-tight group-data-[variant=default]/tabs-list:data-active:shadow-none min-[23rem]:text-sm sm:py-6 lg:text-base"
+              className="group/edition border-border bg-muted/50 text-foreground data-active:border-foreground dark:text-foreground dark:data-active:border-foreground dark:data-active:bg-background h-auto min-w-0 cursor-pointer flex-col gap-4 rounded-xl px-1 py-5 text-[0.8125rem] tracking-tight group-data-[variant=default]/tabs-list:data-active:shadow-none max-lg:last:col-span-2 max-lg:last:flex-row min-[23rem]:text-sm sm:py-6 lg:text-base"
             >
               <span
                 aria-hidden
