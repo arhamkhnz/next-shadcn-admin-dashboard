@@ -10,7 +10,7 @@ Most admin templates I came across, free or paid, felt cluttered, outdated, or t
 
 ## Features
 
-- 29 ready-to-use screens across four editions
+- 29 ready-to-use screens across five editions
 - Responsive layouts with light, dark, and system modes
 - 4 theme presets, 19 fonts, and 3 sidebar styles
 - Interactive charts, filterable tables, and forms
@@ -20,13 +20,14 @@ Most admin templates I came across, free or paid, felt cluttered, outdated, or t
 
 ## Editions
 
-All four editions include the same screens. Choose the one that fits your team's tech stack and project requirements.
+All five editions include the same screens. Choose the one that fits your team's tech stack and project requirements.
 
 | Framework | UI library | Repository |
 | --- | --- | --- |
 | Next.js | Radix UI | **Current repository** |
 | Next.js | Base UI | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui) |
 | Next.js | React Aria | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria) |
+| Next.js | UI SDK | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-uisdk) |
 | TanStack Start | Base UI | [View on GitHub ↗](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard) |
 
 ## Screens
