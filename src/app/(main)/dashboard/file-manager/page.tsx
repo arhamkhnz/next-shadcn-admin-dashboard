@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { FolderPlus, Grid2X2, List, Upload } from "lucide-react";
 
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
@@ -11,12 +10,6 @@ import { FileGridView } from "./_components/file-grid-view";
 import { FileListView } from "./_components/file-list-view";
 import { FileManagerToolbar } from "./_components/file-manager-toolbar";
 import { FoldersSection } from "./_components/folders-section";
-
-export const metadata = createScreenMetadata({
-  title: "File Manager with shadcn/ui",
-  description: "See who owns each file, when it was last updated, and whether it’s shared with others.",
-  canonical: "/dashboard/file-manager",
-});
 
 interface PageProps {
   searchParams: Promise<{ view?: string | string[] }>;

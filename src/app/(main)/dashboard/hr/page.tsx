@@ -1,6 +1,5 @@
 import { Plus } from "lucide-react";
 
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -11,12 +10,6 @@ import { GenderDistribution } from "./_components/gender-distribution";
 import { HiringPipeline } from "./_components/hiring-pipeline";
 import { KpiCards } from "./_components/kpi-cards";
 import { OvertimeOverview } from "./_components/overtime-overview";
-
-export const metadata = createScreenMetadata({
-  title: "HR Dashboard with shadcn/ui",
-  description: "Review attendance and overtime trends, then see how many candidates are at each hiring stage.",
-  canonical: "/dashboard/hr",
-});
 
 export default function Page() {
   return (

@@ -4,7 +4,6 @@ import { siX } from "simple-icons";
 
 import { SimpleIcon } from "@/components/simple-icon";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getEventProps } from "@/lib/analytics";
 
 export function SupportCard() {
   return (
@@ -19,7 +18,6 @@ export function SupportCard() {
             rel="noreferrer"
             aria-label="Reach out on X"
             className="text-foreground inline-flex items-center"
-            {...getEventProps("Contact Clicked", { source: "Dashboard - Sidebar", channel: "X" })}
           >
             <SimpleIcon icon={siX} aria-hidden className="fill-foreground size-3" />
           </Link>
@@ -29,7 +27,6 @@ export function SupportCard() {
             target="_blank"
             rel="noreferrer"
             className="text-foreground hover:underline"
-            {...getEventProps("Contact Clicked", { source: "Dashboard - Sidebar", channel: "Email" })}
           >
             email
           </Link>

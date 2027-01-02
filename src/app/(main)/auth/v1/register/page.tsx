@@ -1,17 +1,10 @@
 import Link from "next/link";
 
 import { ScreenGuide } from "@/app/(main)/_components/screen-guide";
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { AppLogo } from "@/components/app-logo";
 
 import { RegisterForm } from "../../_components/register-form";
 import { GoogleButton } from "../../_components/social-auth/google-button";
-
-export const metadata = createScreenMetadata({
-  title: "Split-Screen Signup Page with shadcn/ui",
-  description: "A split-screen signup page with a welcome panel for new users and a single-column layout on mobile.",
-  canonical: "/auth/v1/register",
-});
 
 export default function RegisterV1() {
   return (

@@ -1,17 +1,10 @@
 import Link from "next/link";
 
 import { ScreenGuide } from "@/app/(main)/_components/screen-guide";
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { AppLogo } from "@/components/app-logo";
 
 import { LoginForm } from "../../_components/login-form";
 import { GoogleButton } from "../../_components/social-auth/google-button";
-
-export const metadata = createScreenMetadata({
-  title: "Split-Screen Login Page with shadcn/ui",
-  description: "A split-screen login page with a welcome panel on desktop and a compact sign-in form on mobile.",
-  canonical: "/auth/v1/login",
-});
 
 export default function LoginV1() {
   return (

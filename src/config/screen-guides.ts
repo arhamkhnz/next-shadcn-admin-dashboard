@@ -1,5 +1,3 @@
-import type { ScreenPath } from "@/config/screen";
-
 type Guide = {
   title: string;
   description: string;
@@ -144,4 +142,4 @@ export const screenGuides: Record<string, Guide | undefined> = {
     title: "Branded signup",
     description: "Introduce your product and offer setup tips beside the signup form.",
   },
-} satisfies Record<ScreenPath, Guide>;
+};

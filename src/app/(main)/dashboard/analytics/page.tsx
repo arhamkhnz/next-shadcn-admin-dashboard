@@ -1,4 +1,3 @@
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { AnalyticsKpiStrip } from "./_components/analytics-kpi-strip";
@@ -10,12 +9,6 @@ import { TrafficQuality } from "./_components/traffic-quality";
 
 // Import this stylesheet in any page or component that renders country flag classes.
 import "@/styles/flag-icons/flags.css";
-
-export const metadata = createScreenMetadata({
-  title: "Web Analytics Dashboard with shadcn/ui",
-  description: "See which channels bring in visitors and compare page views, average time on page, and bounce rates.",
-  canonical: "/dashboard/analytics",
-});
 
 export default function Page() {
   return (

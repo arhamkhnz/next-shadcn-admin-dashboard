@@ -1,6 +1,5 @@
 import { format } from "date-fns";
 
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { DailyGoals } from "./_components/daily-goals";
@@ -10,13 +9,6 @@ import { KpiStrip } from "./_components/kpi-strip";
 import { Nutrition } from "./_components/nutrition";
 import { SleepStages } from "./_components/sleep-stages";
 import { WorkoutToolbar } from "./_components/workout-toolbar";
-
-export const metadata = createScreenMetadata({
-  title: "Health & Fitness Dashboard with shadcn/ui",
-  description:
-    "Track daily steps, compare calorie intake and burn, and explore heart rate trends, nutrition, and sleep stages.",
-  canonical: "/dashboard/health-fitness",
-});
 
 export default function Page() {
   const today = new Date();

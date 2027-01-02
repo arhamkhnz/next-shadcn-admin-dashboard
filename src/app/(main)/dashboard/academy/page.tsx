@@ -1,6 +1,5 @@
 import { BookOpenCheck, Megaphone, Plus } from "lucide-react";
 
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Button } from "@/components/ui/button";
 
 import { AssignmentStatus } from "./_components/assignment-status";
@@ -8,12 +7,6 @@ import { ClassSchedule } from "./_components/class-schedule";
 import { KpiCards } from "./_components/kpi-cards";
 import { PerformanceHighlights } from "./_components/performance-highlights";
 import { UpcomingEvents } from "./_components/upcoming-events";
-
-export const metadata = createScreenMetadata({
-  title: "Teacher Dashboard with shadcn/ui",
-  description: "Check today’s teaching schedule and see how many assignments are pending or overdue in each class.",
-  canonical: "/dashboard/academy",
-});
 
 export default function Page() {
   return (

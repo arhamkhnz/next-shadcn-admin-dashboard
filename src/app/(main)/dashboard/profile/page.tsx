@@ -1,6 +1,5 @@
 import { LockKeyhole } from "lucide-react";
 
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,12 +18,6 @@ import { ProfileOverview } from "./_components/profile-overview";
 import { PersonalDetails } from "./_components/profile-personal-details";
 import { ProfileStatusSidebar } from "./_components/profile-status-sidebar";
 import { TimeOffDetails } from "./_components/profile-time-off-details";
-
-export const metadata = createScreenMetadata({
-  title: "Employee Profile with shadcn/ui",
-  description: "Review an employee’s job details and documents, check their leave balance, and see upcoming time off.",
-  canonical: "/dashboard/profile",
-});
 
 export default function Page() {
   return (

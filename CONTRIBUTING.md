@@ -24,7 +24,7 @@ Move code to a shared folder when another feature needs it.
 
 | Area | Path |
 | --- | --- |
-| Landing page | `src/app/(external)/` |
+| Dashboard redirect | `src/app/(external)/page.tsx` |
 | Dashboard screens | `src/app/(main)/dashboard/<screen>/` |
 | Shared dashboard header and sidebar | `src/app/(main)/dashboard/_components/` |
 | Login and signup | `src/app/(main)/auth/` |

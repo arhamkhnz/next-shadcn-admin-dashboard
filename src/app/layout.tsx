@@ -2,11 +2,9 @@ import type { ReactNode } from "react";
 
 import type { Metadata } from "next";
 
-import { socialMetadata } from "@/app/social/screen-metadata";
 import { AppToaster } from "@/components/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
-import { screenCount } from "@/config/screen";
 import { fontVars } from "@/lib/fonts/registry";
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { ThemeBootScript } from "@/scripts/theme-boot";
@@ -15,20 +13,9 @@ import { PreferencesStoreProvider } from "@/stores/preferences/preferences-provi
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(APP_CONFIG.url),
-  applicationName: APP_CONFIG.name,
-  authors: [{ name: "Arham Khan", url: "https://github.com/arhamkhnz" }],
-  title: {
-    default: APP_CONFIG.meta.title,
-    template: `%s | ${APP_CONFIG.name}`,
-  },
-  description: APP_CONFIG.meta.description(screenCount),
-  robots: { "max-image-preview": "large" },
-  ...socialMetadata,
+  title: APP_CONFIG.name,
+  description: "An open-source admin dashboard template built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui.",
 };
-
-const kobbeToken = process.env.NEXT_PUBLIC_KOBBE_TOKEN?.trim();
-const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const {
@@ -56,26 +43,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       suppressHydrationWarning
     >
       <head>
-        {/* Kobbe tracker */}
-        {kobbeToken && <script src="https://app.kobbe.io/tracker.js" data-token={kobbeToken} defer />}
-        {/* Google tag (gtag.js) */}
-        {gaId && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`} />
-            <script
-              data-ga-id={gaId}
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: static Google tag initialization
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', document.currentScript.dataset.gaId);
-                `,
-              }}
-            />
-          </>
-        )}
         {/* Applies theme and layout preferences on load to avoid flicker and unnecessary server rerenders. */}
         <ThemeBootScript />
       </head>

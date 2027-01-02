@@ -1,12 +1,4 @@
-import { createScreenMetadata } from "@/app/social/screen-metadata";
-
 import { Register } from "./_components/register";
-
-export const metadata = createScreenMetadata({
-  title: "Point of Sale with shadcn/ui",
-  description: "Build a retail order, hold it for later, and resume the sale to try a simulated checkout.",
-  canonical: "/dashboard/pos",
-});
 
 export default function Page() {
   return (

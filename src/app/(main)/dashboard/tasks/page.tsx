@@ -1,13 +1,5 @@
-import { createScreenMetadata } from "@/app/social/screen-metadata";
-
 import { tasks } from "./_components/data";
 import { Tasks } from "./_components/tasks";
-
-export const metadata = createScreenMetadata({
-  title: "Task Manager with shadcn/ui",
-  description: "Find high-priority tasks in the backlog and see which bugs and features are already in progress.",
-  canonical: "/dashboard/tasks",
-});
 
 export default function Page() {
   return (

@@ -52,15 +52,6 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/*
- * :has() matches the body only on the landing page. Setting the default colors
- * there also covers menus and dialogs that open outside the page container.
- * :where() keeps these defaults from overriding the selected preset on the dashboard.
- *
- * To let the landing page use the dashboard theme, remove the two lines with :where()
- * and the landing page overrides for shadows, font and radius. Keep :root and .dark.
- */
-:where(body:has([data-landing-page])),
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -100,8 +91,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* In dark mode, use the default dark colors on the landing page. */
-.dark :where(body:has([data-landing-page])),
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -172,7 +161,7 @@
 }
 
 @layer utilities {
-  [data-theme-preset]:not([data-theme-preset="default"], :has([data-landing-page])) {
+  [data-theme-preset]:not([data-theme-preset="default"]) {
     .shadow-2xs {
       box-shadow: var(--shadow-2xs);
     }
@@ -263,35 +252,11 @@
   html[data-font="playfairDisplay"] body {
     --font-sans: var(--font-playfair-display);
   }
-
-  html body:has([data-landing-page]) {
-    --font-sans: var(--font-geist);
-  }
 }
 
 html {
   overscroll-behavior-x: auto;
   overscroll-behavior-y: none;
-}
-
-:root:has([data-landing-page]) {
-  @apply scroll-pt-17;
-  /* Keep the landing page corners the same even when the dashboard radius changes. */
-  --radius: 0.625rem;
-  view-transition-name: none;
-
-  &[data-scroll-behavior="smooth"] {
-    @apply motion-safe:scroll-smooth;
-  }
-}
-
-[data-landing-dashboard-preview] {
-  view-transition-name: landing-dashboard-preview;
-}
-
-::view-transition-group(landing-dashboard-preview) {
-  animation-duration: 360ms;
-  animation-timing-function: ease-out;
 }
 
 .disable-transitions * {

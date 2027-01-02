@@ -25,7 +25,7 @@ import { NavUser } from "./nav-user";
 import { SupportCard } from "./support-card";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const { isMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({
       sidebarVariant: s.values.sidebar_variant,
@@ -42,8 +42,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip={isMobile ? undefined : "Back to homepage"}>
-              <Link prefetch={false} href="/">
+            <SidebarMenuButton asChild tooltip={isMobile ? undefined : "Back to dashboard"}>
+              <Link prefetch={false} href="/dashboard/default" onNavigate={() => setOpenMobile(false)}>
                 <AppLogo />
                 <span className="text-base font-semibold">{APP_CONFIG.name}</span>
               </Link>

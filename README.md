@@ -120,7 +120,7 @@ Each screen keeps its components, data, and logic close to its route. Shared com
 ```text
 src/
 ├── app/
-│   ├── (external)/         Landing page
+│   ├── (external)/         Redirect to the default dashboard
 │   └── (main)/
 │       ├── dashboard/      Dashboard screens
 │       ├── auth/           Login and signup layouts
@@ -140,7 +140,7 @@ See the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-
 
 Open **Preferences** in the [dashboard](https://studio-admin.arhamkhnz.com/dashboard/default) to change the theme, font, and layout.
 
-- Update your app name, website URL, and repository in `src/config/app-config.ts`.
+- Update your app name and repository in `src/config/app-config.ts`.
 - Set `showScreenGuide` to `false` to disable screen guides.
 
 ## Contributing
@@ -159,4 +159,4 @@ Released under the [MIT License](./LICENSE).
 
 ---
 
-Built by [@arhamkhnz](https://arhamkhnz.com). Analytics by [Kobbe.io](https://kobbe.io).
+Built by [@arhamkhnz](https://arhamkhnz.com).

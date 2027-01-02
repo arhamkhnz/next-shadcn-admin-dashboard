@@ -8,16 +8,13 @@ import { cn } from "cn";
 import { ArrowUpRight, CodeXml, Database, X } from "lucide-react";
 import { siGithub } from "simple-icons";
 
-import { EditionIcon, editions } from "@/app/(external)/_components/editions/edition-options";
 import { SimpleIcon } from "@/components/simple-icon";
 import { Button } from "@/components/ui/button";
 import { PopoverDescription, PopoverHeader, PopoverTitle } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { APP_CONFIG } from "@/config/app-config";
-import { screens } from "@/config/screen";
-import { getEventProps } from "@/lib/analytics";
-
-import { screenGuides } from "./screen-guides";
+import { editions } from "@/config/editions";
+import { screenGuides } from "@/config/screen-guides";
 
 function GuideLink({ children, ...props }: ComponentProps<"a">) {
   return (
@@ -47,10 +44,6 @@ export function ScreenGuide({ className, variant }: ScreenGuideProps) {
   const label = guide ? "Code & editions" : "Editions";
   const title = `${label} on GitHub`;
   const folder = `main/src/app/%28main%29${pathname}`;
-  const eventParams = {
-    source: guide ? "Screen Guide" : "Dashboard - Header",
-    screen: screens.find(({ href }) => href === pathname)?.name ?? "Other",
-  };
 
   return (
     <>
@@ -105,18 +98,12 @@ export function ScreenGuide({ className, variant }: ScreenGuideProps) {
         {guide && (
           <>
             <div className="-mx-1.5 flex flex-col">
-              <GuideLink
-                href={`${APP_CONFIG.repository}/tree/${folder}`}
-                {...getEventProps("View Source Clicked", eventParams)}
-              >
+              <GuideLink href={`${APP_CONFIG.repository}/tree/${folder}`}>
                 <CodeXml data-icon="inline-start" />
                 View source
               </GuideLink>
               {guide.sampleData && (
-                <GuideLink
-                  href={`${APP_CONFIG.repository}/blob/${folder}/${guide.sampleData}`}
-                  {...getEventProps("Sample Data Clicked", eventParams)}
-                >
+                <GuideLink href={`${APP_CONFIG.repository}/blob/${folder}/${guide.sampleData}`}>
                   <Database data-icon="inline-start" />
                   Sample data
                 </GuideLink>
@@ -128,16 +115,18 @@ export function ScreenGuide({ className, variant }: ScreenGuideProps) {
 
         <div className="-mx-1.5 flex flex-col">
           {guide && <p className="text-muted-foreground px-1.5 pb-1 text-xs font-medium">Editions</p>}
-          {editions.map(({ id, framework, library, repository, label: edition }) => {
-            const { icon, name } = id === "tanstack" ? framework : library;
-
-            return (
-              <GuideLink key={id} href={repository} {...getEventProps("GitHub Clicked", { ...eventParams, edition })}>
-                <EditionIcon icon={icon} data-icon="inline-start" className="size-4 fill-current" />
-                {name}
-              </GuideLink>
-            );
-          })}
+          {editions.map(({ id, icon, name, repository }) => (
+            <GuideLink key={id} href={repository}>
+              {typeof icon === "string" ? (
+                <svg data-icon="inline-start" aria-hidden className="size-4 fill-current">
+                  <use href={icon} />
+                </svg>
+              ) : (
+                <SimpleIcon icon={icon} data-icon="inline-start" aria-hidden className="size-4 fill-current" />
+              )}
+              {name}
+            </GuideLink>
+          ))}
         </div>
       </dialog>
     </>

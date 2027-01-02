@@ -2,17 +2,10 @@ import Link from "next/link";
 
 import { Globe } from "lucide-react";
 
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { APP_CONFIG } from "@/config/app-config";
 
 import { LoginForm } from "../../_components/login-form";
 import { GoogleButton } from "../../_components/social-auth/google-button";
-
-export const metadata = createScreenMetadata({
-  title: "Branded Login Page with shadcn/ui",
-  description: "A branded login page with a side panel for your product name, tagline, and support information.",
-  canonical: "/auth/v2/login",
-});
 
 export default function LoginV2() {
   return (

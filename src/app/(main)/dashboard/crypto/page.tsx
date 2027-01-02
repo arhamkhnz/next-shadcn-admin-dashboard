@@ -1,6 +1,5 @@
 import { Wallet } from "lucide-react";
 
-import { createScreenMetadata } from "@/app/social/screen-metadata";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -11,12 +10,6 @@ import { ExchangeCard } from "./_components/exchange-card";
 import { MonthlyPnl } from "./_components/monthly-pnl";
 import { PortfolioHoldings } from "./_components/portfolio-holdings";
 import { PriceChart } from "./_components/price-chart";
-
-export const metadata = createScreenMetadata({
-  title: "Crypto Portfolio Dashboard with shadcn/ui",
-  description: "Review monthly gains and losses, price trends, and the share of the portfolio held on each exchange.",
-  canonical: "/dashboard/crypto",
-});
 
 export default function Page() {
   return (
