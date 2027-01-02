@@ -5,6 +5,7 @@ import { SimpleIcon } from "@/components/simple-icon";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { APP_CONFIG } from "@/config/app-config";
+import { getEventProps } from "@/lib/analytics";
 
 async function getGitHubStarCount(): Promise<number | null> {
   try {
@@ -53,6 +54,7 @@ export async function GitHubStarButton() {
         rel="noreferrer"
         aria-label={exactCount ? `${label}, ${exactCount}` : label}
         title={exactCount}
+        {...getEventProps("GitHub Clicked", { source: "Landing Page - Header" })}
       >
         <SimpleIcon icon={siGithub} aria-hidden data-icon="inline-start" className="fill-current" />
         <span className="hidden sm:inline">GitHub</span>

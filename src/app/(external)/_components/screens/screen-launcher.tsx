@@ -9,6 +9,7 @@ import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
 import { type ScreenIconName, screenCount, screenGroups } from "@/config/screen";
+import { getEventProps } from "@/lib/analytics";
 
 type Stack = readonly [left: ScreenIconName, center: ScreenIconName, right: ScreenIconName];
 
@@ -55,6 +56,7 @@ function ScreenLinks() {
                   href={href}
                   prefetch={false}
                   aria-label={label === name ? undefined : accessibleName}
+                  {...getEventProps("Screen Clicked", { source: "Landing Page - Screens", screen: name, group })}
                   className="group/app focus-visible:outline-ring mx-auto flex w-fit min-w-12 flex-col items-center gap-2 rounded-xl text-center focus-visible:outline-2 focus-visible:outline-offset-4 lg:gap-3"
                 >
                   <MiniApp

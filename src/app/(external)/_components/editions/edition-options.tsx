@@ -45,7 +45,7 @@ export const editions = [
     library: base,
     repository: "https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard",
   },
-];
+].map((edition) => ({ ...edition, label: `${edition.framework.name} + ${edition.library.name}` }));
 
 export type Technology = (typeof editions)[number]["framework" | "library"];
 

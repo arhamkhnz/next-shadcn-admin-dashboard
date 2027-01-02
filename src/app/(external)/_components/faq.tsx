@@ -3,6 +3,7 @@ import { MessageCircleQuestionMark } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { APP_CONFIG } from "@/config/app-config";
 import { screenCount } from "@/config/screen";
+import { getEventProps } from "@/lib/analytics";
 
 import { SectionHeading, SectionIcon } from "./section-heading";
 
@@ -41,7 +42,10 @@ const questions = [
     answer: (
       <>
         No. The demo uses sample data. To run it locally, you’ll need Node.js and npm.{" "}
-        <a href="#editions">See the setup steps for your edition</a>.
+        <a href="#editions" {...getEventProps("Explore Editions Clicked", { source: "Landing Page - FAQ" })}>
+          See the setup steps for your edition
+        </a>
+        .
       </>
     ),
   },

@@ -6,6 +6,7 @@ import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { getEventProps } from "@/lib/analytics";
 
 import { editions, type Technology, TechnologyIcon } from "../editions/edition-options";
 import styles from "./hero-heading.module.css";
@@ -119,6 +120,7 @@ export function HeroHeading() {
           <TooltipTrigger asChild>
             <a
               {...rotationEvents}
+              {...getEventProps("GitHub Clicked", { source: "Landing Page - Hero", edition: editions[index].label })}
               href={repository}
               target="_blank"
               rel="noreferrer"

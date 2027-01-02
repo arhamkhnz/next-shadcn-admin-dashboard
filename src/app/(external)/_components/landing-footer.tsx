@@ -5,6 +5,7 @@ import { AppLogo } from "@/components/app-logo";
 import { SimpleIcon } from "@/components/simple-icon";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { getEventProps } from "@/lib/analytics";
 
 export function LandingFooter() {
   return (
@@ -18,6 +19,7 @@ export function LandingFooter() {
             href="https://arhamkhnz.com"
             target="_blank"
             rel="noopener"
+            {...getEventProps("Contact Clicked", { source: "Landing Page - Footer", channel: "Portfolio" })}
           >
             @arhamkhnz
           </a>
@@ -44,12 +46,19 @@ export function LandingFooter() {
               target="_blank"
               rel="noreferrer"
               aria-label="Visit @arhamkhnz on GitHub"
+              {...getEventProps("Contact Clicked", { source: "Landing Page - Footer", channel: "GitHub" })}
             >
               <SimpleIcon icon={siGithub} aria-hidden className="size-4.5 fill-current" />
             </a>
           </Button>
           <Button asChild variant="ghost" size="icon">
-            <a href="https://x.com/arhamkhnz" target="_blank" rel="noreferrer" aria-label="Visit @arhamkhnz on X">
+            <a
+              href="https://x.com/arhamkhnz"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit @arhamkhnz on X"
+              {...getEventProps("Contact Clicked", { source: "Landing Page - Footer", channel: "X" })}
+            >
               <SimpleIcon icon={siX} aria-hidden className="size-4 fill-current" />
             </a>
           </Button>

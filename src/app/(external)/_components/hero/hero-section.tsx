@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { screenCount } from "@/config/screen";
+import { getEventProps } from "@/lib/analytics";
 
 import { HeroHeading } from "./hero-heading";
 
@@ -25,13 +26,18 @@ export function HeroSection() {
       </hgroup>
       <div className="flex flex-wrap gap-2 md:gap-3">
         <Button asChild size="lg" className={actionClassName}>
-          <Link href="/dashboard/default" prefetch={false} aria-label="Open demo with Next.js and Radix UI">
+          <Link
+            href="/dashboard/default"
+            prefetch={false}
+            aria-label="Open demo with Next.js and Radix UI"
+            {...getEventProps("Demo Clicked", { source: "Landing Page - Hero" })}
+          >
             Open demo
             <ArrowUpRight aria-hidden data-icon="inline-end" strokeWidth={2.5} />
           </Link>
         </Button>
         <Button asChild size="lg" variant="secondary" className={actionClassName}>
-          <a href="#editions">
+          <a href="#editions" {...getEventProps("Explore Editions Clicked", { source: "Landing Page - Hero" })}>
             Choose your edition
             <ArrowDown aria-hidden data-icon="inline-end" strokeWidth={2.5} />
           </a>

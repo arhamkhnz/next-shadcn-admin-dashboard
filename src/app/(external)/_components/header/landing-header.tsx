@@ -5,6 +5,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
+import { getEventProps } from "@/lib/analytics";
 
 import { GitHubStarButton } from "./github-star-button";
 import { LandingThemeSwitcher } from "./landing-theme-switcher";
@@ -14,7 +15,11 @@ import { StickyHeader } from "./sticky-header";
 const navigation = [
   { href: "#screens", label: "Screens" },
   { href: "#customize", label: "Customize" },
-  { href: "#editions", label: "Editions" },
+  {
+    href: "#editions",
+    label: "Editions",
+    ...getEventProps("Explore Editions Clicked", { source: "Landing Page - Header" }),
+  },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -35,10 +40,10 @@ export function LandingHeader() {
           className="col-span-4 w-max justify-self-center max-md:hidden"
         >
           <NavigationMenuList className="gap-2 lg:gap-4">
-            {navigation.map(({ href, label }) => (
-              <NavigationMenuItem key={href}>
+            {navigation.map(({ label, ...linkProps }) => (
+              <NavigationMenuItem key={linkProps.href}>
                 <NavigationMenuLink
-                  href={href}
+                  {...linkProps}
                   className="text-muted-foreground hover:text-foreground focus:text-foreground font-medium transition-colors hover:bg-transparent focus:bg-transparent max-lg:px-1.5 lg:text-[0.9375rem]"
                 >
                   {label}

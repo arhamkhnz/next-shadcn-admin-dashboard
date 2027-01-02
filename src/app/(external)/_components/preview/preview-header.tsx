@@ -5,6 +5,7 @@ import { siGithub } from "simple-icons";
 import { ThemeSwitcher } from "@/app/(main)/dashboard/_components/header/theme-switcher";
 import { SimpleIcon } from "@/components/simple-icon";
 import { buttonVariants } from "@/components/ui/button";
+import { getEventProps } from "@/lib/analytics";
 
 import { PreviewAvatar } from "./preview-avatar";
 
@@ -27,7 +28,12 @@ export function PreviewHeader() {
       <div className="flex items-center gap-2">
         {/* Leave room for separate tap targets at the preview's minimum scale of 42%. */}
         <div className="flex gap-2 *:relative *:after:absolute *:after:-inset-1 max-lg:gap-7 max-lg:pr-2 max-lg:*:after:-inset-x-3.5 max-lg:*:after:-top-2 max-lg:*:after:h-15">
-          <a href="#editions" aria-label="Explore editions" className={buttonVariants({ size: "icon" })}>
+          <a
+            href="#editions"
+            aria-label="Explore editions"
+            className={buttonVariants({ size: "icon" })}
+            {...getEventProps("Explore Editions Clicked", { source: "Landing Page - Preview" })}
+          >
             <SimpleIcon icon={siGithub} aria-hidden className="size-4 fill-current" />
           </a>
           <a href="#customize" aria-label="Explore dashboard preferences" className={buttonVariants({ size: "icon" })}>

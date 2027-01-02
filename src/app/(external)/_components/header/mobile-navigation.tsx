@@ -50,16 +50,16 @@ export function MobileNavigation({ items }: MobileNavigationProps) {
         }}
       >
         <DropdownMenuGroup>
-          {items.map(({ href, label }) => (
+          {items.map(({ label, ...linkProps }) => (
             <DropdownMenuItem
-              key={href}
+              key={linkProps.href}
               asChild
               className="text-muted-foreground focus:text-foreground min-h-11 cursor-pointer px-3 font-medium underline-offset-4 transition-colors focus:bg-transparent focus-visible:underline"
               onSelect={() => {
                 followingAnchor.current = true;
               }}
             >
-              <a href={href}>{label}</a>
+              <a {...linkProps}>{label}</a>
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>

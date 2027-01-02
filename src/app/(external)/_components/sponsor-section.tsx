@@ -1,6 +1,7 @@
 import { Heart } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { getEventProps } from "@/lib/analytics";
 
 export function SponsorSection() {
   return (
@@ -30,7 +31,12 @@ export function SponsorSection() {
         size="lg"
         className="bg-muted/50 gap-2 tracking-[-0.01em] shadow-xs has-data-[icon=inline-start]:pl-2.5"
       >
-        <a href="https://github.com/sponsors/arhamkhnz" target="_blank" rel="noreferrer">
+        <a
+          href="https://github.com/sponsors/arhamkhnz"
+          target="_blank"
+          rel="noreferrer"
+          {...getEventProps("Sponsor Clicked", { source: "Landing Page - Sponsor" })}
+        >
           <Heart aria-hidden data-icon="inline-start" className="text-pink-500" strokeWidth={2.25} />
           Sponsor this project
         </a>

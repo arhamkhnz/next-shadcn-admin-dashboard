@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/code-block";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getEventProps } from "@/lib/analytics";
 
 import { SectionHeading, SectionIcon } from "../section-heading";
 import { editions, TechnologyIcon } from "./edition-options";
@@ -45,10 +46,11 @@ export function EditionPicker() {
           aria-label="Dashboard edition"
           className="grid w-full grid-cols-2 gap-3 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-4 md:grid-cols-4"
         >
-          {editions.map(({ id, framework, library }) => (
+          {editions.map(({ id, framework, library, label }) => (
             <TabsTrigger
               key={id}
               value={id}
+              {...getEventProps("Edition Clicked", { source: "Landing Page - Editions", edition: label })}
               className="group/edition border-border bg-muted/50 text-foreground data-active:border-foreground dark:text-foreground dark:data-active:border-foreground dark:data-active:bg-background h-auto min-w-0 cursor-pointer flex-col gap-4 rounded-xl px-1 py-5 text-[0.8125rem] tracking-tight group-data-[variant=default]/tabs-list:data-active:shadow-none min-[23rem]:text-sm sm:py-6 lg:text-base"
             >
               <span
@@ -84,8 +86,9 @@ export function EditionPicker() {
           ))}
         </TabsList>
         {/* Share a grid cell so wrapping a longer command never shifts the actions. */}
-        {editions.map(({ id, framework, library, repository }) => {
+        {editions.map(({ id, framework, library, repository, label }) => {
           const stack = `${framework.name} with ${library.name}`;
+          const eventParams = { source: "Landing Page - Editions", edition: label };
           const commands = [
             `git clone ${repository}.git`,
             `cd ${repository.split("/").at(-1)}`,
@@ -114,6 +117,7 @@ export function EditionPicker() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Setup guide for ${stack}`}
+                        {...getEventProps("Setup Guide Clicked", eventParams)}
                       >
                         Setup guide
                         <ArrowUpRight aria-hidden data-icon="inline-end" />
@@ -124,6 +128,7 @@ export function EditionPicker() {
                       value={commands.join("\n")}
                       size="icon"
                       aria-label={`Copy setup commands for ${stack}`}
+                      {...getEventProps("Copy Commands Clicked", eventParams)}
                     />
                   </CodeBlockActions>
                 </CodeBlockHeader>
@@ -152,7 +157,13 @@ export function EditionPicker() {
                 size="lg"
                 className="h-11 gap-2 self-center pr-4 text-[0.9375rem] leading-5 font-[550] tracking-[-0.01em] has-data-[icon=inline-start]:pl-3.5"
               >
-                <a href={repository} target="_blank" rel="noreferrer" aria-label={`View on GitHub — ${stack}`}>
+                <a
+                  href={repository}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View on GitHub — ${stack}`}
+                  {...getEventProps("GitHub Clicked", eventParams)}
+                >
                   <SimpleIcon icon={siGithub} aria-hidden data-icon="inline-start" className="fill-current" />
                   View on GitHub
                 </a>
