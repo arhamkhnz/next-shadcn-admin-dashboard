@@ -1,13 +1,13 @@
 # Contributing to Studio Admin
 
-Thanks for showing interest in improving **Studio Admin** (repo: `next-shadcn-admin-dashboard`).  
+Thanks for helping improve the **Next.js + Radix UI** edition of Studio Admin.
 This guide will help you set up your environment and understand how to contribute.
 
 ---
 
 ## Overview
 
-This project is built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Shadcn UI**.  
+This project is built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **shadcn/ui**.  
 The goal is to keep the codebase modular, scalable, and easy to extend.
 
 ---
@@ -24,6 +24,7 @@ Move code to a shared folder when another feature needs it.
 
 | Area | Path |
 | --- | --- |
+| Root layout and providers | `src/app/layout.tsx` |
 | Landing page | `src/app/(external)/` |
 | Dashboard screens | `src/app/(main)/dashboard/<screen>/` |
 | Shared dashboard header and sidebar | `src/app/(main)/dashboard/_components/` |
@@ -32,75 +33,90 @@ Move code to a shared folder when another feature needs it.
 | Sidebar navigation items | `src/navigation/sidebar/sidebar-items.ts` |
 | Shared components | `src/components/` |
 | Shared hooks and utilities | `src/hooks/` and `src/lib/` |
+| Server functions | `src/server/` |
+| Shared stores | `src/stores/` |
 | App settings | `src/config/app-config.ts` |
+| Screen guides | `src/app/(main)/_components/screen-guides.ts` |
+| Edition links | `src/app/(external)/_components/editions/edition-options.tsx` |
 | Theme presets | `src/styles/presets/` |
+
+### Screen guides and editions
+
+- In [screen-guides.ts](./src/app/%28main%29/_components/screen-guides.ts), use the screen’s URL path as the key and provide a `title` and `description`.
+  The optional `sampleData` path is relative to the screen’s folder. For example, `/dashboard/default` uses `_components/data.json`.
+- Edit edition names, icons, and repository links in [edition-options.tsx](./src/app/%28external%29/_components/editions/edition-options.tsx).
+  The current edition uses `APP_CONFIG.repository` from [app-config.ts](./src/config/app-config.ts).
+- Set `APP_CONFIG.showScreenGuide` to `false` to hide screen guides while keeping the Editions menu in the dashboard header.
 
 ---
 
 ## Getting Started
 
+### Choose a pull request target
+
+- **Dashboard changes** go to `main` in this repository.
+- **[Landing page changes](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/demo/src/app/%28external%29)** go to the [`demo` branch of the primary Next.js + Radix UI repository](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/demo).
+
+Fork and clone the repository for your change. The setup steps below use this dashboard edition as the example.
+
 ### Fork and Clone the Repository
 
-1. Fork the Repository
-   
-   Click [here](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/fork) to fork the repository.
+1. [Fork the repository](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/fork).
 
-2. Clone the Repository  
+2. Clone your fork.
    ```bash
    git clone https://github.com/YOUR_USERNAME/next-shadcn-admin-dashboard.git
    ```
-   
-3. Navigate into the Project  
+
+3. Open the project folder.
    ```bash
    cd next-shadcn-admin-dashboard
    ```
 
-4. **Install dependencies**
+4. Install dependencies.
    ```bash
    npm install
    ```
 
-5. **Run the dev server**
+5. Start the development server.
    ```bash
    npm run dev
    ```
-   App will be available at [http://localhost:3000](http://localhost:3000).
+
+   The app will be available at [http://localhost:3000](http://localhost:3000).
 
 ---
 
 ## Contribution Flow
 
-- Always create a new branch before working on changes:
+- Switch to your target branch, then create a branch for your changes.
   ```bash
   git checkout -b feature/my-update
   ```
 
-- Use clear commit messages:
+- Use a conventional commit message.
   ```bash
   git commit -m "feat: add finance dashboard screen"
   ```
-
-- Open a Pull Request once ready.
-- If your change adds a new UI screen or component, include a screenshot in your PR description.
 
 ---
 
 ## Guidelines
 
-- Prefer **TypeScript types** over `any`
-- Husky pre-commit hooks are enabled - linting and formatting run automatically when you commit, and if there are errors the commit will be blocked until they are fixed. 
-- Follow **Shadcn UI** style & Tailwind v4 conventions
-- Keep accessibility in mind (ARIA, keyboard nav)
-- Use clear commit messages with conventional prefixes (`feat:`, `fix:`, `chore:`, etc.)
-- Avoid unnecessary dependencies — prefer existing utilities where possible
+- Use precise TypeScript types and avoid `any`.
+- Keep screen-specific components in the route’s `_components/` folder.
+- Follow shadcn/ui, Radix UI, and Tailwind CSS v4 conventions.
+- Make controls accessible with keyboard navigation, visible focus states, and labels.
+- Reuse existing utilities before adding dependencies.
+- The Husky pre-commit hook generates theme presets and runs Biome on staged files.
 
 ---
 
 ## Submitting PRs
 
-- Open a Pull Request once your changes are ready.  
-- Ensure your branch is up to date with `main` before submitting.  
-- Reference any related issue in your PR for context.
+- Make sure your branch is up to date with the target branch before submitting.
+- Describe the change and link any related issue.
+- Include screenshots for new screens and visual changes, including mobile and dark mode when relevant.
 
 ---
 
