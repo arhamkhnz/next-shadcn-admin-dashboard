@@ -6,11 +6,9 @@ import colors from "tailwindcss/colors";
 import type { ScreenCard } from "../../app/social/screen-metadata";
 import { AppLogo } from "../../components/app-logo";
 import { APP_CONFIG } from "../../config/app-config";
+import { fonts } from "./fonts";
 import { toHex } from "./illustration";
-import { readFileSync } from "node:fs";
 
-const medium = readFileSync(require.resolve("geist/fonts/geist-sans/Geist-Medium.ttf"));
-const semiBold = readFileSync(require.resolve("geist/fonts/geist-sans/Geist-SemiBold.ttf"));
 const foreground = toHex(colors.neutral[950]);
 
 function Guides({ size, accent }: { size: number; accent: string }) {
@@ -130,12 +128,6 @@ export function createScreenImage(card: ScreenCard, src: string, size: { width: 
         shadcn/ui
       </div>
     </div>,
-    {
-      ...size,
-      fonts: [
-        { name: "Geist", data: medium, weight: 500 },
-        { name: "Geist", data: semiBold, weight: 600 },
-      ],
-    },
+    { ...size, fonts },
   );
 }

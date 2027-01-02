@@ -8,8 +8,10 @@ export const imageSizes = {
   "x.png": { width: 1200, height: 600 },
 };
 
+export const homepageSubtitle = `${screenCount} open-source dashboard screens.`;
+
 const homepageImageAlt =
-  `Studio Admin — ${screenCount} open-source dashboard screens. ` +
+  `${APP_CONFIG.name} — ${homepageSubtitle} ` +
   "Badges for Next.js, TanStack, React, TypeScript, Tailwind CSS, and shadcn/ui.";
 
 function socialImage(file: keyof typeof imageSizes, url: string, alt: string) {
