@@ -13,8 +13,8 @@ import { PreferencesStoreProvider } from "@/stores/preferences/preferences-provi
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: APP_CONFIG.name,
-  description: "An open-source admin dashboard template built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui.",
+  title: APP_CONFIG.meta.title,
+  description: APP_CONFIG.meta.description,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
