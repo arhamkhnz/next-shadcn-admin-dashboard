@@ -30,6 +30,8 @@ All five editions include the same screens. Choose the one that fits your team's
 | Next.js | UI SDK | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-uisdk) |
 | TanStack Start | Base UI | [View on GitHub ↗](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard) |
 
+> Looking for the landing page? [Live preview ↗](https://studio-admin.arhamkhnz.com/) · [Source code ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/demo/src/app/%28external%29)
+
 ## Screens
 
 Select the **GitHub icon** on a screen to view its source.
@@ -148,7 +150,7 @@ Open **Preferences** in the [dashboard](https://studio-admin.arhamkhnz.com/dashb
 Please read the [contribution guidelines](./CONTRIBUTING.md) before opening a pull request.
 
 - For dashboard changes, target `main` in this repository.
-- For changes to the [Studio Admin landing page](https://studio-admin.arhamkhnz.com/), target `demo` in the [primary Next.js + Radix UI repository](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/demo). [View the landing page source ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/demo/src/app/%28external%29)
+- For changes to the [Studio Admin landing page](https://studio-admin.arhamkhnz.com/), target `demo` in the [primary Next.js + Radix UI repository](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/demo).
 
 Have a screen or feature in mind? [Open an issue ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/issues/new)
 
